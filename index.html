@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>Tokyo Photo Trip Planner · 4–7 ธ.ค. 2569 (2026)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,13 +115,32 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
     }
+
+    img:not(.leaflet-tile), video {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    :where(a, code) { overflow-wrap: anywhere; }
 
     .container {
       width: min(1400px, 100% - 1.5rem);
       margin-inline: auto;
-      padding-block: 1.5rem 4rem;
+      padding-block: 1.25rem max(3.5rem, env(safe-area-inset-bottom, 0px));
+      padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: 100%;
+        padding-inline: max(0.65rem, env(safe-area-inset-left, 0px)) max(0.65rem, env(safe-area-inset-right, 0px));
+        padding-block-start: 0.75rem;
+      }
     }
 
     /* Hero Section */
@@ -167,46 +186,47 @@
 
     .hero h1 {
       margin: 0;
-      font-size: clamp(1.6rem, 3vw, 2.35rem);
-      line-height: 1.2;
+      font-size: clamp(1.35rem, 1rem + 2.2vw, 2.35rem);
+      line-height: 1.22;
       font-weight: 800;
     }
 
     .hero p {
       margin: 0;
       color: #dbe3f3;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .flight-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.75rem;
-      margin-block-start: 0.4rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 0.65rem;
+      margin-block-start: 0.35rem;
     }
 
     .flight-pill {
       background: rgba(15, 23, 42, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 12px;
-      padding: 0.7rem 0.9rem;
+      padding: 0.65rem 0.85rem;
       font-size: 0.84rem;
+      min-width: 0;
     }
 
     .flight-pill strong {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #fff;
     }
 
     .flight-pill span {
       color: #cbd5e1;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
     }
 
     .hero-media {
       position: relative;
-      min-height: 240px;
+      min-height: 220px;
       overflow: hidden;
     }
 
@@ -215,6 +235,15 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    @media (max-width: 640px) {
+      .hero { border-radius: 14px; gap: 0; margin-block-end: 1rem; }
+      .hero-body { padding: 1.05rem; gap: 0.65rem; }
+      .hero-eyebrow { font-size: 0.74rem; padding: 0.22rem 0.6rem; }
+      .hero p { font-size: 0.86rem; }
+      .hero-media { min-height: 0; aspect-ratio: 16 / 9; }
+      .hero-media-caption { font-size: 0.72rem; padding: 0.35rem 0.6rem; }
     }
 
     .hero-media-caption {
@@ -232,9 +261,9 @@
     /* Top Hotel + Urgent Alert 2-Col Strip */
     .top-summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1rem;
-      margin-block-end: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 0.9rem;
+      margin-block-end: 1.25rem;
     }
 
     .hotel-card {
@@ -242,9 +271,10 @@
       border: 1px solid color-mix(in srgb, var(--teal) 38%, var(--border));
       border-inline-start: 5px solid var(--teal);
       border-radius: 14px;
-      padding: 1rem 1.25rem;
+      padding: 1rem 1.15rem;
       display: grid;
       gap: 0.4rem;
+      min-width: 0;
     }
 
     .hotel-card h2 {
@@ -252,14 +282,15 @@
       font-size: 1rem;
       color: var(--teal);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem;
     }
 
     .hotel-card ul {
       margin: 0.2rem 0 0;
-      padding-inline-start: 1.25rem;
-      font-size: 0.88rem;
+      padding-inline-start: 1.15rem;
+      font-size: 0.87rem;
     }
 
     .hotel-card li + li { margin-block-start: 0.22rem; }
@@ -270,9 +301,10 @@
       border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
       border-inline-start: 5px solid var(--accent);
       border-radius: 14px;
-      padding: 1rem 1.25rem;
+      padding: 1rem 1.15rem;
       display: grid;
       gap: 0.4rem;
+      min-width: 0;
     }
 
     .alert-card h2 {
@@ -280,14 +312,15 @@
       font-size: 1rem;
       color: var(--accent);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem;
     }
 
     .alert-card ul {
       margin: 0.2rem 0 0;
-      padding-inline-start: 1.25rem;
-      font-size: 0.88rem;
+      padding-inline-start: 1.15rem;
+      font-size: 0.87rem;
     }
 
     .alert-card li + li { margin-block-start: 0.22rem; }
@@ -295,16 +328,17 @@
     /* KPI Summary Strip */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.9rem;
-      margin-block-end: 1.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+      gap: 0.75rem;
+      margin-block-end: 1.25rem;
     }
 
     .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1rem 1.1rem;
+      padding: 0.85rem 0.95rem;
+      min-width: 0;
     }
 
     .kpi-label {
@@ -396,7 +430,28 @@
     }
 
     @media (pointer: coarse) {
-      .map-btn { min-block-size: 44px; }
+      .map-btn,
+      .gmap-route-link,
+      .pin-link,
+      .lightbox-close,
+      .checklist label {
+        min-block-size: 44px;
+        min-inline-size: 44px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card, .schedule-shell { padding: 0.85rem; border-radius: 14px; margin-block-end: 1rem; }
+      .hotel-card, .alert-card { padding: 0.85rem 0.95rem; }
+      .section-head h2 { font-size: 1.08rem; }
+      .map-toolbar { gap: 0.4rem; }
+      .map-controls { gap: 0.4rem; }
+      .map-toolbar [role="separator"] { opacity: 0; border: 0; inline-size: 0; margin: 0; }
+      .map-btn { font-size: 0.79rem; padding: 0.36rem 0.72rem; }
+      #trip-map { height: 320px; }
+      .day-banner { padding: 0.75rem 0.85rem; margin-block-end: 0.65rem; gap: 0.55rem; }
+      .day-banner h3 { font-size: 0.98rem; }
+      .day-banner .flow-path { font-size: 0.8rem; }
     }
 
     @media (hover: hover) {
@@ -640,6 +695,11 @@
       min-width: 0;
     }
 
+    .spot-cell > div {
+      flex: 1;
+      min-width: 0;
+    }
+
     .thumb-btn {
       padding: 0;
       border: 1px solid var(--border);
@@ -732,6 +792,14 @@
       .itinerary-table {
         table-layout: auto;
       }
+      .itinerary-table caption {
+        display: block;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.8rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        margin-block-end: 0.65rem;
+      }
       .itinerary-table,
       .itinerary-table thead,
       .itinerary-table tbody,
@@ -747,21 +815,52 @@
       }
 
       .itinerary-table tbody tr {
-        margin: 0.75rem;
+        margin: 0 0 0.75rem 0;
         border: 1px solid var(--border);
         border-radius: 12px;
         overflow: hidden;
         background: var(--surface);
       }
 
+      .itinerary-table tbody tr:last-child {
+        margin-block-end: 0;
+      }
+
       .itinerary-table tbody th {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        padding: 0.55rem 0.8rem;
         background: var(--surface-2);
         border-inline-end: 0;
         border-block-end: 1px solid var(--border);
       }
 
+      .itinerary-table tbody th .time-tag {
+        margin-block-start: 0;
+      }
+
       .itinerary-table tbody td {
+        padding: 0.6rem 0.8rem;
         border-block-end: 1px solid var(--border);
+      }
+
+      .itinerary-table tbody td:last-child {
+        border-block-end: 0;
+      }
+
+      .itinerary-table tbody td:nth-child(3) .pin-link {
+        margin-inline-end: 0.45rem;
+        margin-block-end: 0.25rem;
+        vertical-align: middle;
+      }
+
+      .itinerary-table tbody td:nth-child(3) .coords-code {
+        display: inline-block;
+        vertical-align: middle;
+        margin-block-end: 0.25rem;
       }
 
       .itinerary-table tbody td:nth-child(2)::before { content: var(--label-2); }
@@ -771,35 +870,50 @@
 
       .itinerary-table tbody td::before {
         display: block;
-        font-size: 0.73rem;
+        font-size: 0.72rem;
         font-weight: 700;
         text-transform: uppercase;
         color: var(--muted);
-        margin-block-end: 0.35rem;
+        margin-block-end: 0.3rem;
       }
 
       .spot-cell {
         flex-direction: row;
-        gap: 0.65rem;
+        align-items: flex-start;
+        gap: 0.7rem;
       }
       .thumb-btn {
-        width: 84px;
-        height: 63px;
+        width: 76px;
+        max-width: 76px;
+        height: 76px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .table-wrapper {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
       }
     }
 
     /* Secondary Info Grids */
     .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.25rem;
-      margin-block-end: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1rem;
+      margin-block-end: 1.25rem;
+    }
+
+    .mini-table-scroll {
+      overflow-x: auto;
+      max-inline-size: 100%;
     }
 
     .mini-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .mini-table th, .mini-table td {
@@ -853,8 +967,8 @@
       border-radius: 16px;
       background: var(--surface);
       color: var(--text);
-      max-width: min(92vw, 880px);
-      max-height: 90vh;
+      max-width: min(92dvw, 880px);
+      max-height: 90dvh;
       overflow: auto;
     }
 
@@ -908,7 +1022,7 @@
 
     .lightbox-body img {
       width: 100%;
-      max-height: 64vh;
+      max-height: 64dvh;
       object-fit: contain;
       border-radius: 10px;
       background: #0b0e16;
@@ -1646,6 +1760,7 @@
             <p>คำนวณตามสูตร NOAA สำหรับพิกัดโตเกียว (35.6586°N, 139.7454°E · JST)</p>
           </div>
         </div>
+        <div tabindex="0" role="region" aria-labelledby="solar-heading" class="mini-table-scroll">
         <table class="mini-table">
           <thead>
             <tr>
@@ -1692,6 +1807,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
       </section>
 
       <!-- Budget & IC Card Summary -->
@@ -1702,6 +1818,7 @@
             <p>ใช้บัตร IC Card (Suica/PASMO) คุ้มกว่า Pass เพราะรวมหลายบริษัท (JR + Metro + Toei + Odakyu + Keio + Keisei)</p>
           </div>
         </div>
+        <div tabindex="0" role="region" aria-labelledby="budget-heading" class="mini-table-scroll">
         <table class="mini-table">
           <thead>
             <tr>
@@ -1720,6 +1837,7 @@
             <tr><td><strong>รวมทั้งหมด (ไม่รวมทัวร์ฟูจิ/โรงแรม/อาหาร)</strong></td><td></td><td><strong>¥20,216 – ¥24,916</strong></td></tr>
           </tbody>
         </table>
+        </div>
       </section>
     </div>
 
