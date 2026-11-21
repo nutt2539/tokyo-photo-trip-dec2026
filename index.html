@@ -227,7 +227,18 @@
     .hero-media {
       position: relative;
       min-height: 220px;
+      min-width: 0;
       overflow: hidden;
+    }
+
+    .hero > *,
+    .top-summary-grid > *,
+    .kpi-grid > *,
+    .two-col > *,
+    .schedule-list > *,
+    .day-banner > * {
+      min-width: 0;
+      min-inline-size: 0;
     }
 
     .hero-media img {
@@ -238,12 +249,12 @@
     }
 
     @media (max-width: 640px) {
-      .hero { border-radius: 14px; gap: 0; margin-block-end: 1rem; }
-      .hero-body { padding: 1.05rem; gap: 0.65rem; }
-      .hero-eyebrow { font-size: 0.74rem; padding: 0.22rem 0.6rem; }
-      .hero p { font-size: 0.86rem; }
-      .hero-media { min-height: 0; aspect-ratio: 16 / 9; }
-      .hero-media-caption { font-size: 0.72rem; padding: 0.35rem 0.6rem; }
+      .hero { border-radius: 14px; gap: 0; margin-block-end: 0.9rem; }
+      .hero-body { padding: 0.95rem 1rem; gap: 0.6rem; }
+      .hero-eyebrow { font-size: 0.72rem; padding: 0.2rem 0.58rem; }
+      .hero p { font-size: 0.85rem; }
+      .hero-media { min-height: 0; aspect-ratio: 16 / 9; max-block-size: 195px; }
+      .hero-media-caption { font-size: 0.72rem; padding: 0.35rem 0.6rem; inset-inline: 0.5rem; inset-block-end: 0.5rem; }
     }
 
     .hero-media-caption {
@@ -446,12 +457,14 @@
       .section-head h2 { font-size: 1.08rem; }
       .map-toolbar { gap: 0.4rem; }
       .map-controls { gap: 0.4rem; }
-      .map-toolbar [role="separator"] { opacity: 0; border: 0; inline-size: 0; margin: 0; }
-      .map-btn { font-size: 0.79rem; padding: 0.36rem 0.72rem; }
+      .map-toolbar [role="separator"] { display: none; }
+      .map-btn { font-size: 0.78rem; padding: 0.36rem 0.7rem; flex: 0 1 auto; }
       #trip-map { height: 320px; }
       .day-banner { padding: 0.75rem 0.85rem; margin-block-end: 0.65rem; gap: 0.55rem; }
       .day-banner h3 { font-size: 0.98rem; }
       .day-banner .flow-path { font-size: 0.8rem; }
+      .route-links-bar { flex-direction: column; }
+      .gmap-route-link { width: 100%; justify-content: center; text-align: center; }
     }
 
     @media (hover: hover) {
@@ -531,11 +544,14 @@
       border-radius: 18px;
       padding: 1.25rem;
       margin-block-end: 1.5rem;
+      min-width: 0;
     }
 
     .schedule-list {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 1.75rem;
+      min-width: 0;
     }
 
     .day-block[hidden] {
@@ -591,8 +607,10 @@
 
     /* Full-height Responsive Table (Zero vertical or horizontal inner scroll) */
     .table-wrapper {
+      inline-size: 100%;
       max-inline-size: 100%;
-      container-type: inline-size;
+      min-inline-size: 0;
+      container: itintable / inline-size;
       border: 1px solid var(--border);
       border-radius: 14px;
       background: var(--surface);
@@ -601,7 +619,6 @@
 
     .itinerary-table {
       width: 100%;
-      table-layout: fixed;
       border-collapse: separate;
       border-spacing: 0;
       font-size: 0.86rem;
@@ -638,15 +655,18 @@
       border-block-end: 1px solid var(--border);
     }
 
-    .itinerary-table th:nth-child(1) { width: 11%; }
-    .itinerary-table th:nth-child(2),
-    .itinerary-table td:nth-child(2) { width: 27%; }
-    .itinerary-table th:nth-child(3),
-    .itinerary-table td:nth-child(3) { width: 15%; }
-    .itinerary-table th:nth-child(4),
-    .itinerary-table td:nth-child(4) { width: 20%; }
-    .itinerary-table th:nth-child(5),
-    .itinerary-table td:nth-child(5) { width: 27%; }
+    @container itintable (min-width: 960px) {
+      .itinerary-table { table-layout: fixed; }
+      .itinerary-table th:nth-child(1) { width: 11%; }
+      .itinerary-table th:nth-child(2),
+      .itinerary-table td:nth-child(2) { width: 27%; }
+      .itinerary-table th:nth-child(3),
+      .itinerary-table td:nth-child(3) { width: 15%; }
+      .itinerary-table th:nth-child(4),
+      .itinerary-table td:nth-child(4) { width: 20%; }
+      .itinerary-table th:nth-child(5),
+      .itinerary-table td:nth-child(5) { width: 27%; }
+    }
 
     .itinerary-table tbody th,
     .itinerary-table tbody td {
@@ -776,19 +796,12 @@
       margin-block-end: 0.22rem;
     }
 
-    @container (width < 960px) {
-      .spot-cell {
-        flex-direction: column;
-        gap: 0.45rem;
+    @media (max-width: 959px) {
+      .table-wrapper {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
       }
-      .thumb-btn {
-        width: 100%;
-        max-width: 120px;
-        height: 72px;
-      }
-    }
-
-    @container (width < 720px) {
       .itinerary-table {
         table-layout: auto;
       }
@@ -808,6 +821,102 @@
       .itinerary-table td {
         display: block;
         width: auto !important;
+        min-width: 0;
+      }
+      .itinerary-table thead {
+        display: none;
+      }
+      .itinerary-table tbody tr {
+        margin: 0 0 0.85rem 0;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .itinerary-table tbody tr:last-child {
+        margin-block-end: 0;
+      }
+      .itinerary-table tbody th {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        padding: 0.6rem 0.85rem;
+        background: var(--surface-2);
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--border);
+      }
+      .itinerary-table tbody th .time-tag {
+        margin-block-start: 0;
+      }
+      .itinerary-table tbody td {
+        padding: 0.6rem 0.85rem;
+        border-block-end: 1px solid var(--border);
+      }
+      .itinerary-table tbody td:last-child {
+        border-block-end: 0;
+      }
+      .itinerary-table tbody td:nth-child(3) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.55rem;
+      }
+      .itinerary-table tbody td:nth-child(3)::before {
+        flex: 1 0 100%;
+        margin-block-end: 0.05rem;
+      }
+      .itinerary-table tbody td:nth-child(3) .pin-link {
+        margin: 0;
+      }
+      .itinerary-table tbody td:nth-child(3) .coords-code {
+        display: inline-block;
+        margin: 0;
+      }
+      .itinerary-table tbody td:nth-child(3)::before { content: "📍 " var(--label-3); }
+      .itinerary-table tbody td:nth-child(4)::before { content: "🚃 " var(--label-4); }
+      .itinerary-table tbody td:nth-child(5)::before { content: "📸 " var(--label-5); }
+      .itinerary-table tbody td::before {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--muted);
+        margin-block-end: 0.25rem;
+      }
+      .spot-cell {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 0.7rem;
+      }
+      .thumb-btn {
+        width: 80px;
+        max-width: 80px;
+        height: 80px;
+      }
+    }
+
+    @container itintable (max-width: 959px) {
+      .itinerary-table {
+        table-layout: auto;
+      }
+      .itinerary-table caption {
+        display: block;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.8rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        margin-block-end: 0.65rem;
+      }
+      .itinerary-table,
+      .itinerary-table thead,
+      .itinerary-table tbody,
+      .itinerary-table tr,
+      .itinerary-table th,
+      .itinerary-table td {
+        display: block;
+        width: auto !important;
+        min-width: 0;
       }
 
       .itinerary-table thead {
@@ -815,9 +924,9 @@
       }
 
       .itinerary-table tbody tr {
-        margin: 0 0 0.75rem 0;
+        margin: 0 0 0.85rem 0;
         border: 1px solid var(--border);
-        border-radius: 12px;
+        border-radius: 14px;
         overflow: hidden;
         background: var(--surface);
       }
@@ -831,8 +940,8 @@
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 0.4rem;
-        padding: 0.55rem 0.8rem;
+        gap: 0.45rem;
+        padding: 0.6rem 0.85rem;
         background: var(--surface-2);
         border-inline-end: 0;
         border-block-end: 1px solid var(--border);
@@ -843,7 +952,7 @@
       }
 
       .itinerary-table tbody td {
-        padding: 0.6rem 0.8rem;
+        padding: 0.6rem 0.85rem;
         border-block-end: 1px solid var(--border);
       }
 
@@ -851,30 +960,37 @@
         border-block-end: 0;
       }
 
+      .itinerary-table tbody td:nth-child(3) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.55rem;
+      }
+
+      .itinerary-table tbody td:nth-child(3)::before {
+        flex: 1 0 100%;
+        margin-block-end: 0.05rem;
+      }
+
       .itinerary-table tbody td:nth-child(3) .pin-link {
-        margin-inline-end: 0.45rem;
-        margin-block-end: 0.25rem;
-        vertical-align: middle;
+        margin: 0;
       }
 
       .itinerary-table tbody td:nth-child(3) .coords-code {
         display: inline-block;
-        vertical-align: middle;
-        margin-block-end: 0.25rem;
+        margin: 0;
       }
 
-      .itinerary-table tbody td:nth-child(2)::before { content: var(--label-2); }
-      .itinerary-table tbody td:nth-child(3)::before { content: var(--label-3); }
-      .itinerary-table tbody td:nth-child(4)::before { content: var(--label-4); }
-      .itinerary-table tbody td:nth-child(5)::before { content: var(--label-5); }
+      .itinerary-table tbody td:nth-child(3)::before { content: "📍 " var(--label-3); }
+      .itinerary-table tbody td:nth-child(4)::before { content: "🚃 " var(--label-4); }
+      .itinerary-table tbody td:nth-child(5)::before { content: "📸 " var(--label-5); }
 
       .itinerary-table tbody td::before {
         display: block;
         font-size: 0.72rem;
         font-weight: 700;
-        text-transform: uppercase;
         color: var(--muted);
-        margin-block-end: 0.3rem;
+        margin-block-end: 0.25rem;
       }
 
       .spot-cell {
@@ -883,17 +999,21 @@
         gap: 0.7rem;
       }
       .thumb-btn {
-        width: 76px;
-        max-width: 76px;
-        height: 76px;
+        width: 80px;
+        max-width: 80px;
+        height: 80px;
       }
     }
 
-    @media (max-width: 720px) {
-      .table-wrapper {
-        border: 0;
-        border-radius: 0;
-        background: transparent;
+    @container itintable (max-width: 360px) {
+      .spot-cell {
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .thumb-btn {
+        width: 100%;
+        max-width: 140px;
+        height: 88px;
       }
     }
 
@@ -903,11 +1023,14 @@
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 1rem;
       margin-block-end: 1.25rem;
+      min-width: 0;
     }
 
     .mini-table-scroll {
-      overflow-x: auto;
+      width: 100%;
       max-inline-size: 100%;
+      min-inline-size: 0;
+      overflow-x: auto;
     }
 
     .mini-table {
@@ -926,6 +1049,55 @@
       font-size: 0.76rem;
       color: var(--muted);
       text-transform: uppercase;
+    }
+
+    @media (max-width: 640px) {
+      .mini-table,
+      .mini-table thead,
+      .mini-table tbody,
+      .mini-table tr,
+      .mini-table td {
+        display: block;
+        width: 100%;
+      }
+      .mini-table thead {
+        display: none;
+      }
+      .mini-table tbody {
+        display: grid;
+        gap: 0.6rem;
+      }
+      .mini-table tbody tr {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.45rem 0.7rem;
+        background: var(--surface-2);
+      }
+      .mini-table tbody td {
+        display: grid;
+        grid-template-columns: minmax(95px, 42%) 1fr;
+        gap: 0.25rem 0.6rem;
+        align-items: baseline;
+        padding: 0.28rem 0;
+        border-block-end: 1px dashed var(--border);
+      }
+      .mini-table tbody td:last-child {
+        border-block-end: 0;
+      }
+      .mini-table tbody td::before {
+        content: attr(data-label);
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .mini-table tbody td:first-child {
+        grid-template-columns: 1fr;
+        font-size: 0.88rem;
+        padding-block-end: 0.35rem;
+      }
+      .mini-table tbody td:first-child::before {
+        display: none;
+      }
     }
 
     .checklist {
@@ -1099,9 +1271,9 @@
     <!-- Hero -->
     <header class="hero">
       <div class="hero-body">
-        <span class="hero-eyebrow">📸 Tokyo Winter Photo-First Itinerary · Zero-Backtracking</span>
+        <span class="hero-eyebrow">✅ จองครบทุกอย่างแล้ว · Tokyo Photo Trip 4–7 ธ.ค.</span>
         <h1>แพลนทริปญี่ปุ่น โตเกียว–ฟูจิ<br>4–7 ธันวาคม 2569 (2026)</h1>
-        <p>จัดเส้นทางรถไฟฟ้าแบบเดินหน้าเป็นเส้นตรง ไม่อ้อมไปอ้อมมา ล็อกเวลาแสง <strong>Shibuya Sky Sunset (16:27)</strong> และ <strong>Tokyo Tower ฟ้าม่วงแสงเช้า (06:09–06:37)</strong> พร้อมแผนที่จริง พิกัดจุดยืนเป๊ะๆ และทริคเลี่ยงคิวสำหรับสายถ่ายรูป</p>
+        <p>อัปเดตตามการจองจริงครบทั้งหมด (ผู้ใหญ่ 2 ท่าน): โรงแรม <strong>APA Kodemmacho</strong> · <strong>Shibuya Sky (4 ธ.ค. 17:40–17:59)</strong> · <strong>Tokyo DisneySea (5 ธ.ค.)</strong> · <strong>ทัวร์ฟูจิ 6 จุด Klook (6 ธ.ค. 07:00)</strong> · <strong>Roppongi 52F (6 ธ.ค. 19:00)</strong> และ <strong>Tokyo Tower แสงเช้าฟ้าม่วง (7 ธ.ค. 06:09–06:37)</strong></p>
         <div class="flight-strip">
           <div class="flight-pill">
             <strong>✈️ ขาไป: ZIPAIR ZG052</strong>
@@ -1112,34 +1284,36 @@
             <span>7 ธ.ค. 17:00 (NRT T1) → 7 ธ.ค. 22:15 (BKK)</span>
           </div>
           <div class="flight-pill">
-            <strong>🏨 ที่พักหลัก (Base Hotel)</strong>
-            <span>APA Hotel Kodemmacho Ekimae (Hibiya Line)</span>
+            <strong>🏨 ที่พัก (ยืนยันแล้ว · ห้องปลอดบุหรี่)</strong>
+            <span>APA Hotel Kodemmacho-Ekimae · ผู้ใหญ่ 2 ท่าน (4–7 ธ.ค.)</span>
           </div>
         </div>
       </div>
       <div class="hero-media">
         <img src="images/keyakizaka.jpg" alt="ไฟคริสต์มาสถนน Keyakizaka Roppongi Hills มองตรงสู่หอคอย Tokyo Tower" width="960" height="620" fetchpriority="high">
-        <div class="hero-media-caption">✨ ไฮไลต์หน้าหนาว ธ.ค.: Keyakizaka Christmas Illumination + Shibuya Sky Sunset ข้างฟูจิ + Tokyo Tower ฟ้าม่วงเช้าตรู่</div>
+        <div class="hero-media-caption">✨ ไฮไลต์หน้าหนาว ธ.ค.: Keyakizaka Christmas Illumination + Shibuya Sky + DisneySea + Fuji 6 จุด + Tokyo Tower ฟ้าม่วง</div>
       </div>
     </header>
 
-    <!-- Compact Hotel Summary + Urgent Alert Strip -->
+    <!-- Compact Hotel Summary + Booking Rules Strip -->
     <div class="top-summary-grid">
       <section class="hotel-card" aria-label="ข้อมูลโรงแรมที่พักหลัก">
-        <h2>🏨 ฐานที่พัก: APA Hotel Kodemmacho Ekimae <a class="pin-link" style="margin:0;font-size:0.75rem;" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.690166,139.779676">📍 หมุดโรงแรม</a></h2>
+        <h2>🏨 ที่พักยืนยันแล้ว: APA Hotel Kodemmacho-Ekimae <a class="pin-link" style="margin:0;font-size:0.75rem;" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.690166,139.779676">📍 หมุดโรงแรม</a></h2>
         <ul>
+          <li><strong>สถานะจอง:</strong> ✅ <strong>Confirmed (Agoda)</strong> · 1 ห้อง · ผู้ใหญ่ 2 ท่าน · <strong>ห้องปลอดบุหรี่อนุมัติแล้ว</strong> (4–7 ธ.ค. 2569)</li>
           <li><strong>สถานีหลัก:</strong> <strong>Kodemmacho (H15 · Hibiya Line)</strong> ทางออก 1 เดิน 2 นาที · <em>⚠️ มีกระเป๋าใหญ่ใช้ลิฟต์ฝั่ง <strong>Jisshi Park / Sumitomo Seimei</strong></em></li>
-          <li><strong>ข้อดีกับทริปนี้:</strong> ไป <strong>Disneyland</strong> ต่อที่ Hatchobori เร็วมาก (ไม่ผ่านอุโมงค์ Tokyo Sta.) · คืน Roppongi นั่ง Hibiya ตรงกลับหน้าโรงแรม · เช้า 05:34 ตรงสู่ Kamiyacho ทันฟ้าม่วง!</li>
-          <li><strong>เวลา:</strong> Check-in 15:00 / Check-out 10:00 · <strong>รับฝากกระเป๋าฟรี 24 ชม.</strong> (ทั้งก่อนเช็กอินและหลังเช็กเอาท์)</li>
+          <li><strong>ข้อดีกับทริปนี้:</strong> ไป <strong>DisneySea</strong> ต่อที่ Hatchobori เร็วมาก · คืน Roppongi นั่ง Hibiya ตรงกลับหน้าโรงแรม · เช้า 05:34 ตรงสู่ Kamiyacho ทันฟ้าม่วง!</li>
+          <li><strong>เวลา:</strong> Check-in 15:00 / Check-out 10:00 · <strong>รับฝากกระเป๋าฟรี 24 ชม.</strong> (ฝากได้ทันทีเช้าวันที่ 4 ธ.ค.)</li>
         </ul>
       </section>
 
-      <section class="alert-card" aria-label="แจ้งเตือนเร่งด่วนก่อนเดินทาง">
-        <h2>🚨 แจ้งเตือนด่วนมาก (เช็กวันนี้เลย!)</h2>
+      <section class="alert-card" aria-label="กติกาสำคัญจากบัตรที่จองแล้ว">
+        <h2>✅ จองครบทุกใบแล้ว — กฎห้ามพลาดวันใช้งานจริง!</h2>
         <ul>
-          <li><strong>Shibuya Sky เย็น 4 ธ.ค.:</strong> เปิดจองแล้วตั้งแต่ 20 พ.ย.! รีบจองรอบ <strong>15:20 / 15:40</strong> (¥3,400) หากรอบนี้เต็มให้กด 14:40–15:00 แล้วยาวถึง 16:27 (พกพาสปอร์ตตัวจริง)</li>
-          <li><strong>Disneyland เสาร์ 5 ธ.ค. &amp; ทัวร์ฟูจิ อาทิตย์ 6 ธ.ค.:</strong> ช่วงคริสต์มาสเต็มไวมาก ควรจองล่วงหน้าทันที (เลือกทัวร์ฟูจิขึ้น-ลง <strong>Tokyo Station</strong> หรือ <strong>Shinjuku</strong>)</li>
-          <li><strong>ZIPAIR ขากลับ 7 ธ.ค. (NRT T1 North Wing):</strong> บิน 17:00 น. — <strong>ปิดเช็กอินเป๊ะ 16:00 น.</strong> แพลนนี้จับ Access Express จาก Asakusa ถึงสนามบิน ~14:15 น.</li>
+          <li><strong>Shibuya Sky (4 ธ.ค. รอบ 17:40–17:59):</strong> 🛂 <strong>ต้องพกพาสปอร์ตตัวจริงทุกคน!</strong> (QR บน Voucher ใช้ตรวจสอบกับเจ้าหน้าที่เท่านั้น) · รอชม Sunset 16:27 ที่ชิบูย่าก่อนเข้าตึก 17:30</li>
+          <li><strong>Tokyo DisneySea (5 ธ.ค. · ¥12,400/คน):</strong> 📱 <strong>แสดง QR บนหน้าจอมือถือเท่านั้น (ไม่รับตั๋วกระดาษที่พิมพ์!)</strong> · เดินผ่านเข้าประตูได้เลย ห้ามขาตั้งกล้อง/ไม้เซลฟี่</li>
+          <li><strong>ทัวร์ฟูจิ 6 จุด (6 ธ.ค. นัดพบ 07:00 น.):</strong> 🚐 ที่ <strong>Tokyo Sta. Marunouchi North Exit</strong> (รถรอสูงสุด 5 นาที! ควรออกจากโรงแรม ~06:20 น.) · ขากลับ 18:00 เลือกลง <strong>SMBC Shinjuku Nishiguchi</strong></li>
+          <li><strong>Roppongi 52F (6 ธ.ค. 19:00 น.):</strong> 🎟️ รวมเครื่องดื่มไร้แอลกอฮอล์ 1 แก้ว · <strong>ต้องนำ Voucher ไปแลกบัตรจริงที่เคาน์เตอร์ประชาสัมพันธ์ชั้น 3 ในวันที่เข้าชม</strong></li>
         </ul>
       </section>
     </div>
@@ -1168,13 +1342,12 @@
         <article class="day-block" data-day="1">
           <div class="day-banner">
             <div>
-              <h3>Day 1 · ศุกร์ที่ 4 ธ.ค. 2569 — เส้นตรงโซนตะวันตก: โทริอิแดง → วัดแมวกวัก → แสงเย็น Shibuya Sky → นีออน Kabukicho</h3>
-              <p class="flow-path">เส้นทางไม่อ้อม: NRT T1 → ฝากกระเป๋า APA Kodemmacho → Hie Shrine → Gotokuji → Shibuya Crossing → Shibuya Sky → Kabukicho → กลับโรงแรม (ย้ายบันได Tokyo Tower ไปเช้าวันที่ 7 เพื่อตัดคิว 60 นาที!)</p>
+              <h3>Day 1 · ศุกร์ที่ 4 ธ.ค. 2569 — เส้นตรงโซนตะวันตก: โทริอิแดง → วัดแมวกวัก → แสงเย็นชิบูย่า → Shibuya Sky (17:40) → Kabukicho</h3>
+              <p class="flow-path">เส้นทางไม่อ้อม: NRT T1 → ฝากกระเป๋า APA Kodemmacho → Hie Shrine → Gotokuji (+มื้อเที่ยง Shimokitazawa) → Shibuya Crossing (แสงเย็น 16:27) → Shibuya Sky (จอง 17:40–17:59) → Kabukicho → กลับโรงแรม</p>
             </div>
             <div class="sun-badges">
-              <span class="badge sunset">🌇 Golden Hour 15:49</span>
-              <span class="badge sunset">☀️ Sunset 16:27 (242.9°)</span>
-              <span class="badge dawn">🌆 Blue End 16:56</span>
+              <span class="badge sunset">🌇 Sunset 16:27 (Shibuya)</span>
+              <span class="badge dawn">🌆 Shibuya Sky จอง 17:40–17:59</span>
               <span class="badge transit">🚃 รถไฟรวม ¥2,463</span>
             </div>
           </div>
@@ -1253,15 +1426,15 @@
                   </tr>
 
                   <tr>
-                    <th scope="row"><span class="time-main">14:45–15:20</span><span class="time-tag">High Angle</span></th>
+                    <th scope="row"><span class="time-main">15:10–17:15</span><span class="time-tag lock-sunset">🌇 Sunset &amp; Blue Hour</span></th>
                     <td>
                       <div class="spot-cell">
-                        <button type="button" class="thumb-btn" data-full="images/shibuya_crossing.jpg" data-title="Shibuya Crossing — มุมสูงห้าแยกชิบูย่า" data-meta="พิกัด 35.659495, 139.700498 · ดาดฟ้า MAGNET by SHIBUYA109 (¥1,500) หรือ Mark City 2F (ฟรี)">
+                        <button type="button" class="thumb-btn" data-full="images/shibuya_crossing.jpg" data-title="Shibuya Crossing — มุมสูงห้าแยก &amp; แสงเย็นก่อนขึ้น Shibuya Sky" data-meta="พิกัด 35.659495, 139.700498 · Golden Hour 15:49 → Sunset 16:27 → Blue End 16:56">
                           <img src="images/shibuya_crossing.jpg" alt="มุมสูงห้าแยก Shibuya Crossing โตเกียว" width="96" height="72" loading="lazy">
                         </button>
                         <div>
-                          <p class="spot-title">Shibuya Crossing (มุมสูงห้าแยก)</p>
-                          <p class="spot-sub"><strong>MAGNET by SHIBUYA109</strong> Rooftop (10:00–22:00, ~¥1,500) = มุมเป๊ะตามรูปตัวอย่าง #6 · <em>ทางเลือกฟรี: ทางเชื่อม Mark City 2F</em></p>
+                          <p class="spot-title">Shibuya Crossing + แสงเย็น (MAGNET Rooftop / Mark City)</p>
+                          <p class="spot-sub"><strong>MAGNET by SHIBUYA109</strong> Rooftop (10:00–22:00, ~¥1,500) = มุมเป๊ะตามรูป #6 · <em>ฟรี: ทางเชื่อม Mark City 2F / ชั้นล่าง Scramble Square</em></p>
                         </div>
                       </div>
                     </td>
@@ -1270,19 +1443,19 @@
                       <span class="coords-code">35.659495, 139.700498</span>
                     </td>
                     <td>Gotokuji → Shimokitazawa (Odakyu 3–4 นาที) → เปลี่ยนเป็น <strong>Keio Inokashira Line</strong> → Shibuya (7 นาที · รวม <strong>¥272 IC</strong>)</td>
-                    <td class="photo-tip"><span class="lens-chip">24mm / 0.5x–1x</span><span class="lens-chip">Shutter 1/10s</span><br>พิงขอบกระจกชั้นดาดฟ้า MAGNET ถ่ายจังหวะไฟเขียวคนเดินตัดกันทุก 2 นาที ลองลากสปีด 1/8s–1/15s ให้ฝูงคนไหลเป็นเส้น Motion Blur!</td>
+                    <td class="photo-tip"><span class="lens-chip">24mm / 0.5x–1x</span><span class="lens-chip">Sunset 16:27 / Blue 16:56</span><br>ใช้เวลา 15:49–17:00 เก็บแสงสีทองและ Blue Hour มุมสูงห้าแยกชิบูย่า + ลากสปีด 1/10s ให้ฝูงคนไหลสวย จากนั้นเดินข้ามเข้า Scramble Square 17:15 เพื่อต่อคิวขึ้นชั้น 14 ล่วงหน้า</td>
                   </tr>
 
                   <tr>
-                    <th scope="row"><span class="time-main">15:30–17:15</span><span class="time-tag lock-sunset">🔥 LOCK: SUNSET</span></th>
+                    <th scope="row"><span class="time-main">17:40–18:55</span><span class="time-tag lock-night">✅ จองรอบ 17:40–17:59</span></th>
                     <td>
                       <div class="spot-cell">
-                        <button type="button" class="thumb-btn" data-full="images/shibuya_sky.jpg" data-title="Shibuya Sky — แสงเย็น Golden Hour & Sunset ข้างภูเขาไฟฟูจิ" data-meta="พิกัด 35.658379, 139.702216 · Sunset 16:27 น. ทิศ 242.9° (ฟูจิอยู่ทิศ 249.7° ห่างแค่ 6.8°!)">
-                          <img src="images/shibuya_sky.jpg" alt="วิวพระอาทิตย์ตกและเมืองโตเกียวจากดาดฟ้า Shibuya Sky" width="96" height="72" loading="lazy">
+                        <button type="button" class="thumb-btn" data-full="images/shibuya_sky.jpg" data-title="Shibuya Sky — วิวกลางคืน &amp; เส้นไฟเมืองโตเกียว" data-meta="พิกัด 35.658379, 139.702216 · จองแล้ว Klook รอบเข้า 17:40–17:59 (ต้องใช้พาสปอร์ตตัวจริง!)">
+                          <img src="images/shibuya_sky.jpg" alt="วิวเมืองโตเกียวจากดาดฟ้า Shibuya Sky" width="96" height="72" loading="lazy">
                         </button>
                         <div>
-                          <p class="spot-title">Shibuya Sky (ดาดฟ้าแสงเย็น–ค่ำ)</p>
-                          <p class="spot-sub">10:00–22:30 (รอบบ่าย-เย็น ¥3,400 ออนไลน์) · จองรอบเข้า <strong>15:20 หรือ 15:40 น.</strong> · พกพาสปอร์ตตัวจริง!</p>
+                          <p class="spot-title">Shibuya Sky (ดาดฟ้าวิวกลางคืน — จองแล้ว!)</p>
+                          <p class="spot-sub">✅ <strong>บัตร Klook รอบเข้า 17:40–17:59 น. (ผู้ใหญ่ 2 ท่าน)</strong> · 🛂 <strong>ต้องพกพาสปอร์ตตัวจริงทุกคน</strong> (QR ใช้ตรวจประกอบเท่านั้น!)</p>
                         </div>
                       </div>
                     </td>
@@ -1290,12 +1463,12 @@
                       <a class="pin-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.658379,139.702216">📍 เปิด Google Maps</a>
                       <span class="coords-code">35.658379, 139.702216</span>
                     </td>
-                    <td>เดินข้ามมาตึก <strong>Shibuya Scramble Square</strong> ขึ้นลิฟต์ชั้น 14 (~3 นาทีจาก Crossing)</td>
-                    <td class="photo-tip"><span class="lens-chip">24–70mm</span><span class="lens-chip">Sunset Az 242.9°</span><span class="lens-chip">Fuji 249.7°</span><br><strong>ฟิสิกส์แสงเป๊ะ:</strong> พระอาทิตย์ตก <strong>16:27 น.</strong> ห่างยอดฟูจิแค่ <strong>6.8°</strong>! ขึ้นถึงปุ๊บฝากกระเป๋า/หมวกล็อกเกอร์ชั้น 46 (เหรียญ ¥100 ได้คืน, กล้องต้องมีสายคล้อง) แล้วรีบเก็บมุม <strong>บันไดเลื่อน Sky Gate</strong> (รูป #2) → ต่อคิวมุม <strong>Sky Edge</strong> → อยู่ต่อจน Blue Hour 16:56 น.</td>
+                    <td>เดินข้ามมาตึก <strong>Shibuya Scramble Square</strong> ขึ้นลิฟต์ชั้น 14 (~3 นาทีจาก Crossing) · ถึงหน้าทางเข้า 17:25–17:30</td>
+                    <td class="photo-tip"><span class="lens-chip">24–70mm f/2.8</span><span class="lens-chip">ISO 1600–3200</span><br>ขึ้นปุ๊บฝากกระเป๋า/หมวกล็อกเกอร์ชั้น 46 (เหรียญ ¥100 ได้คืน, <strong>กล้องต้องมีสายคล้อง</strong>) เก็บมุม <strong>บันไดเลื่อนไฟกลางคืน Sky Gate</strong> (รูป #2), มุม <strong>Sky Edge</strong> ส่องวิวห้าแยกชิบูย่าสว่างไสว, และเส้นไฟ Tokyo Tower + Shinjuku ทางทิศตะวันออก/เหนือ!</td>
                   </tr>
 
                   <tr>
-                    <th scope="row"><span class="time-main">17:35–19:30</span><span class="time-tag lock-night">Neon Night</span></th>
+                    <th scope="row"><span class="time-main">19:10–20:45</span><span class="time-tag lock-night">Neon Night</span></th>
                     <td>
                       <div class="spot-cell">
                         <button type="button" class="thumb-btn" data-full="images/kabukicho.jpg" data-title="Kabukicho Ichibangai — ถนนป้ายนีออนชินจูกุ" data-meta="พิกัดเป๊ะจากรูปตัวอย่าง: 35.6943626, 139.7011979">
@@ -1323,13 +1496,13 @@
         <article class="day-block" data-day="2">
           <div class="day-banner">
             <div>
-              <h3>Day 2 · เสาร์ที่ 5 ธ.ค. 2569 — Tokyo Disneyland (ไปง่ายมาก ต่อรถที่ Hatchobori ไม่ต้องเดินไกลใน Tokyo Sta.!)</h3>
-              <p class="flow-path">เส้นทางตรง: APA Hotel Kodemmacho → Hibiya Line (4 นาที) → Hatchobori → JR Keiyo Line (12 นาที) → Maihama → Disneyland → กลับทางเดิม</p>
+              <h3>Day 2 · เสาร์ที่ 5 ธ.ค. 2569 — Tokyo DisneySea (✅ จอง 1-Day Passport แล้ว ¥12,400/คน!)</h3>
+              <p class="flow-path">เส้นทางตรง: APA Kodemmacho → Hibiya (4 นาที) → Hatchobori → JR Keiyo (12 นาที) → Maihama → Disney Resort Line Monorail (9 นาที) → Tokyo DisneySea → กลับทางเดิม</p>
             </div>
             <div class="sun-badges">
               <span class="badge">☀️ Sunrise 06:35</span>
-              <span class="badge sunset">🌇 Castle Blue Hour 16:27–16:56</span>
-              <span class="badge transit">🚃 รถไฟไป-กลับ ¥780</span>
+              <span class="badge sunset">🌇 Harbor Blue Hour 16:27–16:56</span>
+              <span class="badge transit">🚃 รถไฟ+Monorail ไป-กลับ ¥1,380</span>
             </div>
           </div>
 
@@ -1347,42 +1520,42 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row"><span class="time-main">07:35–08:15</span><span class="time-tag">⚡ Hatchobori Shortcut</span></th>
+                    <th scope="row"><span class="time-main">07:30–08:25</span><span class="time-tag">⚡ Hatchobori + Monorail</span></th>
                     <td>
                       <div class="spot-cell">
                         <div>
-                          <p class="spot-title">เดินทางไปสถานี Maihama ผ่านจุดเปลี่ยน Hatchobori</p>
-                          <p class="spot-sub">ข้อดีของการพัก Kodemmacho: <strong>ประหยัดเวลาเดินอุโมงค์ใต้ดิน Tokyo Sta. ไปได้ 15 นาที!</strong> เปลี่ยนสายที่ Hatchobori เดินใกล้มาก</p>
+                          <p class="spot-title">Hatchobori Shortcut → Maihama → Disney Resort Line</p>
+                          <p class="spot-sub">พัก Kodemmacho ช่วยประหยัดเวลาเดินอุโมงค์ Tokyo Sta. 15 นาที · จาก Maihama ต่อโมโนเรลเข้า <strong>Tokyo DisneySea Station</strong></p>
                         </div>
                       </div>
                     </td>
                     <td>
-                      <a class="pin-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.674006,139.776469">📍 Hatchobori Sta.</a>
-                      <span class="coords-code">35.674006, 139.776469</span>
+                      <a class="pin-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.635263,139.885117">📍 Resort Gateway Sta.</a>
+                      <span class="coords-code">35.635263, 139.885117</span>
                     </td>
-                    <td><strong>Hibiya Line</strong> Kodemmacho → Hatchobori (<strong>3–4 นาที</strong>) → เดินเปลี่ยนสาย ~4 นาที → <strong>JR Keiyo Line</strong> → Maihama (<strong>12 นาที</strong> · รวม <strong>~¥390 IC</strong>)</td>
-                    <td class="photo-tip"><strong>⚠️ กฎกล้อง Disney:</strong> ห้ามนำขาตั้งกล้อง (Tripod), ขาตั้งเดี่ยว (Monopod) และไม้เซลฟี่ยืดได้เข้าปาร์ค! วันเสาร์ควรถึงหน้าประตู ~08:15 น. (คิวตรวจกระเป๋ายาว)</td>
+                    <td><strong>Hibiya Line</strong> Kodemmacho → Hatchobori (3–4 นาที) → <strong>JR Keiyo Line</strong> → Maihama (12 นาที, ~¥390) → ต่อ <strong>Disney Resort Line Monorail</strong> (~9 นาที, <strong>¥300 IC</strong>)</td>
+                    <td class="photo-tip"><strong>⚠️ กฎตั๋ว &amp; กล้อง DisneySea:</strong><br>• <strong>แสดง QR Code บนหน้าจอมือถือทุกคน (ห้ามพิมพ์กระดาษ!)</strong> สแกนเข้า Gate ได้เลยไม่ต้องแวะบูธตั๋ว<br>• ห้ามนำขาตั้งกล้อง (Tripod), Monopod และไม้เซลฟี่ยืดได้เข้าปาร์ค! วันเสาร์ควรถึงก่อน 08:25 (คิวสแกนกระเป๋ายาว)</td>
                   </tr>
 
                   <tr>
-                    <th scope="row"><span class="time-main">08:30–20:30</span><span class="time-tag lock-sunset">Disney Christmas</span></th>
+                    <th scope="row"><span class="time-main">08:45–21:00</span><span class="time-tag lock-sunset">✅ จองแล้ว · DisneySea</span></th>
                     <td>
                       <div class="spot-cell">
-                        <button type="button" class="thumb-btn" data-full="images/disneyland.jpg" data-title="Tokyo Disneyland — Cinderella Castle & Disney Christmas" data-meta="พิกัด 35.632659, 139.881417 · ค่าเข้าวันเสาร์ช่วง Peak ¥7,900–¥10,900">
-                          <img src="images/disneyland.jpg" alt="ปราสาทซินเดอเรลล่าที่ Tokyo Disneyland" width="96" height="72" loading="lazy">
+                        <button type="button" class="thumb-btn" data-full="images/disneysea.jpg" data-title="Tokyo DisneySea — Mediterranean Harbor &amp; Disney Christmas" data-meta="พิกัด 35.627259, 139.884411 · จองแล้ว 1-Day Passport ¥12,400/คน (ใช้ QR บนมือถือเท่านั้น)">
+                          <img src="images/disneysea.jpg" alt="วิวท่าเรือ Mediterranean Harbor ยามค่ำคืนที่ Tokyo DisneySea" width="96" height="72" loading="lazy">
                         </button>
                         <div>
-                          <p class="spot-title">Tokyo Disneyland (เต็มวัน + พาเหรดคริสต์มาส)</p>
-                          <p class="spot-sub">เปิด ~09:00–21:00 · ตั๋ววันเสาร์ ~¥9,400–¥10,900 · ใช้แอป Tokyo Disney Resort กด Standby Pass / DPA ทันทีที่สแกนเข้าประตู</p>
+                          <p class="spot-title">Tokyo DisneySea (เต็มวัน · Disney Christmas)</p>
+                          <p class="spot-sub">✅ <strong>1-Day Passport จองแล้ว (¥12,400/คน · 2 ท่าน)</strong> · เปิดมาตรฐาน ~09:00–21:00 · สแกนเข้าแล้วรีบจอง Standby Pass / DPA ในแอปทันที</p>
                         </div>
                       </div>
                     </td>
                     <td>
-                      <a class="pin-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.632659,139.881417">📍 เปิด Google Maps</a>
-                      <span class="coords-code">35.632659, 139.881417</span>
+                      <a class="pin-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.627259,139.884411">📍 เปิด Google Maps</a>
+                      <span class="coords-code">35.627259, 139.884411</span>
                     </td>
-                    <td>เดิน 5 นาทีจากทางออก South Gate สถานี Maihama · ขากลับ JR Keiyo → Hatchobori → Hibiya Line → Kodemmacho (<strong>~¥390 IC</strong>)</td>
-                    <td class="photo-tip"><span class="lens-chip">24–70mm</span><span class="lens-chip">Blue Hour 16:30</span><br>• <strong>09:00–10:30:</strong> แสงเช้าเฉียงส่องหน้าปราสาทซินเดอเรลล่าและต้นคริสต์มาส World Bazaar<br>• <strong>16:25–16:55 (ห้ามพลาด!):</strong> ถ่ายเงาสะท้อนปราสาทเปิดไฟตัดฟ้าสีน้ำเงินเข้มตรงสะพานข้างคูน้ำฝั่ง Tomorrowland/Fantasyland<br>• <strong>19:00+:</strong> ถ่ายพาเหรดไฟกลางคืนด้วย ISO 3200, f/2.8, 1/200s</td>
+                    <td>ลงสถานี Monorail <strong>Tokyo DisneySea Station</strong> หน้าปาร์คพอดี · ขากลับ: Monorail (¥300) → Maihama → Hatchobori → Kodemmacho (~¥390)</td>
+                    <td class="photo-tip"><span class="lens-chip">24–70mm</span><span class="lens-chip">Blue Hour 16:27–16:56</span><br>• <strong>09:00–10:30:</strong> แสงเช้าใสส่องหน้าภูเขาไฟ <strong>Mount Prometheus</strong> &amp; อาคารสีพาสเทล <strong>Mediterranean Harbor</strong><br>• <strong>16:25–16:56 (ห้ามพลาด!):</strong> ถ่ายสะพาน <strong>Ponte Vecchio</strong> และท่าเรืออิตาลีเปิดไฟสีทองสะท้อนน้ำตัดฟ้าคราม + ต้นคริสต์มาสยักษ์ <strong>American Waterfront</strong><br>• <strong>กลางคืน:</strong> โชว์น้ำ <em>Believe! Sea of Dreams</em> &amp; Fantasy Springs (ISO 3200, f/2.8, กันสั่น)</td>
                   </tr>
                 </tbody>
               </table>
@@ -1393,13 +1566,13 @@
         <article class="day-block" data-day="3">
           <div class="day-banner">
             <div>
-              <h3>Day 3 · อาทิตย์ที่ 6 ธ.ค. 2569 — ทัวร์ฟูจิ Klook → Roppongi Tokyo City View + ไฟคริสต์มาส Keyakizaka → Hamamatsucho / Zojo-ji</h3>
-              <p class="flow-path">เส้นทางไม่อ้อม: APA Kodemmacho → JR Shin-Nihombashi (2 นาที) → Tokyo Sta. (ทัวร์ฟูจิ) → Roppongi Hills 52F → Keyakizaka (ปิดไฟ 22:00) → Oedo 6 นาที → Daimon/Zojo-ji → Toei Asakusa / Hibiya กลับโรงแรม</p>
+              <h3>Day 3 · อาทิตย์ที่ 6 ธ.ค. 2569 — ทัวร์ฟูจิ 6 จุด (✅ นัดพบ 07:00 Tokyo Sta.) → Roppongi 52F (✅ จอง 19:00) → Keyakizaka → Daimon/Zojo-ji</h3>
+              <p class="flow-path">เส้นทางไม่อ้อม: APA Kodemmacho (ออก 06:20) → JR Shin-Nihombashi → Tokyo Sta. Marunouchi North Exit (07:00) → [6 จุดฟูจิ: Yamanaka Hirano → Hikawa Clock Shop → Chureito → Oshino Hakkai → Lawson Town Hall → Oishi Park] → 18:00 ลง SMBC Shinjuku Nishiguchi → Oedo (10 นาที) → Roppongi (19:00) → Keyakizaka → Zojo-ji</p>
             </div>
             <div class="sun-badges">
               <span class="badge">🏔️ ฟูจิ ~0–10°C</span>
-              <span class="badge lock-night" style="border-color:var(--blue);color:var(--blue);">🎄 Keyakizaka ปิดไฟ 22:00</span>
-              <span class="badge transit">🚃 รถไฟในเมือง ¥763</span>
+              <span class="badge lock-night" style="border-color:var(--blue);color:var(--blue);">🎄 Roppongi 19:00 + Keyakizaka (ปิดไฟ 22:00)</span>
+              <span class="badge transit">🚃 รถไฟในเมือง ¥775</span>
             </div>
           </div>
 
@@ -1417,36 +1590,56 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row"><span class="time-main">07:30–18:30</span><span class="time-tag">Day Tour</span></th>
+                    <th scope="row"><span class="time-main">06:20–07:00</span><span class="time-tag lock-dawn">⏰ ห้ามสาย (รอ 5 นาที!)</span></th>
                     <td>
                       <div class="spot-cell">
-                        <button type="button" class="thumb-btn" data-full="images/fuji_chureito.jpg" data-title="Mt. Fuji & Chureito Pagoda — ทัวร์ฟูจิ Klook" data-meta="เจดีย์แดง Chureito (35.501287, 138.801356) & ทะเลสาบ Kawaguchiko (35.513060, 138.744824)">
+                        <div>
+                          <p class="spot-title">จุดนัดพบทัวร์ฟูจิ: Tokyo Sta. Marunouchi-Kitaguchi</p>
+                          <p class="spot-sub">ที่อยู่: 1 Chome-9 Marunouchi (Marunouchi North Exit) · เวลานัด <strong>07:00 น. เป๊ะ</strong> (ตามกฎทัวร์: คนขับรอได้สูงสุด 5 นาที!)</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <a class="pin-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.681955,139.765798">📍 Marunouchi North Exit</a>
+                      <span class="coords-code">35.681955, 139.765798</span>
+                    </td>
+                    <td>ออกจาก APA 06:20 เดิน 5 นาทีไป <strong>JR Shin-Nihombashi</strong> → <strong>JR Sobu Rapid</strong> (รอบ ~06:34–06:36 · <strong>1 สถานี 2 นาที, ¥157 IC</strong>) → เดินขึ้นป้าย Marunouchi North Exit</td>
+                    <td class="photo-tip"><em>⚠️ เช็กเวลารถไฟอาทิตย์ 06:30 น. ใน Google Maps ก่อนนอน เผื่อเวลาเดินออกจากชานชาลาใต้ดิน Shin-Nihombashi ขึ้นมาด้านบนด้วย</em></td>
+                  </tr>
+
+                  <tr>
+                    <th scope="row"><span class="time-main">07:00–18:00</span><span class="time-tag lock-sunset">✅ จองแล้ว · Klook 6 จุด</span></th>
+                    <td>
+                      <div class="spot-cell">
+                        <button type="button" class="thumb-btn" data-full="images/fuji_chureito.jpg" data-title="Mt. Fuji Small Group Tour — เส้นทางจริง 6 จุด Klook" data-meta="1) Lake Yamanaka Hirano 2) Hikawa Clock Shop 3) Chureito Pagoda 4) Oshino Hakkai 5) Lawson Town Hall 6) Oishi Park">
                           <img src="images/fuji_chureito.jpg" alt="เจดีย์แดง Chureito Pagoda พร้อมฉากหลังภูเขาไฟฟูจิหิมะปกคลุม" width="96" height="72" loading="lazy">
                         </button>
                         <div>
-                          <p class="spot-title">Fuji Day Tour via Klook (ฟูจิ–คาวากุจิโกะ)</p>
-                          <p class="spot-sub">เลือกทัวร์ขึ้น-ลง <strong>Tokyo Station</strong> (JR Shin-Nihombashi แค่ 1 สถานี 2 นาที!) หรือ <strong>Shinjuku</strong> (จาก Bakuro-yokoyama 15 นาที · ขากลับต่อ Oedo ไป Roppongi 8 นาที)</p>
+                          <p class="spot-title">Mt. Fuji Small Group Day Tour (1–9 คน · 6 จุดเป๊ะ)</p>
+                          <p class="spot-sub"><strong>1.</strong> ริมทะเลสาบยามานากะ ชิราโนะ/ฮิราโนะ (40 น.) → <strong>2.</strong> ร้านนาฬิกาฮิกาวะ (20 น.) → <strong>3.</strong> เจดีย์ 5 ชั้นชูเรโตะ (1 ชม.) → <strong>4.</strong> Oshino Hakkai (1 ชม.) → <strong>5.</strong> Lawson Town Hall (20 น.) → <strong>6.</strong> สวนโออิชิ คาวากุจิโกะ (40 น.)</p>
                         </div>
                       </div>
                     </td>
                     <td>
                       <a class="pin-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.501287,138.801356">📍 Chureito Pagoda</a>
                       <span class="coords-code">35.501287, 138.801356</span>
+                      <a class="pin-link" style="margin-top:0.25rem;" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.498535,138.756275">📍 Lawson Town Hall</a>
+                      <a class="pin-link" style="margin-top:0.25rem;" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.523290,138.746537">📍 Oishi Park</a>
                     </td>
-                    <td>ขาไป: เดิน 5 นาทีไป JR Shin-Nihombashi → <strong>JR Sobu Rapid</strong> → Tokyo Sta. (<strong>2 นาที, ¥155 IC</strong>) · รถบัสทัวร์ Klook · ขากลับลง Tokyo Sta. (ต่อ subway ~18 นาที ¥210) หรือ Shinjuku (Oedo 8 นาที ¥220)</td>
-                    <td class="photo-tip"><span class="lens-chip">35–70mm</span><span class="lens-chip">CPL Filter</span><br>ต้น ธ.ค. เป็นช่วงที่<strong>โอกาสเห็นฟูจิฟ้าใสสูงที่สุดของปี!</strong> ช่วงเช้าที่ Chureito แดดส่องยอดหิมะจากซ้ายสวยมาก · <strong>⚠️ หนาว 0–5°C:</strong> เก็บแบตกล้องสำรองในกระเป๋าเสื้อด้านในกันแบตดับ</td>
+                    <td>รถบัส/รถตู้ทัวร์พร้อมคนขับ-ไกด์ · <strong>18:00 จุดส่งกลับแนะนำ:</strong> ลงที่ <strong>SMBC Bank Shinjuku Nishiguchi</strong> (1-7-1 Nishishinjuku · <code>35.691864, 139.697731</code>) หรือ <strong>Tokyo Sta. North Exit</strong></td>
+                    <td class="photo-tip"><span class="lens-chip">24–135mm</span><span class="lens-chip">0–5°C เตรียมแบตอุ่น</span><br>• <strong>Yamanaka Hirano (40 น.):</strong> เงาฟูจิสะท้อนน้ำ + หงส์<br>• <strong>Hikawa Clock Shop (20 น.):</strong> ซูม 70–135mm ดึงฟูจิท้ายถนน (<code>35.49269, 138.80408</code>)<br>• <strong>Chureito &amp; Oshino:</strong> แสงเช้า-สายสว่างสวย · <strong>Lawson &amp; Oishi Park:</strong> ถ่ายในเขตรั้วที่อนุญาต ระวังจราจร + พกแบตกล้องไว้ในเสื้อด้านใน</td>
                   </tr>
 
                   <tr>
-                    <th scope="row"><span class="time-main">19:05–20:05</span><span class="time-tag lock-night">Night Skyline</span></th>
+                    <th scope="row"><span class="time-main">19:00–20:05</span><span class="time-tag lock-night">✅ จองรอบ 19:00 · 3F แลกบัตร</span></th>
                     <td>
                       <div class="spot-cell">
-                        <button type="button" class="thumb-btn" data-full="images/roppongi_tcv.jpg" data-title="Roppongi Hills — Tokyo City View ชั้น 52" data-meta="พิกัดตามรูปตัวอย่าง #4: 35.6600656, 139.7292676 · หันกล้องทิศ 97.0° สู่ Tokyo Tower (1.48 กม.)">
+                        <button type="button" class="thumb-btn" data-full="images/roppongi_tcv.jpg" data-title="Roppongi Hills — Tokyo City View ชั้น 52 (Christmas in the Sky 2026)" data-meta="พิกัด 35.6600656, 139.7292676 · หันกล้องทิศ 97.0° สู่ Tokyo Tower · อย่าลืมแลกบัตรที่ชั้น 3!">
                           <img src="images/roppongi_tcv.jpg" alt="วิวหอคอย Tokyo Tower มองจากจุดชมวิว Tokyo City View ตึก Roppongi Hills Mori Tower" width="96" height="72" loading="lazy">
                         </button>
                         <div>
-                          <p class="spot-title">Roppongi Hills — Tokyo City View (52F)</p>
-                          <p class="spot-sub">เปิด 10:00–22:00 (<strong>เข้าได้ช้าสุด 21:30</strong>) · ค่าเข้า ~¥2,400–¥2,600 *(ดาดฟ้า Sky Deck ปิดถาวรแล้ว ชมผ่านกระจกชั้น 52 ตามรูป #4)*</p>
+                          <p class="spot-title">Roppongi Hills — Tokyo City View 52F (จองแล้ว!)</p>
+                          <p class="spot-sub">✅ <strong>Christmas in the Sky 2026 · 6 ธ.ค. 19:00 น.</strong> (ผู้ใหญ่ 2 ท่าน · <strong>รวมเครื่องดื่มไร้แอลกอฮอล์คนละ 1 แก้ว</strong>) · 🎟️ <strong>สำคัญ: นำ Voucher ไปแลกบัตรจริงที่เคาน์เตอร์ประชาสัมพันธ์ชั้น 3!</strong></p>
                         </div>
                       </div>
                     </td>
@@ -1454,8 +1647,8 @@
                       <a class="pin-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=35.6600656,139.7292676">📍 เปิด Google Maps</a>
                       <span class="coords-code">35.6600656, 139.7292676</span>
                     </td>
-                    <td>Tokyo Sta. → Kasumigaseki (Marunouchi) → Roppongi (Hibiya) ~18 นาที <strong>¥210 IC</strong> <em>(ถ้าลง Shinjuku: Oedo Line ตรง 8 นาที ¥220)</em></td>
-                    <td class="photo-tip"><span class="lens-chip">24–50mm</span><span class="lens-chip">Bearing 97.0° (E)</span><br><strong>ทริคถ่ายกลางคืนผ่านกระจก:</strong> แสงในห้องสะท้อนกระจกง่ายมาก! ใส่เสื้อสีเข้ม + เอาหน้าเลนส์ชิดกระจก (พก <strong>Lens Skirt</strong> หรือใช้เสื้อแจ็กเก็ตดำคลุมรอบเลนส์) จะได้ภาพใสกริบเหมือนไม่มีกระจกกั้น</td>
+                    <td>จาก SMBC Shinjuku Nishiguchi → <strong>Toei Oedo Line</strong> (<code>Shinjuku-nishiguchi → Roppongi</code> <strong>ตรง 9–11 นาที, ¥220 IC</strong>) · <em>หรือจาก Tokyo Sta. ~18 นาที ¥210</em></td>
+                    <td class="photo-tip"><span class="lens-chip">24–50mm</span><span class="lens-chip">Bearing 97.0° (E)</span><br><strong>ทริคถ่ายกลางคืนผ่านกระจกชั้น 52:</strong> ใส่เสื้อสีเข้ม + เอาหน้าเลนส์ชิดกระจก (ใช้ <strong>Lens Skirt</strong> หรือแจ็กเก็ตดำคลุมรอบเลนส์กันแสงสะท้อนในห้อง) จิบเครื่องดื่มฟรีในบัตรชมวิว Tokyo Tower สุดอลัง!</td>
                   </tr>
 
                   <tr>
@@ -1697,10 +1890,10 @@
             <span class="dot" style="background:#e63946;"></span>Day 1 · 4 ธ.ค. (West &amp; Sunset)
           </button>
           <button type="button" class="map-btn" data-map-day="2" aria-pressed="false">
-            <span class="dot" style="background:#2563eb;"></span>Day 2 · 5 ธ.ค. (Disneyland)
+            <span class="dot" style="background:#2563eb;"></span>Day 2 · 5 ธ.ค. (DisneySea)
           </button>
           <button type="button" class="map-btn" data-map-day="3" aria-pressed="false">
-            <span class="dot" style="background:#d97706;"></span>Day 3 · 6 ธ.ค. (Fuji &amp; Roppongi)
+            <span class="dot" style="background:#d97706;"></span>Day 3 · 6 ธ.ค. (Fuji 6 จุด &amp; Roppongi)
           </button>
           <button type="button" class="map-btn" data-map-day="4" aria-pressed="false">
             <span class="dot" style="background:#7c3aed;"></span>Day 4 · 7 ธ.ค. (Dawn → Asakusa → NRT)
@@ -1712,6 +1905,7 @@
           <button type="button" class="map-btn" data-zoom-zone="tower" style="font-size:0.78rem;padding:0.32rem 0.7rem;">🗼 ซูมโซน Tokyo Tower / Roppongi</button>
           <button type="button" class="map-btn" data-zoom-zone="west" style="font-size:0.78rem;padding:0.32rem 0.7rem;">🦊 ซูมโซน Shibuya / Shinjuku</button>
           <button type="button" class="map-btn" data-zoom-zone="asakusa" style="font-size:0.78rem;padding:0.32rem 0.7rem;">⛩️ ซูมโซน Asakusa (Skytree)</button>
+          <button type="button" class="map-btn" data-zoom-zone="fuji" style="font-size:0.78rem;padding:0.32rem 0.7rem;">🗻 ซูมทัวร์ฟูจิ (6 จุด)</button>
         </div>
       </div>
 
@@ -1719,8 +1913,9 @@
 
       <div class="route-links-bar" aria-label="ลิงก์เส้นทาง Google Maps รายวัน">
         <a class="gmap-route-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=35.690166%2C139.779676&destination=35.6943626%2C139.7011979&travelmode=transit&waypoints=35.674685%2C139.739882%7C35.647744%2C139.647155%7C35.659495%2C139.700498%7C35.658379%2C139.702216">📍 เปิดเส้นทาง Day 1 (Google Maps)</a>
-        <a class="gmap-route-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=35.690166%2C139.779676&destination=35.632659%2C139.881417&travelmode=transit&waypoints=35.674006%2C139.776469">🏰 เปิดเส้นทาง Day 2 (Google Maps)</a>
-        <a class="gmap-route-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=35.680842%2C139.764476&destination=35.690166%2C139.779676&travelmode=transit&waypoints=35.6600656%2C139.7292676%7C35.65928%2C139.7303%7C35.657278%2C139.748343">🌃 เปิดเส้นทาง Day 3 เย็น (Google Maps)</a>
+        <a class="gmap-route-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=35.690166%2C139.779676&destination=35.627259%2C139.884411&travelmode=transit&waypoints=35.674006%2C139.776469%7C35.635263%2C139.885117">🌋 เปิดเส้นทาง Day 2 · DisneySea (Google Maps)</a>
+        <a class="gmap-route-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=35.423230%2C138.893645&destination=35.523290%2C138.746537&travelmode=driving&waypoints=35.492690%2C138.804080%7C35.501287%2C138.801356%7C35.460241%2C138.832703%7C35.498535%2C138.756275">🗻 เส้นทางทัวร์ฟูจิ 6 จุด Day 3 (Google Maps)</a>
+        <a class="gmap-route-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=35.691864%2C139.697731&destination=35.690166%2C139.779676&travelmode=transit&waypoints=35.6600656%2C139.7292676%7C35.65928%2C139.7303%7C35.657278%2C139.748343">🌃 เปิดเส้นทาง Day 3 เย็น (Google Maps)</a>
         <a class="gmap-route-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=35.662899%2C139.745877&destination=35.662899%2C139.745877&travelmode=walking&waypoints=35.65308%2C139.74511%7C35.6570982%2C139.7457119">🌅 เปิดเส้นทางเดิน Day 4 เช้า (Tokyo Tower)</a>
         <a class="gmap-route-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=35.711351%2C139.798328&destination=35.711351%2C139.798328&travelmode=walking&waypoints=35.7141458%2C139.802041%7C35.713403%2C139.7963%7C35.7144622%2C139.7890341">⛩️ เปิดเส้นทางเดิน Day 4 สาย (Asakusa Loop)</a>
       </div>
@@ -1729,9 +1924,9 @@
     <!-- KPI Summary Strip -->
     <section class="kpi-grid" aria-label="สรุปภาพรวมทริป">
       <div class="kpi">
-        <div class="kpi-label">Shibuya Sky Sunset (4 ธ.ค.)</div>
-        <div class="kpi-val" style="color: var(--amber);">16:27 น.</div>
-        <div class="kpi-sub">Golden 15:49 · Blue End 16:56 · ตกห่างฟูจิแค่ 6.8°</div>
+        <div class="kpi-label">Shibuya Sky (จอง 4 ธ.ค.)</div>
+        <div class="kpi-val" style="color: var(--amber);">17:40–17:59</div>
+        <div class="kpi-sub">ชม Sunset 16:27 แถว Crossing ก่อนขึ้นดาดฟ้า (พกพาสปอร์ต!)</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Tokyo Tower ฟ้าม่วง (7 ธ.ค.)</div>
@@ -1740,8 +1935,8 @@
       </div>
       <div class="kpi">
         <div class="kpi-label">ค่ารถไฟ 4 วัน (IC Card)</div>
-        <div class="kpi-val" style="color: var(--teal);">¥5,816</div>
-        <div class="kpi-sub">รวม Access Express ไป-กลับ NRT (ถูกกว่าซื้อ Pass)</div>
+        <div class="kpi-val" style="color: var(--teal);">¥6,428</div>
+        <div class="kpi-sub">รวม Access Express NRT + Disney Resort Line Monorail</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">อุณหภูมิต้น ธ.ค.</div>
@@ -1775,35 +1970,35 @@
           <tbody>
             <tr>
               <td><strong>ศ. 4 ธ.ค.</strong></td>
-              <td>06:06</td>
-              <td>06:34 (117.0°)</td>
-              <td><strong>15:49</strong></td>
-              <td><strong style="color:var(--amber);">16:27 (242.9°)</strong></td>
-              <td>16:56</td>
+              <td data-label="ฟ้าม่วงเริ่ม (Dawn)">06:06</td>
+              <td data-label="พระอาทิตย์ขึ้น">06:34 (117.0°)</td>
+              <td data-label="Golden เย็น"><strong>15:49</strong></td>
+              <td data-label="พระอาทิตย์ตก"><strong style="color:var(--amber);">16:27 (242.9°)</strong></td>
+              <td data-label="Blue Hour จบ">16:56</td>
             </tr>
             <tr>
               <td><strong>ส. 5 ธ.ค.</strong></td>
-              <td>06:07</td>
-              <td>06:35 (117.2°)</td>
-              <td>15:49</td>
-              <td>16:27 (242.7°)</td>
-              <td>16:56</td>
+              <td data-label="ฟ้าม่วงเริ่ม (Dawn)">06:07</td>
+              <td data-label="พระอาทิตย์ขึ้น">06:35 (117.2°)</td>
+              <td data-label="Golden เย็น">15:49</td>
+              <td data-label="พระอาทิตย์ตก">16:27 (242.7°)</td>
+              <td data-label="Blue Hour จบ">16:56</td>
             </tr>
             <tr>
               <td><strong>อา. 6 ธ.ค.</strong></td>
-              <td>06:08</td>
-              <td>06:36 (117.4°)</td>
-              <td>15:48</td>
-              <td>16:27 (242.6°)</td>
-              <td>16:56</td>
+              <td data-label="ฟ้าม่วงเริ่ม (Dawn)">06:08</td>
+              <td data-label="พระอาทิตย์ขึ้น">06:36 (117.4°)</td>
+              <td data-label="Golden เย็น">15:48</td>
+              <td data-label="พระอาทิตย์ตก">16:27 (242.6°)</td>
+              <td data-label="Blue Hour จบ">16:56</td>
             </tr>
             <tr>
               <td><strong>จ. 7 ธ.ค.</strong></td>
-              <td><strong style="color:var(--violet);">06:09 (113.5°)</strong></td>
-              <td><strong style="color:var(--violet);">06:37 (117.5°)</strong></td>
-              <td>15:48</td>
-              <td>16:27 (242.4°)</td>
-              <td>16:56</td>
+              <td data-label="ฟ้าม่วงเริ่ม (Dawn)"><strong style="color:var(--violet);">06:09 (113.5°)</strong></td>
+              <td data-label="พระอาทิตย์ขึ้น"><strong style="color:var(--violet);">06:37 (117.5°)</strong></td>
+              <td data-label="Golden เย็น">15:48</td>
+              <td data-label="พระอาทิตย์ตก">16:27 (242.4°)</td>
+              <td data-label="Blue Hour จบ">16:56</td>
             </tr>
           </tbody>
         </table>
@@ -1814,8 +2009,8 @@
       <section class="card" aria-labelledby="budget-heading">
         <div class="section-head">
           <div>
-            <h2 id="budget-heading">💴 สรุปค่ารถไฟ & ค่าเข้าชม (ต่อคน, ตรวจสอบแล้ว)</h2>
-            <p>ใช้บัตร IC Card (Suica/PASMO) คุ้มกว่า Pass เพราะรวมหลายบริษัท (JR + Metro + Toei + Odakyu + Keio + Keisei)</p>
+            <h2 id="budget-heading">💴 สรุปค่ารถไฟ (หน้างาน) &amp; บัตรที่จองครบแล้ว</h2>
+            <p>ใช้ IC Card (Suica/PASMO) คุ้มกว่า Pass เพราะรวมหลายบริษัท (JR + Metro + Toei + Odakyu + Keio + Keisei + Resort Line)</p>
           </div>
         </div>
         <div tabindex="0" role="region" aria-labelledby="budget-heading" class="mini-table-scroll">
@@ -1824,17 +2019,17 @@
             <tr>
               <th>หมวดค่าใช้จ่าย</th>
               <th>รายละเอียด</th>
-              <th>ราคา (JPY)</th>
+              <th>ราคา / สถานะ</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>รถไฟ Day 1 (IC)</td><td>NRT→Higashi-Nihombashi + West Loop + Shinjuku→Bakuro-yokoyama</td><td>¥2,463</td></tr>
-            <tr><td>รถไฟ Day 2 (IC)</td><td>Kodemmacho ↔ Hatchobori ↔ Maihama ไป-กลับ</td><td>¥780</td></tr>
-            <tr><td>รถไฟ Day 3 (IC)</td><td>Shin-Nihombashi→Tokyo Sta. + Roppongi→Daimon→Ningyocho</td><td>¥763</td></tr>
-            <tr><td>รถไฟ Day 4 (IC)</td><td>Kodemmacho↔Kamiyacho + Asakusa Line→Asakusa→NRT T1</td><td>¥1,810</td></tr>
-            <tr><td><strong>รวมรถไฟ 4 วัน</strong></td><td><strong>เติม Suica/PASMO ~¥6,500 เหลือเฟือ</strong></td><td><strong>¥5,816</strong></td></tr>
-            <tr><td>ค่าเข้าชม + ล็อกเกอร์</td><td>Shibuya Sky (¥3,400) + Disney (¥7,900–¥10,900) + Roppongi 52F (¥2,400–¥2,600) + Locker (¥700) + MAGNET ทางเลือก (¥0–¥1,500)</td><td>¥14,400 – ¥19,100</td></tr>
-            <tr><td><strong>รวมทั้งหมด (ไม่รวมทัวร์ฟูจิ/โรงแรม/อาหาร)</strong></td><td></td><td><strong>¥20,216 – ¥24,916</strong></td></tr>
+            <tr><td>รถไฟ Day 1 (IC)</td><td data-label="รายละเอียด">NRT→Higashi-Nihombashi + West Loop + Shinjuku→Bakuro-yokoyama</td><td data-label="ราคา (JPY)">¥2,463</td></tr>
+            <tr><td>รถไฟ Day 2 (IC)</td><td data-label="รายละเอียด">Kodemmacho↔Maihama (¥780) + Disney Resort Line ไป-กลับ (¥600)</td><td data-label="ราคา (JPY)">¥1,380</td></tr>
+            <tr><td>รถไฟ Day 3 (IC)</td><td data-label="รายละเอียด">Shin-Nihombashi→Tokyo (¥157) + Shinjuku→Roppongi (¥220) + Daimon→Ningyocho</td><td data-label="ราคา (JPY)">¥775</td></tr>
+            <tr><td>รถไฟ Day 4 (IC)</td><td data-label="รายละเอียด">Kodemmacho↔Kamiyacho + Asakusa Line→Asakusa→NRT T1</td><td data-label="ราคา (JPY)">¥1,810</td></tr>
+            <tr><td><strong>รวมรถไฟ 4 วัน</strong></td><td data-label="รายละเอียด"><strong>เติม Suica/PASMO ~¥7,000/คน เผื่อเดินหลงเหลือเฟือ</strong></td><td data-label="ราคา (JPY)"><strong>¥6,428</strong></td></tr>
+            <tr><td>บัตรท่องเที่ยว &amp; โรงแรม</td><td data-label="รายละเอียด">APA Hotel + Shibuya Sky + DisneySea (¥12,400/คน) + ทัวร์ฟูจิ Klook + Roppongi 52F</td><td data-label="สถานะ"><strong>✅ จองแล้วทั้งหมด</strong></td></tr>
+            <tr><td><strong>จ่ายหน้างาน (ไม่รวมอาหาร/ช้อป)</strong></td><td data-label="รายละเอียด">รถไฟ IC + ล็อกเกอร์ Asakusa (¥700) + ดาดฟ้า MAGNET ทางเลือก (¥0–¥1,500)</td><td data-label="ราคา (JPY)"><strong>¥7,128 – ¥8,628</strong></td></tr>
           </tbody>
         </table>
         </div>
@@ -1851,30 +2046,29 @@
           </div>
         </div>
         <ul style="margin:0; padding-inline-start:1.2rem; font-size:0.88rem; display:grid; gap:0.45rem;">
-          <li><strong>ช่วงเลนส์ทองของทริปนี้:</strong> <code>16–35mm</code> (บันได Tokyo Tower / Hie Shrine / Sensoji) + <code>50–135mm</code> (บีบระยะ Tokyo Tower ฟ้าม่วง / Keyakizaka / Kappabashi Skytree / Gotokuji)</li>
+          <li><strong>ช่วงเลนส์ทองของทริปนี้:</strong> <code>16–35mm</code> (บันได Tokyo Tower / Hie Shrine / Sensoji) + <code>50–135mm</code> (บีบระยะ Tokyo Tower ฟ้าม่วง / Keyakizaka / Kappabashi Skytree / Hikawa Clock Shop / Gotokuji)</li>
           <li><strong>สายคล้องคอ/ข้อมือ (บังคับ!):</strong> ดาดฟ้า Shibuya Sky ไม่อนุญาตให้ถือกล้องเปล่าไม่มีสายคล้อง และห้ามนำกระเป๋า หมวก ขาตั้งขึ้น</li>
           <li><strong>ยางกันแสงสะท้อนกระจก (Lens Skirt) หรือเสื้อดำ:</strong> ตัวช่วยสำคัญมากสำหรับถ่าย Tokyo Tower ยามค่ำผ่านกระจกชั้น 52 ที่ Roppongi Tokyo City View</li>
           <li><strong>แบตเตอรี่หน้าหนาว (ฟูจิ ~0°C):</strong> เก็บแบตสำรองในกระเป๋าเสื้อชั้นในให้อุ่นอยู่เสมอ + ถุงมือถ่ายรูปแบบเปิดปลายนิ้วกดชัตเตอร์ได้ + แผ่นแปะร้อน Kairo</li>
-          <li><strong>ห้ามขาตั้งใน Disney & Shibuya Sky:</strong> เตรียมดัน ISO 1600–3200 และเปิดกันสั่น IBIS/OIS สำหรับช็อตกลางคืน</li>
+          <li><strong>ห้ามขาตั้งใน DisneySea &amp; Shibuya Sky:</strong> เตรียมดัน ISO 1600–3200 และเปิดกันสั่น IBIS/OIS สำหรับช็อตกลางคืน</li>
         </ul>
       </section>
 
-      <!-- Interactive Pre-Trip Checklist -->
+      <!-- Interactive Pre-Trip & On-Trip Rule Checklist -->
       <section class="card" aria-labelledby="check-heading">
         <div class="section-head">
           <div>
-            <h2 id="check-heading">✅ เช็กลิสต์เตรียมตัวก่อนบิน (ติ๊กเก็บไว้ได้ในเบราว์เซอร์)</h2>
-            <p>สถานะจะถูกบันทึกอัตโนมัติในเครื่องของคุณ</p>
+            <h2 id="check-heading">✅ เช็กลิสต์เอกสาร &amp; กฎสำคัญวันจริง (ติ๊กตรวจก่อนออก!)</h2>
+            <p>ตั๋วและโรงแรมจองครบแล้ว · ใช้เช็กก่อนออกจากโรงแรมแต่ละวัน (บันทึกในเครื่องอัตโนมัติ)</p>
           </div>
         </div>
         <ul class="checklist" id="prep-checklist">
-          <li><label><input type="checkbox" data-key="c0"><span>จองห้องพัก <strong>APA Hotel Kodemmacho Ekimae</strong> (4–7 ธ.ค.) + แจ้งขอฝากกระเป๋าเช้าวันที่ 4 ธ.ค.</span></label></li>
-          <li><label><input type="checkbox" data-key="c1"><span><strong>ด่วนที่สุด:</strong> จองตั๋ว <strong>Shibuya Sky วันที่ 4 ธ.ค.</strong> รอบ 15:20 / 15:40 (พกพาสปอร์ตตัวจริงวันเข้า)</span></label></li>
-          <li><label><input type="checkbox" data-key="c2"><span>จองตั๋ว <strong>Tokyo Disneyland วันเสาร์ที่ 5 ธ.ค.</strong> + โหลดแอป Tokyo Disney Resort</span></label></li>
-          <li><label><input type="checkbox" data-key="c3"><span>จอง <strong>Fuji Day Tour Klook วันที่ 6 ธ.ค.</strong> (เลือกจุดขึ้น-ลง Tokyo Station หรือ Shinjuku)</span></label></li>
-          <li><label><input type="checkbox" data-key="c4"><span>จองตั๋ว <strong>Roppongi Tokyo City View (52F)</strong> ออนไลน์สำหรับค่ำวันที่ 6 ธ.ค.</span></label></li>
-          <li><label><input type="checkbox" data-key="c5"><span>เตรียม <strong>Suica / PASMO บน Apple Wallet</strong> (เติม ~¥6,500) + ลงทะเบียน <strong>Visit Japan Web</strong> (QR ตม./ศุลกากร)</span></label></li>
-          <li><label><input type="checkbox" data-key="c6"><span>เช็ก/จอง <strong>ecbo cloak แถวสถานี Asakusa</strong> เผื่อ Coin Locker ขนาดใหญ่เต็มเช้าวันที่ 7 ธ.ค.</span></label></li>
+          <li><label><input type="checkbox" data-key="c0"><span><strong>พาสปอร์ตตัวจริงทุกคน:</strong> ใช้เข้า <strong>Shibuya Sky (4 ธ.ค. 17:40–17:59)</strong> — QR อย่างเดียวเข้าไม่ได้!</span></label></li>
+          <li><label><input type="checkbox" data-key="c1"><span><strong>ตั๋ว Tokyo DisneySea (5 ธ.ค.):</strong> เซฟไฟล์ <strong>QR Ticket ลงสมาร์ทโฟนทุกคน</strong> (ห้ามพิมพ์กระดาษ!) + แอป Tokyo Disney Resort</span></label></li>
+          <li><label><input type="checkbox" data-key="c2"><span><strong>ทัวร์ฟูจิ Klook (6 ธ.ค.):</strong> ปักหมุด <strong>Tokyo Sta. Marunouchi North Exit</strong> ถึงก่อน <strong>07:00 น.</strong> (รอสูงสุด 5 นาที) + แจ้งลง SMBC Shinjuku Nishiguchi</span></label></li>
+          <li><label><input type="checkbox" data-key="c3"><span><strong>Roppongi 52F (6 ธ.ค. 19:00):</strong> เผื่อเวลา 10 นาทีนำ Voucher ไป<strong>แลกบัตรที่เคาน์เตอร์ประชาสัมพันธ์ชั้น 3</strong> (+ รับสิทธิ์เครื่องดื่มฟรี 1 แก้ว/คน)</span></label></li>
+          <li><label><input type="checkbox" data-key="c4"><span><strong>Suica / PASMO บน Apple Wallet:</strong> เติมคนละ ~<strong>¥7,000</strong> + ลงทะเบียน <strong>Visit Japan Web</strong> (QR ตม./ศุลกากร)</span></label></li>
+          <li><label><input type="checkbox" data-key="c5"><span><strong>ZIPAIR ขากลับ (7 ธ.ค.):</strong> จอง/เช็ก <strong>ecbo cloak แถว Asakusa</strong> ฝากกระเป๋าเช้าวันที่ 7 + ถึง NRT T1 North Wing ก่อนปิดเช็กอิน <strong>16:00 น.</strong></span></label></li>
         </ul>
       </section>
     </div>
@@ -1908,28 +2102,36 @@
         stops: [
           { n: 1, name: 'APA Hotel Kodemmacho Ekimae (ฝากกระเป๋า)', time: '09:45', lat: 35.690166, lon: 139.779676, img: '', tip: 'ลง Keisei Access Express ที่ Higashi-Nihombashi (¥1,276) เดิน 7 นาทีฝากกระเป๋าโรงแรม' },
           { n: 2, name: 'Hie Shrine (อุโมงค์เสาโทริอิแดง)', time: '10:35–11:20', lat: 35.674685, lon: 139.739882, img: 'images/hie_shrine.jpg', tip: 'Kodemmacho → Nihombashi → Tameike-Sanno (¥180) · เลนส์ 24–35mm' },
-          { n: 3, name: 'Gotokuji Temple (วัดแมวกวัก)', time: '12:05–13:30', lat: 35.647744, lon: 139.647155, img: 'images/gotokuji.jpg', tip: 'เคาน์เตอร์ขายแมวปิด 15:00 · เลนส์ 50–85mm ถ่ายแมวคู่ใบเมเปิ้ล' },
-          { n: 4, name: 'Shibuya Crossing (MAGNET / Mark City)', time: '14:45–15:20', lat: 35.659495, lon: 139.700498, img: 'images/shibuya_crossing.jpg', tip: 'มุมสูง MAGNET Rooftop (¥1,500) หรือฟรีที่ Mark City 2F · ลากสปีด 1/10s' },
-          { n: 5, name: 'Shibuya Sky (🔥 SUNSET 16:27 น.)', time: '15:30–17:15', lat: 35.658379, lon: 139.702216, img: 'images/shibuya_sky.jpg', tip: 'Golden 15:49 · Sunset 16:27 ห่างยอดฟูจิแค่ 6.8°! พกพาสปอร์ต + สายคล้องกล้อง' },
-          { n: 6, name: 'Kabukicho (พิกัด 35.6943626, 139.7011979)', time: '17:35–19:30', lat: 35.6943626, lon: 139.7011979, img: 'images/kabukicho.jpg', tip: 'ขากลับนั่ง Toei Shinjuku Line ตรง Bakuro-yokoyama (15 นาที) เดินเข้าโรงแรม!' }
+          { n: 3, name: 'Gotokuji Temple (วัดแมวกวัก)', time: '12:05–13:30', lat: 35.647744, lon: 139.647155, img: 'images/gotokuji.jpg', tip: 'เคาน์เตอร์ขายแมวปิด 15:00 · เสร็จแล้วกินเที่ยง Shimokitazawa ทางผ่าน!' },
+          { n: 4, name: 'Shibuya Crossing (🌇 แสงเย็น 16:27 น.)', time: '15:10–17:15', lat: 35.659495, lon: 139.700498, img: 'images/shibuya_crossing.jpg', tip: 'เก็บ Golden Hour 15:49 → Sunset 16:27 → Blue Hour 16:56 มุม MAGNET/Mark City' },
+          { n: 5, name: 'Shibuya Sky (✅ จองรอบ 17:40–17:59)', time: '17:40–18:55', lat: 35.658379, lon: 139.702216, img: 'images/shibuya_sky.jpg', tip: 'ต้องพกพาสปอร์ตตัวจริงทุกคน! (QR ใช้ตรวจประกอบ) + สายคล้องกล้อง' },
+          { n: 6, name: 'Kabukicho (พิกัด 35.6943626, 139.7011979)', time: '19:10–20:45', lat: 35.6943626, lon: 139.7011979, img: 'images/kabukicho.jpg', tip: 'ขากลับนั่ง Toei Shinjuku Line ตรง Bakuro-yokoyama (15 นาที) เดินเข้าโรงแรม!' }
         ]
       },
       2: {
         color: '#2563eb',
         label: 'Day 2 (5 ธ.ค.)',
         stops: [
-          { n: 1, name: 'APA Hotel Kodemmacho → Hatchobori (ทางลัดไป Disney)', time: '07:35–07:50', lat: 35.674006, lon: 139.776469, img: '', tip: 'Hibiya Line แค่ 4 นาทีมาต่อ JR Keiyo Line ไม่ต้องเดินอุโมงค์ Tokyo Sta.!' },
-          { n: 2, name: 'Tokyo Disneyland (Disney Christmas)', time: '08:30–20:30', lat: 35.632659, lon: 139.881417, img: 'images/disneyland.jpg', tip: 'ห้ามขาตั้งกล้อง! เก็บปราสาท Blue Hour 16:30–16:50 สะท้อนน้ำคูเมือง' }
+          { n: 1, name: 'APA Hotel Kodemmacho → Hatchobori (ทางลัดไป DisneySea)', time: '07:30–07:50', lat: 35.674006, lon: 139.776469, img: '', tip: 'Hibiya Line แค่ 4 นาทีมาต่อ JR Keiyo Line ไม่ต้องเดินอุโมงค์ Tokyo Sta.!' },
+          { n: 2, name: 'Resort Gateway Sta. (Disney Resort Line Monorail)', time: '08:10', lat: 35.635263, lon: 139.885117, img: '', tip: 'ขึ้นโมโนเรลจากข้างสถานี Maihama (~9 นาที, ¥300 IC) ไปหน้า Tokyo DisneySea' },
+          { n: 3, name: 'Tokyo DisneySea (✅ จอง 1-Day Passport แล้ว ¥12,400/คน)', time: '08:45–21:00', lat: 35.627259, lon: 139.884411, img: 'images/disneysea.jpg', tip: 'แสดง QR บนสมาร์ทโฟนเท่านั้น (ห้ามพิมพ์กระดาษ!) · ห้ามขาตั้งกล้อง/ไม้เซลฟี่!' }
         ]
       },
       3: {
         color: '#d97706',
         label: 'Day 3 (6 ธ.ค.)',
         stops: [
-          { n: 1, name: 'จุดนัดพบทัวร์ฟูจิ Klook (Tokyo Sta. / Shinjuku)', time: '07:30–18:30', lat: 35.680842, lon: 139.764476, img: 'images/fuji_chureito.jpg', tip: 'นั่ง JR Sobu จาก Shin-Nihombashi แค่ 2 นาทีถึง Tokyo Sta. · อากาศฟูจิ 0–10°C' },
-          { n: 2, name: 'Roppongi Hills — Tokyo City View 52F', time: '19:05–20:05', lat: 35.6600656, lon: 139.7292676, img: 'images/roppongi_tcv.jpg', tip: 'เข้าได้ช้าสุด 21:30 · ใส่เสื้อดำ/ใช้ Lens Skirt กันสะท้อนกระจก มองทิศ 97.0°' },
-          { n: 3, name: 'Keyakizaka Bridge Christmas Illumination', time: '20:15–20:55', lat: 35.65928, lon: 139.73030, img: 'images/keyakizaka.jpg', tip: 'ไฟปิด 22:00! ใช้เลนส์ 50–85mm ยืนกลางสะพานหันทิศ 93.8° หา Tokyo Tower' },
-          { n: 4, name: 'Hamamatsucho / Daimon → วัด Zojo-ji', time: '21:15–21:55', lat: 35.657278, lon: 139.748343, img: 'images/hamamatsucho_tower.jpg', tip: 'Oedo 6 นาทีจาก Roppongi · ขากลับ Asakusa Line Daimon→Ningyocho หรือ Hibiya กลับโรงแรม' }
+          { n: 1, name: 'จุดนัดพบทัวร์ฟูจิ: Tokyo Sta. Marunouchi North Exit', time: '07:00 น. เป๊ะ!', lat: 35.681955, lon: 139.765798, img: '', tip: 'JR Sobu Rapid จาก Shin-Nihombashi (2 นาที, ¥157) · รอสูงสุด 5 นาที!' },
+          { n: 2, name: 'จุดฟูจิ 1: ริมทะเลสาบ Yamanaka Hirano (40 น.)', time: 'ทัวร์เช้า', lat: 35.423230, lon: 138.893645, img: '', tip: 'ถ่ายเงาสะท้อนภูเขาไฟฟูจิ & หงส์ริมทะเลสาบ' },
+          { n: 3, name: 'จุดฟูจิ 2: ร้านนาฬิกา Hikawa Clock Shop (20 น.)', time: 'ทัวร์สาย', lat: 35.492690, lon: 138.804080, img: '', tip: 'มุมถนนสายเก่า Shimoyoshida พุ่งตรงสู่ภูเขาไฟฟูจิ (เลนส์ 70–135mm)' },
+          { n: 4, name: 'จุดฟูจิ 3: Arakurayama Sengen Park / Chureito (1 ชม.)', time: 'ทัวร์สาย', lat: 35.501287, lon: 138.801356, img: 'images/fuji_chureito.jpg', tip: 'เจดีย์แดง 5 ชั้น + ฉากหลังภูเขาไฟฟูจิยอดนิยม' },
+          { n: 5, name: 'จุดฟูจิ 4: Oshino Hakkai หมู่บ้านน้ำใส (1 ชม.)', time: 'ทัวร์เที่ยง', lat: 35.460241, lon: 138.832703, img: '', tip: 'บ่อน้ำแร่ใสสะท้อนฟูจิ + บ้านหลังคามุงแฝกโบราณ' },
+          { n: 6, name: 'จุดฟูจิ 5: Lawson Fujikawaguchiko Town Hall (20 น.)', time: 'ทัวร์บ่าย', lat: 35.498535, lon: 138.756275, img: '', tip: '1395-1 Funatsu · ถ่ายตามเขตรั้วที่อนุญาต ระมัดระวังถนน' },
+          { n: 7, name: 'จุดฟูจิ 6: Oishi Park ทะเลสาบ Kawaguchiko (40 น.)', time: 'ทัวร์บ่ายแก่', lat: 35.523290, lon: 138.746537, img: '', tip: 'พุ่มไม้โคเชียฤดูหนาวริมทะเลสาบคาวากุจิโกะ' },
+          { n: 8, name: 'จุดส่งกลับแนะนำ 18:00: SMBC Bank Shinjuku Nishiguchi', time: '18:00', lat: 35.691864, lon: 139.697731, img: '', tip: 'ต่อ Toei Oedo Line สถานี Shinjuku-nishiguchi → Roppongi แค่ 9–11 นาที (¥220)!' },
+          { n: 9, name: 'Roppongi Hills — Tokyo City View 52F (✅ จอง 19:00 น.)', time: '19:00–20:05', lat: 35.6600656, lon: 139.7292676, img: 'images/roppongi_tcv.jpg', tip: 'ต้องแลกบัตรที่เคาน์เตอร์ประชาสัมพันธ์ชั้น 3! รวมเครื่องดื่ม 1 แก้ว' },
+          { n: 10, name: 'Keyakizaka Bridge Christmas Illumination', time: '20:15–20:55', lat: 35.65928, lon: 139.73030, img: 'images/keyakizaka.jpg', tip: 'ไฟปิด 22:00! ใช้เลนส์ 50–85mm ยืนกลางสะพานหันทิศ 93.8° หา Tokyo Tower' },
+          { n: 11, name: 'Hamamatsucho / Daimon → วัด Zojo-ji', time: '21:15–21:55', lat: 35.657278, lon: 139.748343, img: 'images/hamamatsucho_tower.jpg', tip: 'Oedo 6 นาทีจาก Roppongi · ขากลับ Asakusa Line Daimon→Ningyocho หรือ Hibiya กลับโรงแรม' }
         ]
       },
       4: {
@@ -2029,9 +2231,9 @@
         for (const [k, obj] of Object.entries(layerGroups)) {
           if (dayKey === 'all' || dayKey === k) {
             obj.grp.addTo(map);
-            // Exclude NRT Airport when fitting 'all' so central Tokyo stays readable
+            // Exclude distant NRT Airport and Mt. Fuji area when fitting 'all' so central Tokyo stays readable
             obj.coords.forEach(c => {
-              if (dayKey === 'all' && c[1] > 140.1) return;
+              if (dayKey === 'all' && (c[1] > 140.1 || c[1] < 139.5)) return;
               allCoords.push(c);
             });
           } else {
@@ -2058,11 +2260,14 @@
         hotel: [[35.6870, 139.7740], [35.6945, 139.7865]],
         tower: [[35.6520, 139.7275], [35.6675, 139.7620]],
         west: [[35.6565, 139.6975], [35.6965, 139.7055]],
-        asakusa: [[35.7095, 139.7865], [35.7165, 139.8050]]
+        asakusa: [[35.7095, 139.7865], [35.7165, 139.8050]],
+        fuji: [[35.4100, 138.7350], [35.5350, 138.9100]]
       };
       document.querySelectorAll('.map-btn[data-zoom-zone]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const b = ZONE_BOUNDS[btn.dataset.zoomZone];
+          const z = btn.dataset.zoomZone;
+          if (z === 'fuji' && typeof showMapDay === 'function') showMapDay('3');
+          const b = ZONE_BOUNDS[z];
           if (b) map.fitBounds(b, { padding: [28, 28], maxZoom: 16 });
         });
       });
