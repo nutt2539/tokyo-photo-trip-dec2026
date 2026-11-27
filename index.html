@@ -503,6 +503,7 @@
     .status-chip.night { background: color-mix(in srgb, var(--blue) 15%, var(--surface)); color: var(--blue); }
     .status-chip.newspot { background: color-mix(in srgb, var(--teal) 15%, var(--surface)); color: var(--teal); }
     .status-chip.meal { background: color-mix(in srgb, var(--rose) 15%, var(--surface)); color: var(--rose); }
+    .status-chip.nonraw { background: color-mix(in srgb, var(--amber) 16%, var(--surface)); color: var(--amber); }
 
     .spot-main {
       appearance: none;
@@ -619,9 +620,41 @@
     }
 
     .food-intro {
-      margin: 0 0 0.75rem;
+      margin: 0 0 0.65rem;
       font-size: 0.82rem;
       color: var(--muted);
+    }
+
+    .food-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-block-end: 0.75rem;
+    }
+
+    .food-filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-block-size: 38px;
+    }
+
+    .food-filter-btn[aria-pressed="true"] {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .food-filter-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .food-grid {
@@ -646,6 +679,11 @@
     article.food-card.is-primary {
       border-color: color-mix(in srgb, var(--rose) 48%, var(--border));
       background: color-mix(in srgb, var(--rose) 5%, var(--surface));
+    }
+
+    article.food-card.is-primary-nonraw {
+      border-color: color-mix(in srgb, var(--amber) 55%, var(--border));
+      background: color-mix(in srgb, var(--amber) 6%, var(--surface));
     }
 
     .food-card > header {
@@ -1138,6 +1176,10 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
     }
 
+    .food-pin.nonraw {
+      background: #c2410c;
+    }
+
     .leaflet-popup-content {
       margin: 10px 12px;
       font-family: "IBM Plex Sans Thai", "Plus Jakarta Sans", sans-serif;
@@ -1191,7 +1233,7 @@
         <button type="button" class="nav-pill" data-day-filter="3" aria-pressed="false">Day 3</button>
         <button type="button" class="nav-pill" data-day-filter="4" aria-pressed="false">Day 4</button>
         <button type="button" class="nav-pill" data-day-filter="all" aria-pressed="false" id="pill-all">ทั้ง 4 วัน</button>
-        <a class="nav-pill" href="#saved-food-section" id="pill-food">🍣 8 ร้าน</a>
+        <a class="nav-pill" href="#saved-food-section" id="pill-food">🍽️ ร้านอาหาร</a>
         <a class="nav-pill" href="#map-section" id="pill-map">🗺️ แผนที่</a>
       </div>
       <div class="nav-right">
@@ -1213,9 +1255,9 @@
     <!-- Compact Card Timeline Schedule (Mobile-First, Tap card for full popup) -->
     <section id="schedule-feed" aria-label="Itinerary Schedule"></section>
 
-    <!-- All 8 Saved Seafood / Sushi / Crab Restaurants (Collapsible native <details>, searchable via Find-in-page) -->
+    <!-- Complete Dining Directory (8 Saved Seafood + 10 Non-Raw Restaurants & Snacks) -->
     <details class="info-accordion food-vault" id="saved-food-section" open>
-      <summary id="food-vault-summary">🍣 รวม 8 ร้านซูชิ-ปลาดิบ-บุฟเฟต์ปูที่เซฟไว้ (เวลาเปิด-ปิด วันหยุด &amp; พิกัด Maps)</summary>
+      <summary id="food-vault-summary">🍽️ คลังร้านอาหารครบ 18 จุด (🍣 8 ร้านปลาดิบที่เซฟ + 🍜 10 ร้านไม่ดิบ &amp; สแน็ค)</summary>
       <div class="accordion-body" id="food-vault-body"></div>
     </details>
 
@@ -1274,11 +1316,11 @@
     const UI = {
       th: {
         allPill: 'ทั้ง 4 วัน',
-        foodPill: '🍣 8 ร้าน',
+        foodPill: '🍽️ ร้านอาหาร (18)',
         mapPill: '🗺️ แผนที่',
-        heroEyebrow: '✅ จองครบ + เพิ่มมื้อซูชิ/ทูน่า & หมุดสำรองครบ 8 ร้านแล้ว',
+        heroEyebrow: '✅ จองครบ + จัดเต็มมื้ออาหารทุกวันไม่ซ้ำแนว (ปลาดิบ & ไม่ดิบ)',
         heroTitle: 'แพลนเที่ยวโตเกียว – ภูเขาไฟฟูจิ<br>4–7 ธันวาคม 2569 (2026)',
-        heroSub: 'หน้าหลักโชว์เฉพาะเวลา ชื่อจุด และสายรถไฟให้อ่านง่ายบนมือถือ — แตะการ์ดเพื่อเปิด Pop-up รายละเอียด หรือกดปุ่ม 🍣 8 ร้าน เพื่อดูร้านอาหารที่เซฟไว้ทั้งหมด',
+        heroSub: 'หน้าหลักโชว์เฉพาะเวลา ชื่อจุด และสายรถไฟให้อ่านง่ายบนมือถือ — แตะการ์ดเพื่อเปิด Pop-up ทริคและเมนู หรือกดปุ่ม 🍽️ ร้านอาหาร เพื่อสลับดูหมวดปลาดิบ/ไม่ดิบ',
         flightInTitle: '✈️ ขาไป: ZIPAIR ZG052',
         flightInDesc: '3 ธ.ค. 23:45 (BKK) → 4 ธ.ค. 07:30 (NRT T1)',
         flightOutTitle: '✈️ ขากลับ: ZIPAIR ZG051',
@@ -1295,13 +1337,16 @@
         btnNext: 'ถัดไป ›',
         btnClose: '✕ ปิด',
         openGmaps: '📍 เปิดใน Google Maps',
-        foodSummary: '🍣 รวม 8 ร้านซูชิ-ปลาดิบ-บุฟเฟต์ปูที่เซฟไว้ (เวลาเปิด-ปิด วันหยุด & พิกัด Maps)',
-        foodIntro: 'คัด 2 ร้านที่เข้าเส้นทางเป๊ะลงตารางหลักแล้ว (Nakamata มื้อเที่ยง Day 1 & Sushi Ninomiya มื้อส่งท้าย Day 4 บนสถานี Keisei Ueno) ส่วนอีก 6 ร้านเก็บไว้เป็นตัวเลือกสำรองพร้อมคำเตือนวันหยุดและ Last Order ครับ:',
+        foodSummary: '🍽️ คลังร้านอาหารครบ 18 จุด (🍣 8 ร้านปลาดิบที่เซฟ + 🍜 10 ร้านไม่ดิบ & สแน็ค)',
+        foodIntro: 'จัดมื้อหลักครบทั้ง 4 วันไม่ซ้ำแนวและไม่ต้องอ้อม (ทูน่า Nakamata → กิวคัตสึ Motomura → DisneySea Mobile Order → โฮโตฟูจิ → ราเมงยูสุ AFURI → สแน็ค Asakusa → ซูชิ Ninomiya Ueno) กดสลับกรองหมวดร้านด้านล่างได้เลยครับ:',
+        filterAll: '🍽️ ทั้งหมด (18)',
+        filterSeafood: '🍣 ปลาดิบที่เซฟ (8)',
+        filterNonraw: '🍜 ไม่ดิบ & สแน็ค (10)',
         mapHeading: '🗺️ แผนที่เส้นทางการเดินทางจริง + หมุดร้านอาหาร',
-        mapDesc: 'แตะปุ่มโซนเพื่อซูม (รวมปุ่ม 🍣 8 ร้านอาหาร) หรือกดหมุดเพื่อดูภาพและเปิด Google Maps',
+        mapDesc: 'แตะปุ่มโซนเพื่อซูม (แยกหมุด 🍣 ปลาดิบสีแดง และ 🍜 ไม่ดิบสีส้ม) หรือกดหมุดเพื่อเปิดนำทาง Google Maps',
         zones: [
           { id: 'all', label: '📍 ทั้งวันตามตัวกรอง' },
-          { id: 'food', label: '🍣 หมุดครบทั้ง 8 ร้านอาหาร' },
+          { id: 'food', label: '🍽️ หมุดอาหารทั้งหมด (18)' },
           { id: 'hotel', label: '🏨 โรงแรม Kodemmacho' },
           { id: 'tower', label: '🗼 Tokyo Tower / Roppongi' },
           { id: 'west', label: '🦊 Shibuya / Shinjuku' },
@@ -1309,10 +1354,10 @@
           { id: 'fuji', label: '🗻 ทัวร์ฟูจิ (6 จุด)' }
         ],
         routeLinks: [
-          { label: '📍 เส้นทาง Day 1 (+ Nakamata เที่ยง)', url: 'https://www.google.com/maps/dir/?api=1&origin=35.690166%2C139.779676&destination=35.726615%2C139.695137&travelmode=transit&waypoints=35.699700%2C139.765500%7C35.674685%2C139.739882%7C35.670330%2C139.768860%7C35.647744%2C139.647155%7C35.659495%2C139.700498%7C35.658379%2C139.702216%7C35.6943626%2C139.7011979' },
+          { label: '📍 เส้นทาง Day 1 (+ Nakamata & Gyukatsu)', url: 'https://www.google.com/maps/dir/?api=1&origin=35.690166%2C139.779676&destination=35.726615%2C139.695137&travelmode=transit&waypoints=35.699700%2C139.765500%7C35.674685%2C139.739882%7C35.670330%2C139.768860%7C35.647744%2C139.647155%7C35.659495%2C139.700498%7C35.658379%2C139.702216%7C35.694649%2C139.700470' },
           { label: '🌋 เส้นทาง Day 2 (DisneySea → Senso-ji)', url: 'https://www.google.com/maps/dir/?api=1&origin=35.690166%2C139.779676&destination=35.714700%2C139.796800&travelmode=transit&waypoints=35.674006%2C139.776469%7C35.627259%2C139.884411%7C35.711257%2C139.813450' },
           { label: '🗻 เส้นทาง 6 จุดทัวร์ฟูจิ (Day 3)', url: 'https://www.google.com/maps/dir/?api=1&origin=35.423230%2C138.893645&destination=35.523290%2C138.746537&travelmode=driving&waypoints=35.492690%2C138.804080%7C35.501287%2C138.801356%7C35.460241%2C138.832703%7C35.498535%2C138.756275' },
-          { label: '🌃 เส้นทาง Day 3 เย็น (Roppongi → Zojo-ji)', url: 'https://www.google.com/maps/dir/?api=1&origin=35.691864%2C139.697731&destination=35.690166%2C139.779676&travelmode=transit&waypoints=35.6600656%2C139.7292676%7C35.65928%2C139.7303%7C35.664316%2C139.731062%7C35.657278%2C139.748343' },
+          { label: '🌃 เส้นทาง Day 3 เย็น (+ AFURI Roppongi)', url: 'https://www.google.com/maps/dir/?api=1&origin=35.691864%2C139.697731&destination=35.690166%2C139.779676&travelmode=transit&waypoints=35.6600656%2C139.7292676%7C35.65928%2C139.7303%7C35.661423%2C139.729691%7C35.664316%2C139.731062%7C35.657278%2C139.748343' },
           { label: '🌅 เส้นทางเดิน Day 4 เช้า (Tokyo Tower)', url: 'https://www.google.com/maps/dir/?api=1&origin=35.662899%2C139.745877&destination=35.662899%2C139.745877&travelmode=walking&waypoints=35.65308%2C139.74511%7C35.6570982%2C139.7457119' },
           { label: '⛩️ เส้นทาง Day 4 สาย (Asakusa → Ninomiya Ueno)', url: 'https://www.google.com/maps/dir/?api=1&origin=35.711351%2C139.798328&destination=35.711739%2C139.774490&travelmode=transit&waypoints=35.7141458%2C139.802041%7C35.713403%2C139.7963%7C35.7144622%2C139.7890341' }
         ],
@@ -1320,7 +1365,7 @@
       },
       en: {
         allPill: 'All 4 Days',
-        foodPill: '🍣 Dining (8)',
+        foodPill: '🍽️ Dining (18)',
         mapPill: '🗺️ Map',
         heroEyebrow: '✅ Confirmed Itinerary · Dec 4–7, 2026 (2 Adults)',
         heroTitle: 'Japan Travel Itinerary (Tokyo & Mt. Fuji)<br>December 4–7, 2026',
@@ -1341,13 +1386,16 @@
         btnNext: 'Next ›',
         btnClose: '✕ Close',
         openGmaps: '📍 Open in Google Maps',
-        foodSummary: '🍣 Saved Dining Directory (8 Verified Seafood & Sushi Restaurants)',
-        foodIntro: '2 primary restaurants are scheduled into Day 1 Lunch (Kaisenmeshi Nakamata) and Day 4 Farewell Lunch (Sushi Ninomiya Ueno), with 6 additional verified backup restaurants saved below:',
+        foodSummary: '🍽️ Dining Directory (8 Saved Seafood + 10 Non-Raw Restaurants & Snacks)',
+        foodIntro: 'Primary meals across all 4 days cover varied cuisines with zero detour (Ginza tuna bowl, Shinjuku gyukatsu, DisneySea Mobile Order, Oshino houtou, Roppongi yuzu ramen, Asakusa snacks & Ueno Edomae sushi):',
+        filterAll: '🍽️ All (18)',
+        filterSeafood: '🍣 Saved Seafood (8)',
+        filterNonraw: '🍜 Non-Raw & Snacks (10)',
         mapHeading: '🗺️ Interactive Route & Dining Map',
-        mapDesc: 'Tap numbered pins or toggle the 8 dining pins for coordinates and Google Maps navigation',
+        mapDesc: 'Tap numbered pins or toggle the 18 dining pins (🍣 seafood / 🍜 non-raw) for Google Maps navigation',
         zones: [
           { id: 'all', label: '📍 Active Day View' },
-          { id: 'food', label: '🍣 All 8 Restaurants' },
+          { id: 'food', label: '🍽️ All 18 Dining Pins' },
           { id: 'hotel', label: '🏨 Hotel (Kodemmacho)' },
           { id: 'tower', label: '🗼 Tokyo Tower / Roppongi' },
           { id: 'west', label: '🦊 Shibuya / Shinjuku' },
@@ -1355,10 +1403,10 @@
           { id: 'fuji', label: '🗻 Mt. Fuji Tour (6 Stops)' }
         ],
         routeLinks: [
-          { label: '📍 Day 1 Google Maps Route', url: 'https://www.google.com/maps/dir/?api=1&origin=35.690166%2C139.779676&destination=35.726615%2C139.695137&travelmode=transit&waypoints=35.699700%2C139.765500%7C35.674685%2C139.739882%7C35.670330%2C139.768860%7C35.647744%2C139.647155%7C35.659495%2C139.700498%7C35.658379%2C139.702216%7C35.6943626%2C139.7011979' },
+          { label: '📍 Day 1 Google Maps Route', url: 'https://www.google.com/maps/dir/?api=1&origin=35.690166%2C139.779676&destination=35.726615%2C139.695137&travelmode=transit&waypoints=35.699700%2C139.765500%7C35.674685%2C139.739882%7C35.670330%2C139.768860%7C35.647744%2C139.647155%7C35.659495%2C139.700498%7C35.658379%2C139.702216%7C35.694649%2C139.700470' },
           { label: '🌋 Day 2 Google Maps Route', url: 'https://www.google.com/maps/dir/?api=1&origin=35.690166%2C139.779676&destination=35.714700%2C139.796800&travelmode=transit&waypoints=35.674006%2C139.776469%7C35.627259%2C139.884411%7C35.711257%2C139.813450' },
           { label: '🗻 Day 3 Mt. Fuji Tour Route', url: 'https://www.google.com/maps/dir/?api=1&origin=35.423230%2C138.893645&destination=35.523290%2C138.746537&travelmode=driving&waypoints=35.492690%2C138.804080%7C35.501287%2C138.801356%7C35.460241%2C138.832703%7C35.498535%2C138.756275' },
-          { label: '🌃 Day 3 Evening Route', url: 'https://www.google.com/maps/dir/?api=1&origin=35.691864%2C139.697731&destination=35.690166%2C139.779676&travelmode=transit&waypoints=35.6600656%2C139.7292676%7C35.65928%2C139.7303%7C35.664316%2C139.731062%7C35.657278%2C139.748343' },
+          { label: '🌃 Day 3 Evening Route', url: 'https://www.google.com/maps/dir/?api=1&origin=35.691864%2C139.697731&destination=35.690166%2C139.779676&travelmode=transit&waypoints=35.6600656%2C139.7292676%7C35.65928%2C139.7303%7C35.661423%2C139.729691%7C35.664316%2C139.731062%7C35.657278%2C139.748343' },
           { label: '🌅 Day 4 Morning Walk', url: 'https://www.google.com/maps/dir/?api=1&origin=35.662899%2C139.745877&destination=35.662899%2C139.745877&travelmode=walking&waypoints=35.65308%2C139.74511%7C35.6570982%2C139.7457119' },
           { label: '⛩️ Day 4 Asakusa to Ueno Route', url: 'https://www.google.com/maps/dir/?api=1&origin=35.711351%2C139.798328&destination=35.711739%2C139.774490&travelmode=transit&waypoints=35.7141458%2C139.802041%7C35.713403%2C139.7963%7C35.7144622%2C139.7890341' }
         ],
@@ -1366,18 +1414,19 @@
       }
     };
 
-    // === ALL 8 SAVED RESTAURANTS (VERIFIED HOURS, CLOSED DAYS, PRICES & GSI JAPAN GPS) ===
+    // === ALL 18 VERIFIED RESTAURANTS & SNACKS (8 SAVED SEAFOOD + 10 NON-RAW PICKS · GSI JAPAN GPS) ===
     const SAVED_FOODS = [
+      // --- CATEGORY 1: 8 SAVED SEAFOOD / SUSHI ---
       {
-        id: 'nakamata',
+        id: 'nakamata', cat: 'seafood', pinEmoji: '🍣',
         primary: true,
         lat: 35.670330, lon: 139.768860,
         img: 'images/nakamata_kaisendon.jpg',
-        badge: { th: '✅ ล็อกมื้อเที่ยง Day 1 (11:45)', en: '✅ Day 1 Lunch (11:45)' },
+        badge: { th: '✅ มื้อเที่ยง Day 1 (11:45)', en: '✅ Day 1 Lunch (11:45)' },
         warn: { th: '', en: '' },
         name: {
-          th: '1. Maguro & Sakana Kaisenmeshi Nakamata (海鮮めし なかまた)',
-          en: '1. Maguro & Sakana Kaisenmeshi Nakamata (Higashi-Ginza)'
+          th: 'Maguro & Sakana Kaisenmeshi Nakamata (海鮮めし なかまた)',
+          en: 'Maguro & Sakana Kaisenmeshi Nakamata (Higashi-Ginza)'
         },
         area: { th: 'Higashi-Ginza (เดิน 1–3 นาที) · 3-12-9 Ginza, Chuo-ku', en: 'Higashi-Ginza Sta. (1–3m walk) · 3-12-9 Ginza, Chuo-ku' },
         hours: { th: 'เปิดทุกวัน 11:00–21:00 (LO 20:30) · ไม่มีวันหยุด', en: 'Open daily 11:00–21:00 (LO 20:30) · Open Sundays' },
@@ -1388,15 +1437,15 @@
         }
       },
       {
-        id: 'ninomiya',
+        id: 'ninomiya', cat: 'seafood', pinEmoji: '🍣',
         primary: true,
         lat: 35.711739, lon: 139.774490,
         img: 'images/sushi_ninomiya.jpg',
-        badge: { th: '✅ ล็อกมื้อส่งท้าย Day 4 (12:00)', en: '✅ Day 4 Lunch (12:00)' },
+        badge: { th: '✅ มื้อส่งท้าย Day 4 (12:00)', en: '✅ Day 4 Lunch (12:00)' },
         warn: { th: 'ตึก UENO3153 บนสถานี Keisei Ueno!', en: 'Above Keisei Ueno Sta.' },
         name: {
-          th: '2. Sushi Ninomiya Tokyo Ueno (日本橋 すし処 二ノ宮 上野店)',
-          en: '2. Nihombashi Sushi Dokoro Ninomiya (Ueno Branch)'
+          th: 'Sushi Ninomiya Tokyo Ueno (日本橋 すし処 二ノ宮 上野店)',
+          en: 'Nihombashi Sushi Dokoro Ninomiya (Ueno Branch)'
         },
         area: { th: 'ตึก UENO3153 ชั้น 2 (บนสถานี Keisei Ueno เดินลงรถไฟ 1 นาที) · 1-57 Ueno Koen', en: 'UENO3153 Bldg 2F (directly above Keisei Ueno Sta.) · 1-57 Ueno Koen' },
         hours: { th: 'เปิดทุกวัน 11:00–23:00 (LO 22:30)', en: 'Open daily 11:00–23:00 (LO 22:30)' },
@@ -1407,34 +1456,34 @@
         }
       },
       {
-        id: 'sushimon',
+        id: 'sushimon', cat: 'seafood', pinEmoji: '🍣',
         primary: false,
         lat: 35.695686, lon: 139.698242,
         img: '',
-        badge: { th: '📌 สำรอง Shinjuku (กินไว)', en: '📌 Backup · Shinjuku West' },
+        badge: { th: '📌 สำรองปลาดิบ Shinjuku', en: '📌 Backup · Shinjuku West' },
         warn: { th: '', en: '' },
         name: {
-          th: '3. Sushi Mon Shinjuku (スシモン 新宿店)',
-          en: '3. Sushi Mon Shinjuku (Nishi-Shinjuku)'
+          th: 'Sushi Mon Shinjuku (スシモン 新宿店)',
+          en: 'Sushi Mon Shinjuku (Nishi-Shinjuku)'
         },
         area: { th: 'Shinjuku West / Seibu-Shinjuku (เดิน 5–8 นาที) · 7-8-12 Nishi-Shinjuku', en: 'Shinjuku West (5–8m walk) · 7-8-12 Nishi-Shinjuku' },
         hours: { th: 'เปิดทุกวัน 11:00–22:30 (LO 22:15)', en: 'Open daily 11:00–22:30 (LO 22:15)' },
         price: { th: 'มื้อเที่ยง ¥1,690+ · มื้อเย็น ~¥2,000–¥4,000', en: 'Lunch ¥1,690+ · Dinner ~¥2,000–¥4,000' },
         note: {
-          th: 'ข้าวหน้าปลาดิบถังไม้พูนๆ (Sushimon Don) สั่งผ่าน QR ง่าย เติมข้าวและน้ำซุปดาชิทำโอฉะซึเกะฟรี! เหมาะแวะเย็น Day 1 หรือ 18:05 Day 3',
+          th: 'ข้าวหน้าปลาดิบถังไม้พูนๆ (Sushimon Don) สั่งผ่าน QR ง่าย เติมข้าวและน้ำซุปดาชิทำโอฉะซึเกะฟรี!',
           en: 'Casual wooden-tub kaisendon bowls with complimentary dashi broth & rice refills for ochazuke; fast QR ordering.'
         }
       },
       {
-        id: 'ginza_happo',
+        id: 'ginza_happo', cat: 'seafood', pinEmoji: '🦀',
         primary: false,
         lat: 35.692806, lon: 139.705139,
         img: '',
-        badge: { th: '📌 สำรอง Shinjuku (บุฟเฟต์ปู)', en: '📌 Backup · Shinjuku Buffet' },
+        badge: { th: '📌 สำรองบุฟเฟต์ปู Shinjuku', en: '📌 Backup · Shinjuku Buffet' },
         warn: { th: '⚠️ ต้องจอง · เข้าช้าสุด 20:00!', en: '⚠️ Reserve · Last entry 20:00' },
         name: {
-          th: '4. Ginza Happo Shinjuku (海鮮ブッフェダイニング 銀座八芳 新宿店)',
-          en: '4. Seafood Buffet Dining Ginza Happo Shinjuku'
+          th: 'Ginza Happo Shinjuku (海鮮ブッフェダイニング 銀座八芳 新宿店)',
+          en: 'Seafood Buffet Dining Ginza Happo Shinjuku'
         },
         area: { th: 'ติดขอบ Kabukicho / Shinjuku-sanchome · Oriental Wave Bldg 3F, 5-17-13 Shinjuku', en: 'Near Kabukicho · Oriental Wave Bldg 3F, 5-17-13 Shinjuku' },
         hours: { th: 'เปิดทุกวัน 11:30–22:00 (รับลูกค้าเข้าสุดท้าย 20:00 น.)', en: 'Open daily 11:30–22:00 (Last entry strictly 20:00)' },
@@ -1445,15 +1494,15 @@
         }
       },
       {
-        id: 'kizuna_ueno',
+        id: 'kizuna_ueno', cat: 'seafood', pinEmoji: '🍣',
         primary: false,
         lat: 35.710197, lon: 139.775650,
         img: '',
-        badge: { th: '📌 สำรอง Ueno (บุฟเฟต์ซูชิ/ปู)', en: '📌 Backup · Ueno Buffet' },
+        badge: { th: '📌 สำรองบุฟเฟต์ Ueno', en: '📌 Backup · Ueno Buffet' },
         warn: { th: 'รับรอบสุดท้าย 21:00', en: 'Last entry 21:00' },
         name: {
-          th: '5. Kizuna Sushi Ueno (きづなすし 上野店)',
-          en: '5. Kizuna Sushi Ueno (Sushi & Crab Buffet)'
+          th: 'Kizuna Sushi Ueno (きづなすし 上野店)',
+          en: 'Kizuna Sushi Ueno (Sushi & Crab Buffet)'
         },
         area: { th: 'เดิน 3–6 นาทีจาก Ueno / Keisei Ueno (ชั้น 2 บน Isomaru Suisan) · 6-8-13 Ueno', en: '3–6m walk from Ueno / Keisei Ueno · Tokyodo Bldg 2F, 6-8-13 Ueno' },
         hours: { th: 'เปิดทุกวัน 11:00–23:00 (รอบบุฟเฟต์สุดท้าย 21:00 น.)', en: 'Open daily 11:00–23:00 (Last buffet seating 21:00)' },
@@ -1464,15 +1513,15 @@
         }
       },
       {
-        id: 'shimahara',
+        id: 'shimahara', cat: 'seafood', pinEmoji: '🍣',
         primary: false,
         lat: 35.700787, lon: 139.752914,
         img: '',
-        badge: { th: '📌 สำรองมื้อค่ำใกล้โรงแรม', en: '📌 Backup · Suidobashi' },
+        badge: { th: '📌 สำรองทูน่ามื้อค่ำ', en: '📌 Backup · Suidobashi' },
         warn: { th: '⚠️ เปิดเฉพาะเย็น 17:00+ (Food LO 22:00)', en: '⚠️ Dinner Only 17:00+ (LO 22:00)' },
         name: {
-          th: '6. Maguro no Shimahara Suidobashi (鮪のシマハラ 水道橋店)',
-          en: '6. Maguro no Shimahara Suidobashi (Tuna Izakaya)'
+          th: 'Maguro no Shimahara Suidobashi (鮪のシマハラ 水道橋店)',
+          en: 'Maguro no Shimahara Suidobashi (Tuna Izakaya)'
         },
         area: { th: 'Suidobashi (~10–12 นาทีจากโรงแรม) · 2-15-12 Kanda-Misakicho, Chiyoda-ku', en: 'Suidobashi Sta. (~10m from hotel) · 2-15-12 Kanda-Misakicho' },
         hours: { th: 'เปิดทุกวัน 17:00–23:00 (สั่งอาหารได้ถึง 22:00 · ไม่เปิดมื้อเที่ยง)', en: 'Open daily 17:00–23:00 (Food LO 22:00, Drink LO 22:30)' },
@@ -1483,34 +1532,34 @@
         }
       },
       {
-        id: 'dontaku',
+        id: 'dontaku', cat: 'seafood', pinEmoji: '🍣',
         primary: false,
         lat: 35.642284, lon: 139.782837,
         img: '',
         badge: { th: '📌 สำรองเช้า-เที่ยง ตลาดปลา', en: '📌 Backup · Toyosu Market' },
         warn: { th: '🚫 ปิดวันอาทิตย์ 6 ธ.ค. & ปิด 14:00!', en: '🚫 Closed Sun Dec 6 · Closes 14:00' },
         name: {
-          th: '7. Tsukiji Dontaku (つきじ 丼匠 · ตลาดปลา Toyosu อาคาร 7)',
-          en: '7. Tsukiji Dontaku (Toyosu Market Block 7, 3F)'
+          th: 'Tsukiji Dontaku (つきじ 丼匠 · ตลาดปลา Toyosu อาคาร 7)',
+          en: 'Tsukiji Dontaku (Toyosu Market Block 7, 3F)'
         },
         area: { th: 'สถานี Shijo-mae (Yurikamome) · Toyosu Market Management Bldg 3F, 6-6-1 Toyosu', en: 'Shijo-mae Sta. · Toyosu Market Management Bldg 3F, 6-6-1 Toyosu' },
         hours: { th: '05:30–14:00 น. (ปิดวันอาทิตย์ที่ 6 ธ.ค. และวันพุธที่ตลาดหยุด)', en: '05:30–14:00 (Closed Sundays & market Wednesdays)' },
         price: { th: '~¥2,200–¥4,500', en: '~¥2,200–¥4,500' },
         note: {
-          th: 'ข้าวหน้าปลาดิบสดคัดเกรดในตลาดปลาโทโยสุ (อยู่นอกเส้นทางหลักฝั่งอ่าว ~35–40 นาที เหมาะกรณีเปลี่ยนใจอยากแวะตลาดปลาช่วงเช้า)',
+          th: 'ข้าวหน้าปลาดิบสดคัดเกรดในตลาดปลาโทโยสุ (อยู่นอกเส้นทางหลักฝั่งอ่าว ~35–40 นาที)',
           en: 'Fresh Toyosu Market kaisendon specialist in Management Facility Bldg 3F (requires bayfront Yurikamome detour).'
         }
       },
       {
-        id: 'dondon',
+        id: 'dondon', cat: 'seafood', pinEmoji: '🍣',
         primary: false,
         lat: 35.694180, lon: 139.825790,
         img: '',
-        badge: { th: '📌 สำรองฝั่งตะวันออก (ชามยักษ์)', en: '📌 Backup · Kameido' },
+        badge: { th: '📌 สำรองชามยักษ์ Kameido', en: '📌 Backup · Kameido' },
         warn: { th: '🚫 ปิด อา. 6 & จ. 7 ธ.ค.! (เปิดเฉพาะ ศ.-ส.)', en: '🚫 Closed Sun Dec 6 & Mon Dec 7!' },
         name: {
-          th: '8. Tsukiji de Dondon (つきじde丼どん · Kameido)',
-          en: '8. Tsukiji de Dondon (Kameido 17-Fish Kaisendon)'
+          th: 'Tsukiji de Dondon (つきじde丼どん · Kameido)',
+          en: 'Tsukiji de Dondon (Kameido 17-Fish Kaisendon)'
         },
         area: { th: 'JR Kameido North Exit (เดิน 6 นาที · โซนตะวันออกใกล้ Oshiage) · 1-28-7 Kameido', en: 'JR Kameido Sta. North Exit (6m walk) · 1-28-7 Kameido, Koto-ku' },
         hours: { th: '11:30–14:00 & 17:00–23:00 (ปิดทุกวันอาทิตย์และวันจันทร์!)', en: '11:30–14:00 & 17:00–23:00 (Closed Sundays & Mondays)' },
@@ -1518,6 +1567,198 @@
         note: {
           th: 'ดังเมนูชามยักษ์ Bakumori Dodondon อัดปลาดิบ 17 ชนิดคุ้มราคา! (ในทริปนี้ร้านเปิดเฉพาะ ศ. 4 และ ส. 5 ธ.ค. เท่านั้น)',
           en: 'Famous for its 17-seafood Bakumori Dodondon bowl; open only Fri Dec 4 & Sat Dec 5 during this trip.'
+        }
+      },
+
+      // --- CATEGORY 2: 10 VERIFIED NON-RAW-FISH RESTAURANTS & SNACKS ---
+      {
+        id: 'motomura', cat: 'nonraw', pinEmoji: '🥩',
+        primary: true,
+        lat: 35.694649, lon: 139.700470,
+        img: '',
+        badge: { th: '✅ มื้อเย็น Day 1 (19:15)', en: '✅ Day 1 Dinner (19:15)' },
+        warn: { th: 'ติดซุ้ม Kabukicho 1 นาที · เผื่อคิว ~15–20 น.', en: '1m from Kabukicho · ~15–20m queue' },
+        name: {
+          th: 'Gyukatsu Motomura Shinjuku Honten (牛かつ もと村 新宿本店)',
+          en: 'Gyukatsu Motomura Shinjuku Main Branch (Kabukicho)'
+        },
+        area: { th: 'WaMall Seibu-Shinjuku-Ekimae B2F (เดิน 1 นาทีจากซุ้ม Kabukicho) · 1-25-3 Kabukicho', en: 'WaMall Seibu-Shinjuku-Ekimae B2F · 1-25-3 Kabukicho, Shinjuku' },
+        hours: { th: 'เปิดทุกวัน 11:00–22:00 (LO 21:30) · ไม่มีวันหยุด', en: 'Open daily 11:00–22:00 (LO 21:30)' },
+        price: { th: 'เซ็ตเนื้อ 130g ¥2,110 · 195g ¥2,810 · 260g ¥3,290', en: '130g Set ¥2,110 · 195g ¥2,810 · 260g ¥3,290' },
+        note: {
+          th: 'เนื้อวัวชุบเกล็ดขนมปังทอดมีเดียมแรร์ ย่างต่อบนเตาหินร้อนส่วนตัวตรงหน้า เสิร์ฟคู่ข้าวบาร์เลย์ ซุปมิโซะ มันบดโทโรโระ และซอสวาซาบิโชยุ',
+          en: 'Crispy medium-rare breaded beef cutlet finished on your personal hot stone grill, served with barley rice, tororo, and sauces.'
+        }
+      },
+      {
+        id: 'afuri_roppongi', cat: 'nonraw', pinEmoji: '🍜',
+        primary: true,
+        lat: 35.661423, lon: 139.729691,
+        img: '',
+        badge: { th: '✅ มื้อเย็น Day 3 (20:40)', en: '✅ Day 3 Dinner (20:40)' },
+        warn: { th: 'ในตึก Roppongi Hills B2F เลย!', en: 'Inside Roppongi Hills B2F' },
+        name: {
+          th: 'AFURI Roppongi Hills (六本木ヒルズ メトロハット B2F)',
+          en: 'AFURI Roppongi Hills (Yuzu Shio Ramen)'
+        },
+        area: { th: 'Roppongi Hills Metro Hat / Hollywood Plaza B2F · 6-4-1 Roppongi, Minato-ku', en: 'Roppongi Hills Metro Hat B2F · 6-4-1 Roppongi, Minato-ku' },
+        hours: { th: 'เปิดทุกวัน 11:00–23:00 (LO 22:00)', en: 'Open daily 11:00–23:00 (LO 22:00)' },
+        price: { th: '~¥1,300–¥1,800 / ชาม', en: '~¥1,300–¥1,800 / bowl' },
+        note: {
+          th: 'ราเมงซุปไก่ผสมยูสุชิโอะหอมสดชื่น + หมูชาชูย่างถ่านหอมๆ ซดคล่องคอแก้หนาวหลังทัวร์ฟูจิ กินไว ~30 นาทีแล้วเดินต่อไปไฟ Midtown ได้เลย!',
+          en: 'Signature fragrant Yuzu Shio ramen topped with charcoal-seared aburi chashu — fast warm dinner right inside Roppongi Hills.'
+        }
+      },
+      {
+        id: 'disneysea_fs', cat: 'nonraw', pinEmoji: '🏰',
+        primary: true,
+        lat: 35.627259, lon: 139.884411,
+        img: 'images/disneysea.jpg',
+        badge: { th: '✅ มื้อเที่ยง-เย็น Day 2 (DisneySea)', en: '✅ Day 2 Park Meals' },
+        warn: { th: '📱 กด Mobile Order ทันทีที่เข้าปาร์ค 08:45!', en: '📱 Book Mobile Order at 08:45 entry!' },
+        name: {
+          th: 'DisneySea Mobile Order: Fantasy Springs + Vulcania / Casbah',
+          en: 'Tokyo DisneySea Mobile Order Combo (Non-Raw)'
+        },
+        area: { th: 'ใน Tokyo DisneySea (Fantasy Springs / Mysterious Island / Arabian Coast)', en: 'Inside Tokyo DisneySea (Fantasy Springs, Mysterious Island & Arabian Coast)' },
+        hours: { th: 'ตลอดเวลาเปิดปาร์ค (จองรอบรับอาหาร 20 นาทีผ่านแอป Tokyo Disney Resort)', en: 'Park hours via Tokyo Disney Resort App Mobile Order' },
+        price: { th: 'Arendelle ¥1,680–¥2,300 · Snuggly Duckling ¥950–¥1,490 · Vulcania/Casbah ~¥1,200–¥1,900', en: 'Arendelle ¥1,680–¥2,300 · Duckling ¥950–¥1,490 · Vulcania/Casbah ~¥1,200–¥1,900' },
+        note: {
+          th: 'มื้อเที่ยง: Royal Banquet of Arendelle (ต้อง Mobile Order เท่านั้น!) หรือเบอร์เกอร์ The Snuggly Duckling · มื้อเย็นของร้อน: อาหารจีน Vulcania ในภูเขาไฟ หรือข้าวแกงกะหรี่+นาน Casbah Food Court',
+          en: 'Lunch: Royal Banquet of Arendelle (Mobile Order mandatory) or Snuggly Duckling burgers. Dinner: hot Chinese dishes at Vulcania or curry & naan at Casbah.'
+        }
+      },
+      {
+        id: 'oshino_houtou', cat: 'nonraw', pinEmoji: '🍲',
+        primary: true,
+        lat: 35.460241, lon: 138.832703,
+        img: '',
+        badge: { th: '✅ มื้อเที่ยง Day 3 (ทัวร์ฟูจิ)', en: '✅ Day 3 Mt. Fuji Lunch' },
+        warn: { th: 'แวะระหว่างจุดทัวร์ Oshino Hakkai 1 ชม.', en: 'During 1-hr Oshino Hakkai stop' },
+        name: {
+          th: 'Oshino Hakkai Houtou & Soba (池本 / はんのき食堂 & สตรีทฟู้ด)',
+          en: 'Oshino Hakkai Local Houtou Noodles, Soba & Stalls'
+        },
+        area: { th: 'ภายในหมู่บ้านน้ำใส Oshino Hakkai (จุดที่ 4 ของทัวร์ฟูจิ)', en: 'Inside Oshino Hakkai village (Mt. Fuji Tour Stop #4)' },
+        hours: { th: 'ร้านส่วนใหญ่เปิด ~09:00–16:00 น. (อาหารหมดอาจปิดไว)', en: 'Most village eateries open ~09:00–16:00' },
+        price: { th: '~¥1,000–¥1,600 (ขนม/ของย่างไม้ละ ¥200–¥600)', en: '~¥1,000–¥1,600 (Street snacks ¥200–¥600)' },
+        note: {
+          th: 'อุด้งเส้นแบนต้มซุปมิโซะฟักทองร้อนๆ (Houtou) / โซบะน้ำแร่ฟูจิ + โมจิย่างคุสะโมจิ ปลาเทราต์ย่างเกลือ และคร็อกเก็ตเนื้อร้อนๆ คลายหนาว 0–5°C',
+          en: 'Warm Yamanashi specialty pumpkin-miso Houtou noodles, spring-water soba, grilled mugwort kusa-mochi, and salt-grilled mountain trout.'
+        }
+      },
+      {
+        id: 'asakusa_menchi', cat: 'nonraw', pinEmoji: '🥐',
+        primary: true,
+        lat: 35.712860, lon: 139.796219,
+        img: '',
+        badge: { th: '✅ สแน็คเช้า Day 4 (10:00)', en: '✅ Day 4 Snack (10:00)' },
+        warn: { th: 'เปิด 10:00 น. ข้างถนน Nakamise', en: 'Opens 10:00 near Nakamise' },
+        name: {
+          th: 'Asakusa Menchi (浅草メンチ · เมนจิคัตสึกรอบฉ่ำ)',
+          en: 'Asakusa Menchi (Crispy Juicy Minced Cutlet)'
+        },
+        area: { th: 'ข้างถนน Nakamise วัด Senso-ji (เดิน 2 นาที) · 2-3-3 Asakusa, Taito-ku', en: 'Just off Nakamise St., Senso-ji · 2-3-3 Asakusa, Taito-ku' },
+        hours: { th: 'เปิดทุกวัน 10:00–19:00 น. (หมดแล้วปิด)', en: 'Open daily 10:00–19:00 (until sold out)' },
+        price: { th: 'ชิ้นละ ¥400 (รวมภาษี)', en: '¥400 per piece (tax incl.)' },
+        note: {
+          th: 'หมูโคซะ+เนื้อวากิวบดชุบแป้งทอดร้อนๆ กรอบนอกฉ่ำใน กินรองท้องระหว่างเดินถ่ายวัด Senso-ji (ยืนทานในโซนที่ร้านจัดไว้ ห้ามเดินกิน)',
+          en: 'Piping hot crispy wagyu-pork minced cutlet; enjoy at the designated standing area next to the shop.'
+        }
+      },
+      {
+        id: 'kagetsudo', cat: 'nonraw', pinEmoji: '🥐',
+        primary: true,
+        lat: 35.714573, lon: 139.794113,
+        img: '',
+        badge: { th: '✅ สแน็ค Day 4 (11:00 จันทร์)', en: '✅ Day 4 Snack (11:00 Mon)' },
+        warn: { th: '⚠️ วันจันทร์เปิด 11:00 น.!', en: '⚠️ Opens 11:00 on Mondays!' },
+        name: {
+          th: 'Asakusa Kagetsudo Honten (浅草花月堂 · เมล่อนปังยักษ์)',
+          en: 'Asakusa Kagetsudo Honten (Jumbo Melonpan)'
+        },
+        area: { th: 'ฝั่งตะวันตกวัด Senso-ji (ทางผ่านไป Kappabashi พอดี!) · 2-7-13 Asakusa', en: 'West side of Senso-ji (on walk to Kappabashi) · 2-7-13 Asakusa' },
+        hours: { th: 'วันธรรมดาเปิด 11:00 น. / ส.-อา. 10:00 น. (หมดแล้วปิด)', en: 'Weekdays from 11:00 / Weekends from 10:00 (until sold out)' },
+        price: { th: 'ชิ้นละ ¥320 (รวมภาษี)', en: '¥320 each (tax incl.)' },
+        note: {
+          th: 'เมล่อนปังอบสดกรอบนอกนุ่มฟูอันโตระดับตำนานของ Asakusa แวะซื้อตอน 11:00 น. ก่อนเดินตรงไปถนน Kappabashi',
+          en: 'Famous giant warm crispy-crust, fluffy-interior melonpan right along the walk from Senso-ji to Kappabashi.'
+        }
+      },
+      {
+        id: 'suzukien', cat: 'nonraw', pinEmoji: '🍵',
+        primary: true,
+        lat: 35.716320, lon: 139.796982,
+        img: '',
+        badge: { th: '✅ ของหวาน Day 4 (11:00 จันทร์)', en: '✅ Day 4 Dessert (11:00 Mon)' },
+        warn: { th: 'เปิดวันจันทร์ 11:00–17:00 น.', en: 'Open Mon 11:00–17:00' },
+        name: {
+          th: 'Suzukien Asakusa Honten (壽々喜園 · เจลาโต้มัทฉะ 7 ระดับ)',
+          en: 'Suzukien Asakusa (World’s Richest Matcha Gelato)'
+        },
+        area: { th: 'ด้านหลังวัด Senso-ji เดิน 3 นาที · 3-4-3 Asakusa, Taito-ku', en: '3m walk north of Senso-ji · 3-4-3 Asakusa, Taito-ku' },
+        hours: { th: '11:00–17:00 น. (เปิดวันจันทร์ตามปกติ)', en: '11:00–17:00 (Open Mondays)' },
+        price: { th: 'ดับเบิ้ลคัพ ~¥530–¥710+ (เบอร์ 7 เพิ่มราคาพิเศษ)', en: 'Double cup ~¥530–¥710+ (No. 7 premium upcharge)' },
+        note: {
+          th: 'ร้านชาเขียวเก่าแก่จับมือกับ Nanaya ทำเจลาโต้มัทฉะเข้มข้น 7 ระดับ (เบอร์ 7 เข้มที่สุดในโลก!) แวะกินคู่กัน 1 ถ้วยก่อนไปกินซูชิ Ueno',
+          en: 'Historic tea shop famous for 7 intensity levels of matcha gelato (Level 7 is the richest matcha gelato in the world).'
+        }
+      },
+      {
+        id: 'tsurutontan', cat: 'nonraw', pinEmoji: '🍲',
+        primary: false,
+        lat: 35.665016, lon: 139.729675,
+        img: '',
+        badge: { th: '📌 สำรองอุด้งชามยักษ์ Roppongi', en: '📌 Backup · Roppongi Udon' },
+        warn: { th: 'วันอาทิตย์ปิด 23:00 (LO 22:00)', en: 'Sun till 23:00 (LO 22:00)' },
+        name: {
+          th: 'Tsurutontan UDON NOODLE Brasserie Roppongi (つるとんたん 六本木)',
+          en: 'Tsurutontan Udon Brasserie Roppongi'
+        },
+        area: { th: 'ติด Tokyo Midtown เดิน 2 นาที · Axall Roppongi 7F, 7-8-6 Roppongi', en: '2m walk from Tokyo Midtown · Axall Roppongi 7F, 7-8-6 Roppongi' },
+        hours: { th: 'จ.-ส. 11:00–08:00 / อา. 11:00–23:00 (LO 22:00)', en: 'Mon–Sat 11:00–08:00 / Sun 11:00–23:00 (LO 22:00)' },
+        price: { th: '~¥1,800–¥2,100 (เพิ่มเส้นได้ฟรีสูงสุด 3 ก้อน!)', en: '~¥1,800–¥2,100 (Free extra noodles up to 3 balls)' },
+        note: {
+          th: 'ตัวเลือกสำรองมื้อเย็น Day 3 หากอยากนั่งร้านสวยๆ กินอุด้งเส้นสดชามยักษ์ (เมนไทโกะครีม / สุกี้ยากี้ / แกงกะหรี่) แทน AFURI',
+          en: 'Stylish giant-bowl udon brasserie (Mentaiko Cream, Sukiyaki, Curry Udon) right beside Tokyo Midtown.'
+        }
+      },
+      {
+        id: 'menya_musashi', cat: 'nonraw', pinEmoji: '🍜',
+        primary: false,
+        lat: 35.695362, lon: 139.698593,
+        img: '',
+        badge: { th: '📌 สำรองราเมง Shinjuku West', en: '📌 Backup · Shinjuku Ramen' },
+        warn: { th: 'เดิน 4 นาทีจากจุดลงทัวร์ SMBC!', en: '4m from SMBC Tour Drop-off' },
+        name: {
+          th: 'Soshi Menya Musashi (創始 麺屋武蔵 · ชินจูกุสาขาหลัก)',
+          en: 'Soshi Menya Musashi Shinjuku (Double-Soup Ramen)'
+        },
+        area: { th: 'Shinjuku West (ใกล้จุดลงรถทัวร์ฟูจิ SMBC 4 นาที) · K-1 Bldg 1F, 7-2-6 Nishi-Shinjuku', en: 'Nishi-Shinjuku (4m from SMBC drop-off) · 7-2-6 Nishi-Shinjuku' },
+        hours: { th: 'เปิดทุกวัน 11:00–22:30 น.', en: 'Open daily 11:00–22:30' },
+        price: { th: 'ราเมง ¥1,100 · Musashi Ramen หมูตุ๋นยักษ์ ¥1,520 (เพิ่มเส้นฟรี!)', en: 'Ramen ¥1,100 · Musashi Pork Belly Ramen ¥1,520 (free large size)' },
+        note: {
+          th: 'ตำนานราเมงซุปคู่ (กระดูกหมู+ปลาแห้ง) โปะหมูสามชั้นตุ๋นคาคุนิก้อนโต เหมาะมากกรณีคืน Day 1 คิวกิวคัตสึยาว หรืออยากซดราเมงด่วน 18:05 Day 3',
+          en: 'Legendary double-broth ramen topped with thick braised kakuni pork belly; quick backup on Day 1 or Day 3.'
+        }
+      },
+      {
+        id: 'niimura', cat: 'nonraw', pinEmoji: '🐷',
+        primary: false,
+        lat: 35.694633, lon: 139.701141,
+        img: '',
+        badge: { th: '📌 สำรองทงคัตสึ Kabukicho', en: '📌 Backup · Kabukicho Tonkatsu' },
+        warn: { th: 'เปิดดึก คิวไวกว่ากิวคัตสึ', en: 'Open late · Faster seating' },
+        name: {
+          th: 'Tonkatsu Niimura Honten (とんかつ にいむら 本店 · ก่อตั้งปี 1961)',
+          en: 'Tonkatsu Niimura Main Store (Kabukicho · Est. 1961)'
+        },
+        area: { th: 'ห่าง Gyukatsu Motomura แค่ 60 เมตร · 1-23-10 Kabukicho, Shinjuku', en: '60m from Gyukatsu Motomura · 1-23-10 Kabukicho, Shinjuku' },
+        hours: { th: 'เปิดทุกวัน 10:30–ดึก (02:30+)', en: 'Open daily 10:30–late night (02:30+)' },
+        price: { th: 'มื้อเย็น ~¥1,500–¥2,500 (หมูคุโรบุตะคาโกชิมะ)', en: 'Dinner ~¥1,500–¥2,500 (Kagoshima Kurobuta pork)' },
+        note: {
+          th: 'ร้านทงคัตสึเก่าแก่ปี 1961 กลาง Kabukicho ใช้เป็นแผน B ทันทีหากคิว Gyukatsu Motomura คืนวันศุกร์ยาวเกิน 30 นาที!',
+          en: 'Classic 1961 Kabukicho tonkatsu institution just 60m from Gyukatsu Motomura — ideal instant backup if the Friday queue is long.'
         }
       }
     ];
@@ -1527,16 +1768,16 @@
         day: 1,
         color: '#e63946',
         title: {
-          th: 'Day 1 · ศ. 4 ธ.ค. — Hijiri Bridge → โทริอิ → 🍣 Nakamata → แมวกวัก → Shibuya Sky (17:40) → Kabukicho → Uonami',
-          en: 'Day 1 · Fri, Dec 4 — Arrival, Ginza Lunch & West Tokyo Sightseeing'
+          th: 'Day 1 · ศ. 4 ธ.ค. — Hijiri Bridge → โทริอิ → 🍣 Nakamata → แมวกวัก → Shibuya Sky (17:40) → 🥩 Gyukatsu → Kabukicho → Uonami',
+          en: 'Day 1 · Fri, Dec 4 — Arrival, Ginza Lunch, Shibuya Sky & Shinjuku Dinner'
         },
         badges: {
-          th: ['🍣 เที่ยง Nakamata', '🌇 Sunset 16:27', '✅ Shibuya Sky 17:40', '🚃 รถไฟรวม ¥3,288'],
-          en: ['🍣 Ginza Lunch', '🌇 Sunset 16:27', '✅ Shibuya Sky 17:40', '🚃 Transit ¥3,288']
+          th: ['🍣 เที่ยง Nakamata', '🌇 Sunset 16:27', '✅ Shibuya Sky 17:40', '🥩 เย็น Gyukatsu', '🚃 รถไฟรวม ¥3,288'],
+          en: ['🍣 Ginza Lunch', '🌇 Sunset 16:27', '✅ Shibuya Sky 17:40', '🥩 Shinjuku Gyukatsu', '🚃 Transit ¥3,288']
         },
         flow: {
-          th: 'NRT T1 → ฝากกระเป๋า APA Kodemmacho → Hijiri Bridge → Hie Shrine → 🍣 Kaisenmeshi Nakamata (Higashi-Ginza) → Gotokuji → Shibuya Crossing → Shibuya Sky → Kabukicho → Uonami Fishbar',
-          en: 'Narita Airport T1 → APA Hotel Kodemmacho-Ekimae (Bag Drop) → Hijiri Bridge → Hie Shrine → Kaisenmeshi Nakamata (Lunch) → Gotokuji Temple → Shibuya Crossing → Shibuya Sky → Kabukicho → Shiinamachi'
+          th: 'NRT T1 → ฝากกระเป๋า APA → Hijiri Bridge → Hie Shrine → 🍣 Nakamata → Gotokuji → Shibuya Crossing → Shibuya Sky → 🥩 Gyukatsu Motomura → Kabukicho → Uonami Fishbar',
+          en: 'Narita Airport T1 → APA Hotel (Bag Drop) → Hijiri Bridge → Hie Shrine → Kaisenmeshi Nakamata → Gotokuji → Shibuya Crossing → Shibuya Sky → Gyukatsu Motomura → Kabukicho → Shiinamachi'
         },
         stops: [
           {
@@ -1610,22 +1851,32 @@
             guide: { th: 'เลนส์ <code>24–70mm f/2.8</code>, ISO 1600–3200 · ฝากกระเป๋า/หมวกล็อกเกอร์ชั้น 46 (เหรียญ ¥100 ได้คืน, <strong>กล้องต้องมีสายคล้อง</strong>) เก็บบันไดเลื่อน Sky Gate & มุม Sky Edge ยามค่ำ', en: '46F/Rooftop 360-degree observation deck overlooking Shibuya Crossing and Tokyo night skyline. Bags must be stored in 46F lockers.' }
           },
           {
-            time: '19:10–20:15',
+            time: '19:15–20:15',
+            lat: 35.694649, lon: 139.700470, icon: '🥩', img: '',
+            tag: { th: '🥩 มื้อเย็นกิวคัตสึ', en: 'Dinner · Gyukatsu', cls: 'nonraw' },
+            title: { th: 'Gyukatsu Motomura Shinjuku Honten (牛かつ もと村 · เตาหินร้อน)', en: 'Gyukatsu Motomura Shinjuku Main Branch (Dinner)' },
+            shortTransit: { th: 'JR Yamanote: Shibuya → Shinjuku (7 น., ¥170 IC) เดิน 5 น. ถึง WaMall B2F', en: 'JR Yamanote: Shibuya → Shinjuku (7m, ¥170) + 5m walk to WaMall B2F' },
+            booking: { th: 'เปิดทุกวัน <strong>11:00–22:00 (LO 21:30)</strong> · เซ็ต 130g <strong>¥2,110</strong> / 195g <strong>¥2,810</strong> / 260g <strong>¥3,290</strong> · ที่อยู่: WaMall Seibu-Shinjuku B2F, 1-25-3 Kabukicho <em>(แผน B ใกล้แค่ 60 ม. หากคิวศุกร์ยาว: Tonkatsu Niimura 1961 หรือ Menya Musashi!)</em>', en: 'Open daily 11:00–22:00 (LO 21:30). Beef cutlet set ¥2,110–¥3,290. Address: WaMall Seibu-Shinjuku-Ekimae B2F, 1-25-3 Kabukicho.' },
+            fullTransit: { th: 'ขึ้นรถไฟ <strong>JR Yamanote Line</strong> จาก Shibuya → <strong>Shinjuku</strong> (7 นาที, <strong>¥170 IC</strong>) ออก East Exit เดิน 5 นาทีสู่ตึก WaMall ฝั่งหน้าสถานี Seibu-Shinjuku ลงชั้น B2F', en: 'JR Yamanote Line from Shibuya to Shinjuku (7 min, ¥170 IC), 5 min walk from East Exit to WaMall Seibu-Shinjuku-Ekimae B2F.' },
+            guide: { th: 'ย่างเนื้อทอดกรอบมีเดียมแรร์บนเตาหินร้อนส่วนตัวตรงหน้า จิ้มวาซาบิโชยุ+ซอสหัวหอม กินคู่ข้าวบาร์เลย์และมันบดโทโรโระ ฟินไม่ซ้ำมื้อปลาดิบตอนเที่ยง!', en: 'Sizzling personal stone-grill breaded beef cutlet served with barley rice, grated yam, and wasabi soy sauce.' }
+          },
+          {
+            time: '20:20–20:45',
             lat: 35.6943626, lon: 139.7011979, icon: '🏮', img: 'images/kabukicho.jpg',
-            tag: { th: 'นีออน + เดินกินมื้อเย็น', en: 'Evening Walk & Dinner', cls: 'night' },
-            title: { th: 'Kabukicho & Omoide Yokocho (+ เดินกินมื้อเย็นชินจูกุ)', en: 'Shinjuku / Kabukicho & Omoide Yokocho Dinner' },
-            shortTransit: { th: 'JR Yamanote Line: Shibuya → Shinjuku (7 น., ¥170 IC)', en: 'JR Yamanote Line: Shibuya → Shinjuku (7m, ¥170)' },
-            booking: { th: 'ถนนสาธารณะเปิด 24 ชม. · เดินกินปิ้งย่างยากิโทริ/ราเมงเบาๆ ย่าน Omoide Yokocho / Kabukicho <em>(หรือสลับแวะร้านสำรอง Sushi Mon / Ginza Happo ที่อยู่ในย่านนี้ได้ทันที)</em>', en: 'Public entertainment district and casual evening dining in Shinjuku.' },
-            fullTransit: { th: 'ขึ้นรถไฟ <strong>JR Yamanote Line</strong> จาก Shibuya → <strong>Shinjuku</strong> (7 นาที, <strong>¥170 IC</strong>) เดินออกทาง East Exit สู่อีกฝั่ง Kabukicho ~5 นาที', en: 'JR Yamanote Line from Shibuya to Shinjuku (7 min, ¥170 IC), 5 min walk from East Exit.' },
+            tag: { th: 'นีออนชินจูกุ', en: 'Evening Walk', cls: 'night' },
+            title: { th: 'Kabukicho + มุมโบนัสชินจูกุ (แมว 3D & Omoide Yokocho)', en: 'Shinjuku / Kabukicho Neon Streets' },
+            shortTransit: { th: 'เดินแค่ 1 นาที (~70 ม.) ออกจากหน้าตึก Gyukatsu Motomura!', en: '1 min walk (~70m) right outside Gyukatsu Motomura' },
+            booking: { th: 'ถนนสาธารณะเปิด 24 ชม. · เหมาะเดินย่อยถ่ายไฟนีออนหลังมื้อเย็น (มีร้านสำรอง Sushi Mon & Ginza Happo อยู่ในย่านนี้ด้วย)', en: 'Public neon entertainment district right next to dinner.' },
+            fullTransit: { th: 'เดินออกจากตึก WaMall เลี้ยวเข้าซุ้ม <strong>Kabukicho Ichibangai</strong> แค่ ~70 เมตร!', en: 'Step straight out of WaMall Bldg (~70m) to Kabukicho Ichibangai Gate.' },
             guide: { th: 'เลนส์ <code>35–50mm f/1.8</code>, -0.7 EV · ยืนพิกัดเป๊ะ <code>35.6943626, 139.7011979</code> ยิงตรงเข้าซุ้มนีออนแดง + แวะถ่ายป้ายแมว 3D & ตรอกโคมไฟ Omoide Yokocho', en: 'Vibrant neon-lit Shinjuku streets including Kabukicho Ichibangai Gate, 3D Cross Shinjuku Cat, and Omoide Yokocho.' }
           },
           {
-            time: '20:35–21:15',
+            time: '21:05–21:40',
             lat: 35.726615, lon: 139.695137, icon: '📸', img: 'images/uonami_fishbar.jpg',
             tag: { th: '✨ จุดใหม่ · นีออนฟ้า', en: 'Night Spot · Return', cls: 'newspot' },
             title: { th: 'Uonami Fishbar (ป้ายไฟนีออนฟ้า Shiinamachi)', en: 'Shiinamachi Corner Street View (Return to Hotel)' },
             shortTransit: { th: 'Shinjuku→Ikebukuro→Shiinamachi (~¥310) · กลับ Kodemmacho (~¥350)', en: 'Via Ikebukuro → Shiinamachi (~¥310), then subway to hotel (~¥350)' },
-            booking: { th: 'จุดถ่ายจากสะพานลอยสาธารณะ (ฟรี 24 ชม.) · ตัวร้านอิซากายะ 魚波 เปิดค่ำ ~17:00–23:00', en: 'Public pedestrian overpass photo spot next to Shiinamachi Station before returning to hotel by 22:00.' },
+            booking: { th: 'จุดถ่ายจากสะพานลอยสาธารณะ (ฟรี 24 ชม.) · ตัวร้านอิซากายะ 魚波 เปิดค่ำ ~17:00–23:00', en: 'Public pedestrian overpass photo spot next to Shiinamachi Station before returning to hotel by ~22:20.' },
             fullTransit: { th: 'JR Yamanote Shinjuku → <strong>Ikebukuro</strong> (5 น.) ต่อ <strong>Seibu Ikebukuro Line</strong> 1 สถานี → <strong>Shiinamachi</strong> (~¥310 IC) · ขากลับ: Ikebukuro → Marunouchi/Hibiya → <strong>Kodemmacho</strong> (~35 น., ~¥350 IC)', en: 'JR Yamanote Shinjuku to Ikebukuro (5m), Seibu Ikebukuro Line 1 stop to Shiinamachi (~¥310). Return via Ikebukuro & Tokyo Metro to Kodemmacho (~35m, ~¥350).' },
             guide: { th: 'เลนส์ <code>35–85mm f/1.8</code>, ISO 1600–3200 · ขึ้น <strong>สะพานลอย Shiina Bridge</strong> ฝั่งตรงข้ามร้าน กดมุมสูงเก็บป้ายไฟนีออนสีฟ้า <code>サカエ建設</code> เหนือร้านเหลืองวินเทจ', en: 'Shot from Shiina Bridge overpass capturing glowing blue neon signage above a traditional corner izakaya storefront.' }
           }
@@ -1635,16 +1886,16 @@
         day: 2,
         color: '#2563eb',
         title: {
-          th: 'Day 2 · ส. 5 ธ.ค. — Tokyo DisneySea (✅ จองแล้ว) → Solamachi Exit B3 → เจดีย์ 5 ชั้น Senso-ji ค่ำ',
+          th: 'Day 2 · ส. 5 ธ.ค. — Tokyo DisneySea (✅ จองแล้ว + Mobile Order) → Solamachi Exit B3 → เจดีย์ 5 ชั้น Senso-ji ค่ำ',
           en: 'Day 2 · Sat, Dec 5 — Tokyo DisneySea & Evening Skytree/Asakusa'
         },
         badges: {
-          th: ['✅ DisneySea ¥12,400/คน', '🌇 Blue Hour 16:27', '🌃 Senso-ji ปิดไฟ 23:00', '🚃 รถไฟรวม ¥1,916'],
-          en: ['✅ Booked ¥12,400/pax', '🌇 Blue Hour 16:27', '🌃 Pagoda lit till 23:00', '🚃 Transit ¥1,916']
+          th: ['✅ DisneySea ¥12,400/คน', '📱 Mobile Order', '🌃 Senso-ji ปิดไฟ 23:00', '🚃 รถไฟรวม ¥1,916'],
+          en: ['✅ Booked ¥12,400/pax', '📱 Mobile Order', '🌃 Pagoda lit till 23:00', '🚃 Transit ¥1,916']
         },
         flow: {
-          th: 'APA Kodemmacho → Hatchobori → Maihama → Resort Line Monorail → DisneySea (ออก ~20:20) → Oshiage Exit B3 → Senso-ji เปิดไฟค่ำ → 5 นาทีกลับโรงแรม',
-          en: 'Hotel → Hatchobori → Maihama → Disney Resort Line Monorail → Tokyo DisneySea → Oshiage (Tokyo Skytree) → Senso-ji Temple (Night) → Hotel'
+          th: 'APA Kodemmacho → Hatchobori → Maihama → Resort Line → DisneySea (เที่ยง Fantasy Springs + เย็น Vulcania/Casbah) → Oshiage Exit B3 → Senso-ji ค่ำ',
+          en: 'Hotel → Hatchobori → Maihama → Disney Resort Line → Tokyo DisneySea (Mobile Order Dining) → Oshiage (Tokyo Skytree) → Senso-ji Temple (Night) → Hotel'
         },
         stops: [
           {
@@ -1660,12 +1911,12 @@
           {
             time: '08:45–20:20',
             lat: 35.627259, lon: 139.884411, icon: '🌋', img: 'images/disneysea.jpg',
-            tag: { th: '✅ จองแล้ว ¥12,400/คน', en: 'Booked 1-Day Passport', cls: 'lock' },
-            title: { th: 'Tokyo DisneySea (เต็มวัน · กินมื้อเที่ยง/เย็นในปาร์ค)', en: 'Tokyo DisneySea (Full-Day Admission & Dining)' },
+            tag: { th: '✅ จองแล้ว + Mobile Order', en: 'Booked · Mobile Order', cls: 'lock' },
+            title: { th: 'Tokyo DisneySea (เต็มวัน · เที่ยง Fantasy Springs + เย็น Vulcania)', en: 'Tokyo DisneySea (Full-Day & Mobile Order Dining)' },
             shortTransit: { th: 'ลงสถานี Monorail Tokyo DisneySea หน้าปาร์ค · ขาออก Monorail ¥300', en: 'Disney Resort Line: Tokyo DisneySea Station (return Monorail ¥300)' },
-            booking: { th: '✅ <strong>1-Day Passport จองแล้ว (2 ท่าน · ¥12,400/คน)</strong> · 📱 <strong>แสดง QR บนหน้าจอมือถือเท่านั้น (ไม่รับตั๋วกระดาษ!)</strong> · 🚫 ห้ามขาตั้งกล้อง/Monopod/ไม้เซลฟี่', en: 'Pre-booked 1-Day Passport for 2 Adults (¥12,400 each). Smartphone QR display strictly required at gate; no tripods or extendable selfie sticks allowed.' },
+            booking: { th: '✅ <strong>1-Day Passport จองแล้ว (2 ท่าน · ¥12,400/คน)</strong> · 📱 <strong>แสดง QR บนมือถือเท่านั้น!</strong> · <strong>แผนมื้ออาหาร Mobile Order (กดจองทันทีที่เข้าปาร์ค 08:45):</strong><br>• <em>เที่ยง Fantasy Springs:</em> <strong>Royal Banquet of Arendelle</strong> (ปราสาท Frozen · พายเนื้อ/มีทบอล ¥1,680–¥2,300 · <em>ต้องใช้ Mobile Order เท่านั้น</em>) หรือ <strong>The Snuggly Duckling</strong> (เบอร์เกอร์ Tangled ¥950–¥1,490)<br>• <em>เย็นของร้อนสู้หนาว:</em> <strong>Vulcania Restaurant</strong> (อาหารจีนร้อนๆ ติ่มซำ/บะหมี่ในภูเขาไฟ) หรือ <strong>Casbah Food Court</strong> (แกงกะหรี่+นาน)', en: 'Pre-booked 1-Day Passport for 2 Adults (¥12,400 each; smartphone QR required; no tripods/selfie sticks). Mobile Order Dining Plan: Lunch at Fantasy Springs (Royal Banquet of Arendelle ¥1,680–¥2,300 or Snuggly Duckling ¥950–¥1,490) + Hot Dinner at Vulcania Restaurant or Casbah Food Court.' },
             fullTransit: { th: 'ลง Monorail ที่สถานี <strong>Tokyo DisneySea Station</strong> ถึงหน้าประตูตรวจตั๋วพอดี · ออกเวลา ~20:15–20:20 น. เพื่อต่อรถไฟไป Skytree', en: 'Steps directly into the DisneySea entrance plaza. Depart around 20:15–20:20 via Monorail back to JR Maihama.' },
-            guide: { th: 'เลนส์ <code>24–70mm</code> · กดสั่งอาหาร Mobile Order ในแอป Disney Resort ลดเวลาต่อคิว! เก็บแสงเช้า <strong>Mount Prometheus</strong>, Blue Hour <strong>16:25–16:56</strong> สะพาน Ponte Vecchio และโชว์ค่ำ <em>Believe! Sea of Dreams</em>', en: 'Full day inside Tokyo DisneySea enjoying Mediterranean Harbor, Mount Prometheus, Fantasy Springs, and Disney Christmas seasonal evening shows.' }
+            guide: { th: 'เลนส์ <code>24–70mm</code> · ผูกบัตรเครดิตในแอป <strong>Tokyo Disney Resort App</strong> ล่วงหน้า พอแตะเข้าปาร์คกดจองรอบรับอาหารทันที! เก็บแสงเช้า Mount Prometheus, Blue Hour 16:25–16:56 และโชว์ค่ำ <em>Believe! Sea of Dreams</em>', en: 'Link a card in the Tokyo Disney Resort App ahead of time to book Mobile Order windows right after park entry.' }
           },
           {
             time: '21:15–21:40',
@@ -1693,16 +1944,16 @@
         day: 3,
         color: '#d97706',
         title: {
-          th: 'Day 3 · อา. 6 ธ.ค. — ทัวร์ฟูจิ 6 จุด (✅ 07:00) → กินไวชินจูกุ → Roppongi 52F (✅ 19:00) → Keyakizaka → Midtown → Zojo-ji',
-          en: 'Day 3 · Sun, Dec 6 — Mt. Fuji Day Tour & Roppongi Night Views'
+          th: 'Day 3 · อา. 6 ธ.ค. — ทัวร์ฟูจิ 6 จุด (✅ 07:00) → Roppongi 52F (✅ 19:00) → Keyakizaka → 🍜 AFURI → Midtown → Zojo-ji',
+          en: 'Day 3 · Sun, Dec 6 — Mt. Fuji Tour, Roppongi 52F, AFURI Ramen & Lights'
         },
         badges: {
-          th: ['🏔️ ฟูจิ ~0–10°C', '✅ ทัวร์ 07:00', '✅ Roppongi 19:00', '🎄 Midtown (23:00)', '🚃 ในเมือง ¥775'],
-          en: ['🏔️ Fuji 0–10°C', '✅ Tour 07:00', '✅ Roppongi 19:00', '🎄 Midtown till 23:00', '🚃 Transit ¥775']
+          th: ['🏔️ ฟูจิ ~0–10°C', '✅ ทัวร์ 07:00', '✅ Roppongi 19:00', '🍜 เย็น AFURI B2F', '🚃 ในเมือง ¥775'],
+          en: ['🏔️ Fuji 0–10°C', '✅ Tour 07:00', '✅ Roppongi 19:00', '🍜 AFURI Ramen', '🚃 Transit ¥775']
         },
         flow: {
-          th: 'ออกโรงแรม 06:20 → Tokyo Sta. North Exit (07:00) → [ทัวร์ฟูจิ 6 จุด] → 18:00 ลง SMBC Shinjuku (แวะกินมื้อเย็นอุ่นๆ ไวๆ) → Roppongi 52F (19:00) → Keyakizaka → Tokyo Midtown → Daimon/Zojo-ji',
-          en: 'Tokyo Sta. Marunouchi North Exit (07:00 Meetup) → 6 Mt. Fuji Scenic Stops → 18:00 Drop-off SMBC Shinjuku → Roppongi Hills 52F (19:00) → Keyakizaka → Tokyo Midtown → Zojo-ji'
+          th: 'Tokyo Sta. (07:00) → [ทัวร์ฟูจิ 6 จุด + โฮโต/โซบะ Oshino Hakkai] → 18:00 SMBC Shinjuku → Roppongi 52F (19:00) → Keyakizaka → 🍜 AFURI Roppongi Hills (20:40) → Midtown → Zojo-ji',
+          en: 'Tokyo Sta. (07:00) → 6 Mt. Fuji Stops (Oshino Houtou Lunch) → 18:00 Shinjuku → Roppongi 52F (19:00) → Keyakizaka → AFURI Roppongi Hills (Dinner) → Tokyo Midtown → Zojo-ji'
         },
         stops: [
           {
@@ -1718,11 +1969,11 @@
           {
             time: '07:00–18:00',
             lat: 35.501287, lon: 138.801356, icon: '🗻', img: 'images/fuji_chureito.jpg',
-            tag: { th: '✅ จอง Klook 6 จุด', en: 'Confirmed 6-Stop Tour', cls: 'sunset' },
-            title: { th: 'Mt. Fuji Small Group Tour (6 จุดฟูจิ + กินเย็นไวชินจูกุ 18:05)', en: 'Mt. Fuji Area Small Group Tour (6 Stops)' },
+            tag: { th: '✅ จอง Klook + โฮโตฟูจิ', en: '6-Stop Tour & Lunch', cls: 'sunset' },
+            title: { th: 'Mt. Fuji Small Group Tour (6 จุดฟูจิ + มื้อเที่ยง Oshino Hakkai)', en: 'Mt. Fuji Small Group Tour (6 Stops & Oshino Lunch)' },
             shortTransit: { th: 'รถตู้ทัวร์พร้อมคนขับ · 18:00 ลง SMBC Bank Shinjuku Nishiguchi', en: 'Private tour van · 18:00 drop-off at SMBC Bank Shinjuku Nishiguchi' },
-            booking: { th: '✅ <strong>ครบ 6 จุดจริงตามตารางทัวร์:</strong> 1) Lake Yamanaka Hirano (40 น.) → 2) Hikawa Clock Shop (20 น.) → 3) Chureito Pagoda (1 ชม.) → 4) Oshino Hakkai (1 ชม. · <em>แวะของกินมื้อเที่ยง</em>) → 5) Lawson Town Hall (20 น.) → 6) Oishi Park (40 น.)', en: 'Includes round-trip van transport with driver-guide visiting Lake Yamanaka Hirano, Hikawa Clock Shop, Arakurayama Sengen Park, Oshino Hakkai, Fujikawaguchiko, and Oishi Park.' },
-            fullTransit: { th: '18:00 น. ลงรถที่ <strong>SMBC Bank Shinjuku Nishiguchi</strong> (`35.691864, 139.697731`) แวะกินมื้อเย็นอุ่นๆ ไวๆ (ราเมง/ข้าวหน้าเนื้อ หรือร้านสำรอง <em>Sushi Mon</em> เดิน 5 นาที) ช่วง <strong>18:05–18:40</strong> ก่อนลงรถไฟ Oedo ตรงไป Roppongi!', en: 'Confirmed 18:00 drop-off at SMBC Bank Shinjuku Nishiguchi (grab a quick warm dinner bite before boarding the 9-min Oedo Line direct to Roppongi).' },
+            booking: { th: '✅ <strong>ครบ 6 จุดจริง:</strong> 1) Yamanaka Hirano (40 น.) → 2) Hikawa Clock Shop (20 น.) → 3) Chureito Pagoda (1 ชม.) → 4) <strong>Oshino Hakkai (1 ชม. · แวะทานมื้อเที่ยงอุด้งฟักทอง Houtou / โซบะร้อนที่ร้าน 池本 หรือ はんのき食堂 + โมจิย่างคุสะโมจิ/ปลาเทราต์ย่างเกลือ!)</strong> → 5) Lawson Town Hall (20 น.) → 6) Oishi Park (40 น.)', en: 'Visits Lake Yamanaka, Hikawa Clock Shop, Chureito Pagoda, Oshino Hakkai (1-hr stop for local hot Houtou noodles, soba, grilled kusa-mochi & trout), Lawson Town Hall, and Oishi Park.' },
+            fullTransit: { th: '18:00 น. ลงรถที่ <strong>SMBC Bank Shinjuku Nishiguchi</strong> (`35.691864, 139.697731`) แวะซื้อน้ำอุ่น/ขนมรองท้องเบาๆ แล้วขึ้น Toei Oedo Line ไม่เกิน <strong>18:35 น.</strong> เพื่อไปแลกบัตร Roppongi 52F แบบไม่ต้องรีบร้อน (ค่อยไปจัดมื้อเย็นเต็มๆ ที่ AFURI Roppongi Hills ตอน 20:40!)', en: 'Confirmed 18:00 drop-off at SMBC Bank Shinjuku Nishiguchi; board the 9-min Oedo Line direct to Roppongi by 18:35 (main dinner planned at AFURI Roppongi Hills at 20:40).' },
             guide: { th: 'เลนส์ <code>24–135mm</code> · อากาศหนาว 0–5°C เก็บแบตสำรองในเสื้อด้านใน! จุด Hikawa ใช้ 70–135mm ดึงฟูจิท้ายถนน, Lawson ถ่ายเฉพาะเขตรั้วที่อนุญาต', en: 'Full-day scenic excursion around Mt. Fuji and Lake Kawaguchi (wear warm winter layers; 0–5°C).' }
           },
           {
@@ -1736,7 +1987,7 @@
             guide: { th: 'เลนส์ <code>24–50mm</code> · แทนมุมกระจก Tokyo Tower Observatory ตรงปก! ใส่เสื้อสีเข้ม + เอาหน้าเลนส์ชิดกระจกหรือใช้ <strong>Lens Skirt</strong> กันแสงสะท้อนในห้อง', en: 'Indoor 52F panoramic observatory looking directly east toward illuminated Tokyo Tower.' }
           },
           {
-            time: '20:05–20:45',
+            time: '20:05–20:35',
             lat: 35.659280, lon: 139.730300, icon: '🎄', img: 'images/keyakizaka.jpg',
             tag: { th: '🎄 ปิดไฟ 22:00', en: 'Illumination till 22:00', cls: 'night' },
             title: { th: 'Keyakizaka Christmas Illumination (มุม Tokyo Tower)', en: 'Roppongi Keyakizaka Christmas Illumination' },
@@ -1746,22 +1997,32 @@
             guide: { th: 'เลนส์ <code>50–85mm</code> (ทิศ 93.8°) · ยืนกลางสะพานลอยบีบระยะให้ต้นไม้ไฟ Snow & Blue สองฝั่งพุ่งตรงสู่ Tokyo Tower สีส้มแดงตรงกลาง!', en: 'Iconic winter illumination street framing illuminated Tokyo Tower through white-and-blue LED trees.' }
           },
           {
-            time: '20:55–21:30',
+            time: '20:40–21:15',
+            lat: 35.661423, lon: 139.729691, icon: '🍜', img: '',
+            tag: { th: '🍜 มื้อเย็นราเมงยูสุ', en: 'Dinner · Yuzu Ramen', cls: 'nonraw' },
+            title: { th: 'AFURI Roppongi Hills (ราเมงซุปยูสุชิโอะ · ชั้น B2F)', en: 'AFURI Roppongi Hills (Yuzu Shio Ramen Dinner)' },
+            shortTransit: { th: 'เดิน 3 นาทีขึ้นไปโซน Metro Hat / Hollywood Plaza ชั้น B2F (อยู่ในตึก Roppongi Hills เลย!)', en: '3 min walk to Roppongi Hills Metro Hat / Hollywood Plaza B2F' },
+            booking: { th: 'เปิดทุกวัน <strong>11:00–23:00 (LO 22:00)</strong> · ราคา <strong>~¥1,300–¥1,800</strong> · ที่อยู่: 6-4-1 Roppongi, Metro Hat B2F <em>(ชั้นเดียวกันมีร้านทงคัตสึ Butagumi Shokudo หรือเดิน 4 นาทีไปอุด้งชามยักษ์ Tsurutontan Roppongi ได้ด้วย!)</em>', en: 'Open daily 11:00–23:00 (LO 22:00). Ramen ~¥1,300–¥1,800 inside Roppongi Hills Metro Hat B2F.' },
+            fullTransit: { th: 'เดินจาก Keyakizaka กลับเข้าตึก Roppongi Hills ฝั่ง <strong>Metro Hat / Hollywood Plaza ลงชั้น B2F</strong> (3 นาที, <strong>¥0</strong>)', en: '3 min walk directly from Keyakizaka into Roppongi Hills Metro Hat B2F.' },
+            guide: { th: 'ซดซุปไก่ยูสุชิโอะร้อนๆ หอมส้มยูสุ + หมูชาชูย่างถ่านหอมๆ แก้หนาวหลังอยู่ฟูจิมาทั้งวัน! ทานไว ~30 นาทีแล้วเดินต่อไปไฟ Midtown ได้สบาย', en: 'Warming fragrant Yuzu Shio ramen with charcoal-seared chashu — quick, restorative winter dinner right on route to Midtown.' }
+          },
+          {
+            time: '21:20–21:50',
             lat: 35.664316, lon: 139.731062, icon: '✨', img: 'images/midtown_christmas.jpg',
             tag: { th: '✨ จุดใหม่ · ปิดไฟ 23:00', en: 'Illumination till 23:00', cls: 'newspot' },
             title: { th: 'Tokyo Midtown — MIDTOWN CHRISTMAS 2026', en: 'Tokyo Midtown Christmas Lights' },
-            shortTransit: { th: 'เดิน 8–10 นาที (~700 ม.) จาก Keyakizaka ไปทางเหนือ', en: '8–10 min walk (~700m) north toward Midtown Garden' },
+            shortTransit: { th: 'เดิน 6 นาที (~500 ม.) จาก Metro Hat Roppongi Hills ไปทางเหนือ', en: '6 min walk (~500m) north from Roppongi Hills Metro Hat' },
             booking: { th: 'จัดงาน <strong>26 พ.ย.–25 ธ.ค. 2026</strong> · เปิดไฟฟรี <strong>17:00–23:00 น.</strong>', en: 'Seasonal display (Nov 26–Dec 25, 2026), illuminated 17:00–23:00 daily. Free entry.' },
-            fullTransit: { th: 'เดินจาก Keyakizaka ขึ้นทางแยก Roppongi ประมาณ 8–10 นาที เข้าทางสวนด้านหลัง <strong>Midtown Garden</strong> · มีทางลงรถไฟ <strong>Toei Oedo Line (Exit 8)</strong> ใต้ตึกพอดี', en: '8–10 min walk north along Gaien-Higashi-dori to Tokyo Midtown Garden. Direct underground access to Roppongi Station (Exit 8).' },
+            fullTransit: { th: 'เดินจาก Metro Hat ขึ้นทางแยก Roppongi ประมาณ 6 นาที เข้าทางสวนด้านหลัง <strong>Midtown Garden</strong> · มีทางลงรถไฟ <strong>Toei Oedo Line (Exit 8)</strong> ใต้ตึกพอดี', en: '6 min walk north along Gaien-Higashi-dori to Tokyo Midtown Garden. Direct underground access to Roppongi Station (Exit 8).' },
             guide: { th: 'เลนส์ <code>24–50mm f/1.8</code> · ถ่ายสวนลูกบอลไฟสีน้ำเงิน-ขาว Midtown Garden คู่กับถนนต้นไม้ไฟทอง Promenade of Lights (เปิด f กว้างเก็บบอเก้ไฟละลาย)', en: 'Garden light installation and golden Promenade of Lights walkway in Roppongi.' }
           },
           {
-            time: '21:40–22:15',
+            time: '22:00–22:25',
             lat: 35.656926, lon: 139.754710, icon: '🏯', img: 'images/hamamatsucho_tower.jpg',
             tag: { th: 'Night Tower', en: 'Evening Temple & Tower', cls: 'night' },
             title: { th: 'Hamamatsucho / Daimon → วัด Zojo-ji', en: 'Daimon Gate & Zojo-ji Temple (Tokyo Tower View)' },
             shortTransit: { th: 'Oedo Roppongi→Daimon (6 น., ¥178) · กลับ Ningyocho (9 น., ¥220)', en: 'Oedo Line to Daimon (6m, ¥178) · Return to Ningyocho (9m, ¥220)' },
-            booking: { th: 'เข้าฟรี! Tokyo Tower เปิดไฟถึงเที่ยงคืน · รีบกลับนอน ~22:30 เตรียมตื่น 05:00 พรุ่งนี้', en: 'Free evening walk near Daimon Station and Zojo-ji grounds; return to hotel around 22:30.' },
+            booking: { th: 'เข้าฟรี! Tokyo Tower เปิดไฟถึงเที่ยงคืน · รีบกลับนอน ~22:45 เตรียมตื่น 05:00 พรุ่งนี้', en: 'Free evening walk near Daimon Station and Zojo-ji grounds; return to hotel around 22:45.' },
             fullTransit: { th: 'ลง <strong>Toei Oedo Line</strong> ใต้ตึก Midtown → <strong>Daimon</strong> (6 น., <strong>¥178 IC</strong>) เดินตรงสู่วัด Zojo-ji · ขากลับ: <strong>Toei Asakusa Line</strong> Daimon → <strong>Ningyocho</strong> (9 น., <strong>¥220 IC</strong>) เดิน 7 นาทีกลับ APA', en: 'Toei Oedo Line Roppongi to Daimon (6 min, ¥178), walk past Daimon Gate to Zojo-ji. Return on Toei Asakusa Line to Ningyocho (9 min, ¥220).' },
             guide: { th: 'เลนส์ <code>35–70mm</code> (ทิศ 281.6°) · เก็บทั้งมุมถนนป้ายสถานี Hamamatsucho และมุมหลังคาวัด Zojo-ji ตัดหอคอยเปิดไฟสีส้ม', en: 'Classic Tokyo view framing Tokyo Tower rising behind the historic roofs of Zojo-ji Temple.' }
           }
@@ -1771,16 +2032,16 @@
         day: 4,
         color: '#7c3aed',
         title: {
-          th: 'Day 4 · จ. 7 ธ.ค. — Tokyo Tower ฟ้าม่วง (06:09) → ลูป Asakusa → 🍣 Sushi Ninomiya Ueno → รถไฟตรง NRT',
-          en: 'Day 4 · Mon, Dec 7 — Morning Landmarks, Asakusa, Ueno Lunch & Return Flight'
+          th: 'Day 4 · จ. 7 ธ.ค. — Tokyo Tower ฟ้าม่วง (06:09) → Asakusa & สแน็ค → 🍣 Sushi Ninomiya Ueno → รถไฟตรง NRT',
+          en: 'Day 4 · Mon, Dec 7 — Morning Landmarks, Asakusa Snacks, Ueno Lunch & Flight'
         },
         badges: {
-          th: ['🟣 Dawn 06:09', '🍣 เที่ยง Ninomiya Ueno', '✈️ Check-in ปิด 16:00', '🚃 รถไฟ IC ¥2,157'],
-          en: ['🟣 Dawn 06:09', '🍣 Ueno Sushi Lunch', '✈️ Check-in 16:00 Cutoff', '🚃 Transit ¥2,157']
+          th: ['🟣 Dawn 06:09', '🥐 สแน็ค Asakusa', '🍣 เที่ยง Ninomiya Ueno', '✈️ Check-in 16:00', '🚃 IC ¥2,157'],
+          en: ['🟣 Dawn 06:09', '🥐 Asakusa Snacks', '🍣 Ueno Sushi Lunch', '✈️ Check-in 16:00', '🚃 IC ¥2,157']
         },
         flow: {
-          th: 'Kodemmacho 05:34 → Akabanebashi (06:09 ฟ้าม่วง) → บันไดใต้ดิน (ไร้คิว!) → เช็กเอาท์ → ฝากกระเป๋า Keisei Ueno → Sumida → Senso-ji → Kappabashi → 🍣 Sushi Ninomiya Ueno (12:00) → Keisei เข้า NRT T1',
-          en: 'Kamiyacho → Akabanebashi & Shiba Park → Hotel Check-out → Keisei Ueno Bag Drop → Sumida Park → Senso-ji Temple → Kappabashi St. → Sushi Ninomiya Ueno (Lunch) → Narita Airport Terminal 1 (ZG051 17:00)'
+          th: 'Kodemmacho 05:34 → Akabanebashi (06:09) → บันไดใต้ดิน → ฝากกระเป๋า Keisei Ueno → Sumida → Senso-ji (+ Menchi/Kagetsudo/Suzukien) → Kappabashi → 🍣 Ninomiya Ueno (12:00) → NRT T1',
+          en: 'Kamiyacho → Akabanebashi & Shiba Park → Keisei Ueno Bag Drop → Sumida Park → Senso-ji (+ Street Snacks) → Kappabashi St. → Sushi Ninomiya Ueno (Lunch) → Narita T1 (ZG051 17:00)'
         },
         stops: [
           {
@@ -1799,7 +2060,7 @@
             tag: { th: '⚡ แทบไร้คิวเช้าจันทร์', en: 'Shiba Park Area', cls: 'dawn' },
             title: { th: 'Tokyo Tower บันไดลานจอดรถใต้ดิน (+ Shiba Park)', en: 'Tokyo Tower Underground Staircase Spot & Shiba Park' },
             shortTransit: { th: 'เดินเหนือ 450 ม. (6 น.) · กลับ Kamiyacho → Hibiya ถึงโรงแรม (¥178)', en: 'Walk 450m north; return via Kamiyacho → Hibiya to hotel (¥178)' },
-            booking: { th: 'บันไดสาธารณะหน้า Tofu Ukai · เช้าวันจันทร์แทบไม่มีคิว! · เสร็จแล้วกลับไปอาบน้ำ-เช็กเอาท์โรงแรม (ก่อน 10:00)', en: 'Public staircase near Shiba Park; return to APA Hotel Kodemmacho-Ekimae by 07:45 to shower and check out.' },
+            booking: { th: 'บันไดสาธารณะหน้า Tofu Ukai · เช้าวันจันทร์แทบไม่มีคิว! · เสร็จแล้วกลับไปอาบน้ำ กินกาแฟ/ขนมปังเบาๆ แถวโรงแรมและเช็กเอาท์ (ก่อน 08:45)', en: 'Public staircase near Shiba Park; return to APA Hotel Kodemmacho-Ekimae by 07:45 for shower, light coffee/breakfast, and check-out.' },
             fullTransit: { th: 'เดินขึ้นเหนือจาก Akabanebashi แค่ <strong>450 ม. (~6 น.)</strong> · ถ่ายเสร็จแวะ Shiba Park 4-gochi แล้วเดิน 645 ม. ไป <strong>Kamiyacho</strong> ขึ้น Hibiya กลับโรงแรม (<strong>¥178 IC</strong>)', en: '6 min walk north from Akabanebashi; walk 8 min back to Kamiyacho Station and take Hibiya Line back to Kodemmacho (¥178 IC).' },
             guide: { th: 'เลนส์ <code>16–24mm / 0.5x</code> · ก้มต่ำช้อนให้กำแพงบันไดตีกรอบตัว V พุ่งสู่หอคอยสีส้ม *(โปรดงดส่งเสียงดังและไม่ขวางทางคนเดิน)*', en: 'Architectural staircase framing Tokyo Tower against the morning sky near Shiba Park.' }
           },
@@ -1824,23 +2085,23 @@
             guide: { th: 'เลนส์ <code>24–50mm</code> (ทิศ 120.1°) · เช้าวันจันทร์เงียบสงบ ถ่าย Portrait พิงกำแพงริมน้ำคู่ Skytree ชัดคม!', en: 'Quiet riverside promenade offering clear morning views of Tokyo Skytree across Sumida River.' }
           },
           {
-            time: '10:00–10:55',
+            time: '10:00–11:05',
             lat: 35.713403, lon: 139.796300, icon: '🏮', img: 'images/sensoji.jpg',
-            tag: { th: 'วัดกลางวัน + 8F ฟรี', en: 'Temple Visit', cls: '' },
-            title: { th: 'Senso-ji Temple (ประตู Hozomon & จุดชมวิวฟรี 8F)', en: 'Senso-ji Temple (Daytime) & Asakusa Culture Center' },
+            tag: { th: 'วัด + สแน็ค Asakusa', en: 'Temple & Street Snacks', cls: '' },
+            title: { th: 'Senso-ji Temple + สแน็คเด็ด (Menchi 10:00 / เมล่อนปัง & มัทฉะ 11:00)', en: 'Senso-ji Temple, 8F View & Asakusa Street Snacks' },
             shortTransit: { th: 'เดินตะวันตกจาก Sumida Park 525 ม. (~7 นาที)', en: 'Walk 7 min (525m) west from Sumida Park' },
-            booking: { th: 'เปิดตลอดวัน (ร้านค้า Nakamise ~09:00–17:00) · ชมวิวชั้น 8 ศูนย์บริการนักท่องเที่ยวฟรี', en: 'Main hall open 06:30–17:00 (Free). Free 8F terrace overlooking Nakamise & Skytree at Asakusa Culture Tourist Center.' },
-            fullTransit: { th: 'เดินตัดจากริมแม่น้ำเข้าสู่วัดทางประตูข้าง Nitenmon หรือด้านหน้า Nakamise (~7 น.)', en: 'Short 7 min stroll west into the Senso-ji temple precincts.' },
-            guide: { th: 'เลนส์ <code>24–35mm</code> · เก็บโคมแดงยักษ์ประตู Hozomon (小舟町) เดินช้อปของฝากเบาๆ แล้วขึ้นลิฟต์ฟรีชั้น 8 ศูนย์ฯ หน้าวัด', en: 'Daytime visit to Senso-ji Hozomon Gate, Nakamise Shopping Street, and the 8F observation terrace.' }
+            booking: { th: 'เปิดตลอดวัน · ชมวิวชั้น 8 ศูนย์บริการนักท่องเที่ยวฟรี · <strong>พิกัดของกินเล่นไม่ดิบตามทางเดิน:</strong><br>• <strong>10:00:</strong> <strong>Asakusa Menchi</strong> (เมนจิคัตสึกรอบฉ่ำ ¥400 · ข้าง Nakamise)<br>• <strong>11:00 (เวลาเปิดวันจันทร์):</strong> <strong>Asakusa Kagetsudo</strong> (เมล่อนปังยักษ์ ¥320) &amp; <strong>Suzukien</strong> (เจลาโต้มัทฉะ 7 ระดับ ~¥530–¥710+)', en: 'Main hall & free 8F terrace open daily. Morning street snacks on route: Asakusa Menchi (opens 10:00, ¥400), Asakusa Kagetsudo jumbo melonpan (opens Mon 11:00, ¥320), Suzukien matcha gelato (opens Mon 11:00, ~¥530–¥710+).' },
+            fullTransit: { th: 'เดินตัดจากริมแม่น้ำเข้าสู่วัดทางประตูข้าง Nitenmon หรือด้านหน้า Nakamise (~7 น.) · ออกทางฝั่งตะวันตกผ่านร้าน Kagetsudo ตรงไป Kappabashi ได้เลย', en: 'Short 7 min stroll west into Senso-ji precincts; exit west past Kagetsudo directly toward Kappabashi.' },
+            guide: { th: 'เลนส์ <code>24–35mm</code> · เก็บโคมแดงยักษ์ประตู Hozomon + ขึ้นลิฟต์ฟรีชั้น 8 ศูนย์ฯ หน้าวัด แล้วแวะซื้อเมล่อนปัง/มัทฉะพอประมาณ เผื่อท้องไว้มื้อซูชิ Ueno ตอนเที่ยง!', en: 'Daytime visit to Senso-ji Hozomon Gate, Nakamise Street snacks, and the free 8F observation terrace.' }
           },
           {
-            time: '11:05–11:50',
+            time: '11:10–11:50',
             lat: 35.7144622, lon: 139.7890341, icon: '🍳', img: 'images/kappabashi_skytree.jpg',
             tag: { th: 'แสงเฉียง Skytree', en: 'Shopping & Street View', cls: '' },
             title: { th: 'Kappabashi Hondori St. (ถนนเครื่องครัวตรง Skytree)', en: 'Kappabashi Dougu Street (Kitchenware & Skytree View)' },
-            shortTransit: { th: 'เดินตะวันตกต่อจาก Senso-ji 666 ม. (~8 นาที)', en: 'Walk 8 min (666m) west from Senso-ji Temple' },
+            shortTransit: { th: 'เดินตะวันตกต่อจาก Senso-ji / Kagetsudo ~600 ม. (~7 นาที)', en: 'Walk 7 min (~600m) west from Senso-ji / Kagetsudo' },
             booking: { th: 'ร้านเครื่องครัวเปิด ~10:00–17:00 น. · เดินถ่ายรูปฟรีบนทางเท้า', en: 'Historic kitchenware street open ~10:00–17:00; public sidewalk view of Tokyo Skytree.' },
-            fullTransit: { th: 'เดินตรงไปทางตะวันตกจากเขตวัด Senso-ji 666 ม. ถึงถนนสายหลัก Kappabashi', en: '8 min flat walk west straight from Senso-ji area to Kappabashi-dori.' },
+            fullTransit: { th: 'เดินตรงไปทางตะวันตกจากฝั่ง Kagetsudo ถึงถนนสายหลัก Kappabashi (~7 น.)', en: '7 min flat walk west straight from Senso-ji area to Kappabashi-dori.' },
             guide: { th: 'เลนส์ <code>70–135mm</code> (ทิศ 104.0°) · ช่วง 11:15–11:50 แดดทิศใต้สาดข้างหอคอย Skytree เห็นโครงเหล็กชัด ไม่ย้อนแสง!', en: 'Famous Tokyo kitchenware street directly aligned toward Tokyo Skytree to the east.' }
           },
           {
@@ -1871,6 +2132,7 @@
     let currentLang = 'th';
     let currentDay = '1'; // Default Day 1 on load for crisp mobile scanning
     let savedThDay = '1';
+    let currentFoodFilter = 'all';
     let modalFlatList = [];
     let currentModalIdx = 0;
 
@@ -2013,18 +2275,23 @@
       const detailsEl = document.getElementById('saved-food-section');
       document.getElementById('food-vault-summary').textContent = s.foodSummary;
 
-      const cards = SAVED_FOODS.map((f, idx) => {
+      const filtered = SAVED_FOODS.map((f, origIdx) => ({ f, origIdx }))
+        .filter(({ f }) => currentFoodFilter === 'all' || f.cat === currentFoodFilter);
+
+      const cards = filtered.map(({ f, origIdx }) => {
         const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lon}`;
-        const badgeCls = f.primary ? 'status-chip meal' : 'status-chip';
+        const isNonraw = f.cat === 'nonraw';
+        const cardCls = f.primary ? (isNonraw ? ' is-primary-nonraw' : ' is-primary') : '';
+        const badgeCls = f.primary ? (isNonraw ? 'status-chip nonraw' : 'status-chip meal') : 'status-chip';
         const warnHtml = f.warn[currentLang] ? `<span class="food-warn">${f.warn[currentLang]}</span>` : '';
         return `
-          <article class="food-card${f.primary ? ' is-primary' : ''}">
+          <article class="food-card${cardCls}">
             <header>
               <div class="food-badges">
                 <span class="${badgeCls}">${f.badge[currentLang]}</span>
                 ${warnHtml}
               </div>
-              <h3>${f.name[currentLang]}</h3>
+              <h3>${f.pinEmoji} ${f.name[currentLang]}</h3>
             </header>
             <div class="food-meta">
               <div>📍 <strong>${currentLang === 'th' ? 'สถานี:' : 'Access:'}</strong> ${f.area[currentLang]}</div>
@@ -2034,7 +2301,7 @@
             </div>
             <footer>
               <a class="btn-pin" target="_blank" rel="noopener" href="${gmapUrl}">${s.btnMap}</a>
-              <button type="button" class="btn-ghost" data-focus-food="${idx}">${s.btnShowPin}</button>
+              <button type="button" class="btn-ghost" data-focus-food="${origIdx}">${s.btnShowPin}</button>
             </footer>
           </article>
         `;
@@ -2042,11 +2309,22 @@
 
       document.getElementById('food-vault-body').innerHTML = `
         <p class="food-intro">${s.foodIntro}</p>
+        <div class="food-filter-bar" role="group" aria-label="${currentLang === 'th' ? 'กรองประเภทร้านอาหาร' : 'Filter restaurant category'}">
+          <button type="button" class="food-filter-btn" data-food-cat="all" aria-pressed="${currentFoodFilter === 'all'}">${s.filterAll}</button>
+          <button type="button" class="food-filter-btn" data-food-cat="seafood" aria-pressed="${currentFoodFilter === 'seafood'}">${s.filterSeafood}</button>
+          <button type="button" class="food-filter-btn" data-food-cat="nonraw" aria-pressed="${currentFoodFilter === 'nonraw'}">${s.filterNonraw}</button>
+        </div>
         <div class="food-grid">${cards}</div>
       `;
 
-      // In official EN mode for Immigration, collapse backup list by default so itinerary stays concise
       detailsEl.open = currentLang === 'th';
+
+      document.querySelectorAll('[data-food-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFoodFilter = btn.dataset.foodCat;
+          renderSavedFoods();
+        });
+      });
 
       document.querySelectorAll('[data-focus-food]').forEach(btn => {
         btn.addEventListener('click', () => focusFoodOnMap(Number(btn.dataset.focusFood)));
@@ -2300,8 +2578,8 @@
           { time: 'Fuji #4 (1h)', lat: 35.460241, lon: 138.832703, img: '', title: { th: 'จุดฟูจิ 4: หมู่บ้านน้ำใส Oshino Hakkai', en: 'Fuji Stop 4: Oshino Hakkai' }, shortTransit: { th: '1 ชม. · บ่อน้ำแร่ใสสะท้อนฟูจิ', en: '1 hr · Historic spring-fed ponds' } },
           { time: 'Fuji #5 (20m)', lat: 35.498535, lon: 138.756275, img: '', title: { th: 'จุดฟูจิ 5: Lawson Town Hall', en: 'Fuji Stop 5: Lawson Kawaguchiko Town Hall' }, shortTransit: { th: '20 นาที · จุดถ่ายรูปยอดนิยม', en: '20 min · Town Hall convenience store view' } },
           { time: 'Fuji #6 (40m)', lat: 35.523290, lon: 138.746537, img: '', title: { th: 'จุดฟูจิ 6: Oishi Park คาวากุจิโกะ', en: 'Fuji Stop 6: Oishi Park' }, shortTransit: { th: '40 นาที · ริมทะเลสาบคาวากุจิโกะ', en: '40 min · Lake Kawaguchi north shore' } },
-          { time: '18:00 Drop', lat: 35.691864, lon: 139.697731, img: '', title: { th: 'จุดส่งกลับ: SMBC Shinjuku Nishiguchi', en: '18:00 Tour Drop-off: SMBC Shinjuku West' }, shortTransit: { th: 'กินมื้อเย็นไวๆ + ต่อ Oedo 10 นาทีไป Roppongi', en: 'Quick dinner + Toei Oedo Line 10 min to Roppongi' } },
-          d.stops[2], d.stops[3], d.stops[4], d.stops[5]
+          { time: '18:00 Drop', lat: 35.691864, lon: 139.697731, img: '', title: { th: 'จุดส่งกลับ: SMBC Shinjuku Nishiguchi', en: '18:00 Tour Drop-off: SMBC Shinjuku West' }, shortTransit: { th: 'ต่อ Oedo 10 นาทีไป Roppongi (กิน AFURI หลัง Keyakizaka)', en: 'Toei Oedo Line 10 min to Roppongi' } },
+          ...d.stops.slice(2)
         ] : d.stops;
 
         mapPoints.forEach((p, idx) => {
@@ -2334,11 +2612,14 @@
         layerGroups[String(d.day)] = { grp, coords };
       });
 
-      // Build All 8 Saved Restaurant Markers Layer
+      // Build All 18 Dining Markers Layer (🍣 seafood rose pins vs 🍜/🥩/🥐 non-raw warm pins)
       SAVED_FOODS.forEach(f => {
+        const isNonraw = f.cat === 'nonraw';
+        const pinCls = isNonraw ? 'food-pin nonraw' : 'food-pin';
+        const headColor = isNonraw ? '#c2410c' : '#be123c';
         const icon = L.divIcon({
           className: '',
-          html: `<div class="food-pin" title="${f.name[currentLang]}">🍣</div>`,
+          html: `<div class="${pinCls}" title="${f.name[currentLang]}">${f.pinEmoji}</div>`,
           iconSize: [30, 30],
           iconAnchor: [15, 15],
           popupAnchor: [0, -12]
@@ -2348,7 +2629,7 @@
         const warnLine = f.warn[currentLang] ? `<div style="font-size:11px;font-weight:700;color:#b45309;margin-top:2px;">${f.warn[currentLang]}</div>` : '';
         const popupHtml = `
           ${imgHtml}
-          <div style="font-size:11px;font-weight:700;color:#be123c">${f.badge[currentLang]}</div>
+          <div style="font-size:11px;font-weight:700;color:${headColor}">${f.badge[currentLang]}</div>
           <div style="font-weight:700;font-size:13px;margin:2px 0 4px;">${f.name[currentLang]}</div>
           ${warnLine}
           <div style="font-size:12px;color:#334155;">🕒 ${f.hours[currentLang]}<br>💴 ${f.price[currentLang]}</div>
@@ -2409,7 +2690,9 @@
           if (z === 'food' && map && foodLayerGroup) {
             Object.values(layerGroups).forEach(o => map.removeLayer(o.grp));
             foodLayerGroup.addTo(map);
-            map.fitBounds(L.latLngBounds(SAVED_FOODS.map(f => [f.lat, f.lon])), { padding: [34, 34], maxZoom: 15 });
+            // Fit central Tokyo dining pins cleanly (exclude distant Mt. Fuji pin from Tokyo zoom)
+            const tokyoFoodCoords = SAVED_FOODS.filter(f => f.lon > 139.5).map(f => [f.lat, f.lon]);
+            map.fitBounds(L.latLngBounds(tokyoFoodCoords), { padding: [34, 34], maxZoom: 15 });
             return;
           }
           if (map) {
