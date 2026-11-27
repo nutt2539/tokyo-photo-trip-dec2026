@@ -42,6 +42,27 @@
       --scroll-thumb-light: #9e988e;
       --scroll-thumb-dark: #4b556b;
 
+      --card-spot-bg-light: #eefaf4;
+      --card-spot-bg-dark: #10241e;
+      --card-spot-border-light: #a6dfc7;
+      --card-spot-border-dark: #214e41;
+      --card-spot-bar-light: #0f766e;
+      --card-spot-bar-dark: #2dd4bf;
+
+      --card-transit-bg-light: #edf4ff;
+      --card-transit-bg-dark: #132138;
+      --card-transit-border-light: #afcafa;
+      --card-transit-border-dark: #284577;
+      --card-transit-bar-light: #1d4ed8;
+      --card-transit-bar-dark: #60a5fa;
+
+      --card-food-bg-light: #fff3e6;
+      --card-food-bg-dark: #2b1b12;
+      --card-food-border-light: #f1bf90;
+      --card-food-border-dark: #683c22;
+      --card-food-bar-light: #c2410c;
+      --card-food-bar-dark: #fb923c;
+
       --bg: var(--bg-light);
       --surface: var(--surface-light);
       --surface-2: var(--surface-2-light);
@@ -56,6 +77,15 @@
       --rose: var(--rose-light);
       --scroll-track: var(--scroll-track-light);
       --scroll-thumb: var(--scroll-thumb-light);
+      --card-spot-bg: var(--card-spot-bg-light);
+      --card-spot-border: var(--card-spot-border-light);
+      --card-spot-bar: var(--card-spot-bar-light);
+      --card-transit-bg: var(--card-transit-bg-light);
+      --card-transit-border: var(--card-transit-border-light);
+      --card-transit-bar: var(--card-transit-bar-light);
+      --card-food-bg: var(--card-food-bg-light);
+      --card-food-border: var(--card-food-border-light);
+      --card-food-bar: var(--card-food-bar-light);
 
       color-scheme: light dark;
     }
@@ -76,6 +106,15 @@
         --rose: var(--rose-dark);
         --scroll-track: var(--scroll-track-dark);
         --scroll-thumb: var(--scroll-thumb-dark);
+        --card-spot-bg: var(--card-spot-bg-dark);
+        --card-spot-border: var(--card-spot-border-dark);
+        --card-spot-bar: var(--card-spot-bar-dark);
+        --card-transit-bg: var(--card-transit-bg-dark);
+        --card-transit-border: var(--card-transit-border-dark);
+        --card-transit-bar: var(--card-transit-bar-dark);
+        --card-food-bg: var(--card-food-bg-dark);
+        --card-food-border: var(--card-food-border-dark);
+        --card-food-bar: var(--card-food-bar-dark);
       }
     }
 
@@ -95,6 +134,29 @@
         --rose: light-dark(var(--rose-light), var(--rose-dark));
         --scroll-track: light-dark(var(--scroll-track-light), var(--scroll-track-dark));
         --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
+        --card-spot-bg: light-dark(var(--card-spot-bg-light), var(--card-spot-bg-dark));
+        --card-spot-border: light-dark(var(--card-spot-border-light), var(--card-spot-border-dark));
+        --card-spot-bar: light-dark(var(--card-spot-bar-light), var(--card-spot-bar-dark));
+        --card-transit-bg: light-dark(var(--card-transit-bg-light), var(--card-transit-bg-dark));
+        --card-transit-border: light-dark(var(--card-transit-border-light), var(--card-transit-border-dark));
+        --card-transit-bar: light-dark(var(--card-transit-bar-light), var(--card-transit-bar-dark));
+        --card-food-bg: light-dark(var(--card-food-bg-light), var(--card-food-bg-dark));
+        --card-food-border: light-dark(var(--card-food-border-light), var(--card-food-border-dark));
+        --card-food-bar: light-dark(var(--card-food-bar-light), var(--card-food-bar-dark));
+      }
+    }
+
+    @media (forced-colors: active) {
+      :root {
+        --card-spot-bg: Canvas;
+        --card-spot-border: CanvasText;
+        --card-spot-bar: Highlight;
+        --card-transit-bg: Canvas;
+        --card-transit-border: CanvasText;
+        --card-transit-bar: LinkText;
+        --card-food-bg: Canvas;
+        --card-food-border: CanvasText;
+        --card-food-bar: Mark;
       }
     }
 
@@ -236,7 +298,7 @@
     }
 
     @media (pointer: coarse) {
-      .nav-pill, .lang-btn, .btn-pin, .btn-ghost, .modal-close, .checklist label, .zone-btn {
+      .nav-pill, .lang-btn, .btn-pin, .btn-ghost, .modal-close, .checklist label, .zone-btn, .food-filter-btn {
         min-block-size: 42px;
       }
     }
@@ -423,6 +485,40 @@
       color: var(--muted);
     }
 
+    /* Compact Color Legend (Color + Icon + Text) */
+    .category-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-block-end: 0.75rem;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .legend-pill.spot { background: var(--card-spot-bg); border-color: var(--card-spot-border); }
+    .legend-pill.transit { background: var(--card-transit-bg); border-color: var(--card-transit-border); }
+    .legend-pill.food { background: var(--card-food-bg); border-color: var(--card-food-border); }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .legend-pill.spot .legend-dot { background: var(--card-spot-bar); }
+    .legend-pill.transit .legend-dot { background: var(--card-transit-bar); }
+    .legend-pill.food .legend-dot { background: var(--card-food-bar); }
+
     /* Compact Mobile-First Spot Cards Grid */
     .cards-grid {
       display: grid;
@@ -439,8 +535,9 @@
 
     .spot-card {
       container-type: inline-size;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--card-spot-bg);
+      border: 1px solid var(--card-spot-border);
+      border-inline-start: 5px solid var(--card-spot-bar);
       border-radius: 16px;
       padding: 0.8rem 0.85rem;
       display: flex;
@@ -449,6 +546,31 @@
       min-width: 0;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
+
+    .spot-card[data-kind="transit"] {
+      background: var(--card-transit-bg);
+      border-color: var(--card-transit-border);
+      border-inline-start-color: var(--card-transit-bar);
+    }
+
+    .spot-card[data-kind="food"] {
+      background: var(--card-food-bg);
+      border-color: var(--card-food-border);
+      border-inline-start-color: var(--card-food-bar);
+    }
+
+    .kind-badge {
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 0.14rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .spot-card[data-kind="spot"] .kind-badge { color: var(--card-spot-bar); }
+    .spot-card[data-kind="transit"] .kind-badge { color: var(--card-transit-bar); }
+    .spot-card[data-kind="food"] .kind-badge { color: var(--card-food-bar); }
 
     @media (hover: hover) {
       .spot-card:hover,
@@ -603,14 +725,15 @@
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      padding: 0.35rem 0.7rem;
+      padding: 0.35rem 0.65rem;
       border-radius: 10px;
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
     }
 
@@ -666,24 +789,34 @@
 
     article.food-card {
       container-type: inline-size;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--card-food-bg);
+      border: 1px solid var(--card-food-border);
+      border-inline-start: 4px solid var(--card-food-bar);
       border-radius: 14px;
       padding: 0.8rem 0.85rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
       min-width: 0;
     }
 
+    article.food-card > img.food-hero-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--card-food-border);
+      background: var(--surface-2);
+    }
+
     article.food-card.is-primary {
-      border-color: color-mix(in srgb, var(--rose) 48%, var(--border));
-      background: color-mix(in srgb, var(--rose) 5%, var(--surface));
+      border-color: var(--rose);
+      border-inline-start-color: var(--rose);
     }
 
     article.food-card.is-primary-nonraw {
-      border-color: color-mix(in srgb, var(--amber) 55%, var(--border));
-      background: color-mix(in srgb, var(--amber) 6%, var(--surface));
+      border-color: var(--card-food-bar);
+      border-inline-start-color: var(--card-food-bar);
     }
 
     .food-card > header {
@@ -735,9 +868,10 @@
       border-block-start: 1px dashed var(--border);
     }
 
-    @container (min-width: 310px) {
+    @container (min-width: 260px) {
       .food-card > footer {
         flex-direction: row;
+        flex-wrap: wrap;
         align-items: center;
       }
     }
@@ -1329,7 +1463,9 @@
         hotelDesc: 'ยืนยันแล้ว (ห้องปลอดบุหรี่ · ผู้ใหญ่ 2 ท่าน · 4–7 ธ.ค.)',
         btnMap: '📍 Maps',
         btnDetails: '📖 รายละเอียด & ทริค',
-        btnShowPin: '🗺️ ดูหมุดบนแผนที่',
+        btnShowPin: '🗺️ ดูหมุด',
+        btnFoodZoom: '🔍 รูปใหญ่ & เมนู',
+        kindLabels: { spot: '📸 ที่เที่ยว', transit: '🚃 เดินทาง/ที่พัก', food: '🍽️ ร้านอาหาร' },
         lblBooking: '🎟️ สถานะจอง / เวลาเปิด / ราคา & กฎสำคัญ',
         lblTransit: '🚃 วิธีเดินทางโดยรถไฟ (ละเอียด)',
         lblGuide: '📸 คู่มือแสง มุมถ่ายรูป / เมนูแนะนำ & ข้อควรระวัง',
@@ -1378,7 +1514,9 @@
         hotelDesc: 'APA Hotel Kodemmacho-Ekimae · Chuo-ku, Tokyo',
         btnMap: '📍 Map',
         btnDetails: '📖 Details',
-        btnShowPin: '🗺️ Show on Map',
+        btnShowPin: '🗺️ Pin',
+        btnFoodZoom: '🔍 Photo & Info',
+        kindLabels: { spot: '📸 Sightseeing', transit: '🚃 Transit & Stay', food: '🍽️ Dining' },
         lblBooking: '🎟️ Booking Status / Hours / Entry Rules',
         lblTransit: '🚃 Train & Station Directions',
         lblGuide: '📸 Spot, Dining & Photography Notes',
@@ -1459,7 +1597,7 @@
         id: 'sushimon', cat: 'seafood', pinEmoji: '🍣',
         primary: false,
         lat: 35.695686, lon: 139.698242,
-        img: '',
+        img: 'images/sushi_mon.jpg',
         badge: { th: '📌 สำรองปลาดิบ Shinjuku', en: '📌 Backup · Shinjuku West' },
         warn: { th: '', en: '' },
         name: {
@@ -1478,7 +1616,7 @@
         id: 'ginza_happo', cat: 'seafood', pinEmoji: '🦀',
         primary: false,
         lat: 35.692806, lon: 139.705139,
-        img: '',
+        img: 'images/ginza_happo.jpg',
         badge: { th: '📌 สำรองบุฟเฟต์ปู Shinjuku', en: '📌 Backup · Shinjuku Buffet' },
         warn: { th: '⚠️ ต้องจอง · เข้าช้าสุด 20:00!', en: '⚠️ Reserve · Last entry 20:00' },
         name: {
@@ -1497,7 +1635,7 @@
         id: 'kizuna_ueno', cat: 'seafood', pinEmoji: '🍣',
         primary: false,
         lat: 35.710197, lon: 139.775650,
-        img: '',
+        img: 'images/kizuna_ueno.jpg',
         badge: { th: '📌 สำรองบุฟเฟต์ Ueno', en: '📌 Backup · Ueno Buffet' },
         warn: { th: 'รับรอบสุดท้าย 21:00', en: 'Last entry 21:00' },
         name: {
@@ -1516,7 +1654,7 @@
         id: 'shimahara', cat: 'seafood', pinEmoji: '🍣',
         primary: false,
         lat: 35.700787, lon: 139.752914,
-        img: '',
+        img: 'images/shimahara_tuna.jpg',
         badge: { th: '📌 สำรองทูน่ามื้อค่ำ', en: '📌 Backup · Suidobashi' },
         warn: { th: '⚠️ เปิดเฉพาะเย็น 17:00+ (Food LO 22:00)', en: '⚠️ Dinner Only 17:00+ (LO 22:00)' },
         name: {
@@ -1535,7 +1673,7 @@
         id: 'dontaku', cat: 'seafood', pinEmoji: '🍣',
         primary: false,
         lat: 35.642284, lon: 139.782837,
-        img: '',
+        img: 'images/tsukiji_dontaku.jpg',
         badge: { th: '📌 สำรองเช้า-เที่ยง ตลาดปลา', en: '📌 Backup · Toyosu Market' },
         warn: { th: '🚫 ปิดวันอาทิตย์ 6 ธ.ค. & ปิด 14:00!', en: '🚫 Closed Sun Dec 6 · Closes 14:00' },
         name: {
@@ -1554,7 +1692,7 @@
         id: 'dondon', cat: 'seafood', pinEmoji: '🍣',
         primary: false,
         lat: 35.694180, lon: 139.825790,
-        img: '',
+        img: 'images/tsukiji_dondon.jpg',
         badge: { th: '📌 สำรองชามยักษ์ Kameido', en: '📌 Backup · Kameido' },
         warn: { th: '🚫 ปิด อา. 6 & จ. 7 ธ.ค.! (เปิดเฉพาะ ศ.-ส.)', en: '🚫 Closed Sun Dec 6 & Mon Dec 7!' },
         name: {
@@ -1575,7 +1713,7 @@
         id: 'motomura', cat: 'nonraw', pinEmoji: '🥩',
         primary: true,
         lat: 35.694649, lon: 139.700470,
-        img: '',
+        img: 'images/gyukatsu_motomura.jpg',
         badge: { th: '✅ มื้อเย็น Day 1 (19:15)', en: '✅ Day 1 Dinner (19:15)' },
         warn: { th: 'ติดซุ้ม Kabukicho 1 นาที · เผื่อคิว ~15–20 น.', en: '1m from Kabukicho · ~15–20m queue' },
         name: {
@@ -1594,7 +1732,7 @@
         id: 'afuri_roppongi', cat: 'nonraw', pinEmoji: '🍜',
         primary: true,
         lat: 35.661423, lon: 139.729691,
-        img: '',
+        img: 'images/afuri_ramen.jpg',
         badge: { th: '✅ มื้อเย็น Day 3 (20:40)', en: '✅ Day 3 Dinner (20:40)' },
         warn: { th: 'ในตึก Roppongi Hills B2F เลย!', en: 'Inside Roppongi Hills B2F' },
         name: {
@@ -1632,7 +1770,7 @@
         id: 'oshino_houtou', cat: 'nonraw', pinEmoji: '🍲',
         primary: true,
         lat: 35.460241, lon: 138.832703,
-        img: '',
+        img: 'images/oshino_houtou.jpg',
         badge: { th: '✅ มื้อเที่ยง Day 3 (ทัวร์ฟูจิ)', en: '✅ Day 3 Mt. Fuji Lunch' },
         warn: { th: 'แวะระหว่างจุดทัวร์ Oshino Hakkai 1 ชม.', en: 'During 1-hr Oshino Hakkai stop' },
         name: {
@@ -1651,7 +1789,7 @@
         id: 'asakusa_menchi', cat: 'nonraw', pinEmoji: '🥐',
         primary: true,
         lat: 35.712860, lon: 139.796219,
-        img: '',
+        img: 'images/asakusa_menchi.jpg',
         badge: { th: '✅ สแน็คเช้า Day 4 (10:00)', en: '✅ Day 4 Snack (10:00)' },
         warn: { th: 'เปิด 10:00 น. ข้างถนน Nakamise', en: 'Opens 10:00 near Nakamise' },
         name: {
@@ -1670,7 +1808,7 @@
         id: 'kagetsudo', cat: 'nonraw', pinEmoji: '🥐',
         primary: true,
         lat: 35.714573, lon: 139.794113,
-        img: '',
+        img: 'images/kagetsudo_melonpan.jpg',
         badge: { th: '✅ สแน็ค Day 4 (11:00 จันทร์)', en: '✅ Day 4 Snack (11:00 Mon)' },
         warn: { th: '⚠️ วันจันทร์เปิด 11:00 น.!', en: '⚠️ Opens 11:00 on Mondays!' },
         name: {
@@ -1689,7 +1827,7 @@
         id: 'suzukien', cat: 'nonraw', pinEmoji: '🍵',
         primary: true,
         lat: 35.716320, lon: 139.796982,
-        img: '',
+        img: 'images/suzukien_matcha.jpg',
         badge: { th: '✅ ของหวาน Day 4 (11:00 จันทร์)', en: '✅ Day 4 Dessert (11:00 Mon)' },
         warn: { th: 'เปิดวันจันทร์ 11:00–17:00 น.', en: 'Open Mon 11:00–17:00' },
         name: {
@@ -1708,7 +1846,7 @@
         id: 'tsurutontan', cat: 'nonraw', pinEmoji: '🍲',
         primary: false,
         lat: 35.665016, lon: 139.729675,
-        img: '',
+        img: 'images/tsurutontan_udon.jpg',
         badge: { th: '📌 สำรองอุด้งชามยักษ์ Roppongi', en: '📌 Backup · Roppongi Udon' },
         warn: { th: 'วันอาทิตย์ปิด 23:00 (LO 22:00)', en: 'Sun till 23:00 (LO 22:00)' },
         name: {
@@ -1727,7 +1865,7 @@
         id: 'menya_musashi', cat: 'nonraw', pinEmoji: '🍜',
         primary: false,
         lat: 35.695362, lon: 139.698593,
-        img: '',
+        img: 'images/menya_musashi.jpg',
         badge: { th: '📌 สำรองราเมง Shinjuku West', en: '📌 Backup · Shinjuku Ramen' },
         warn: { th: 'เดิน 4 นาทีจากจุดลงทัวร์ SMBC!', en: '4m from SMBC Tour Drop-off' },
         name: {
@@ -1746,7 +1884,7 @@
         id: 'niimura', cat: 'nonraw', pinEmoji: '🐷',
         primary: false,
         lat: 35.694633, lon: 139.701141,
-        img: '',
+        img: 'images/tonkatsu_niimura.jpg',
         badge: { th: '📌 สำรองทงคัตสึ Kabukicho', en: '📌 Backup · Kabukicho Tonkatsu' },
         warn: { th: 'เปิดดึก คิวไวกว่ากิวคัตสึ', en: 'Open late · Faster seating' },
         name: {
@@ -1781,8 +1919,8 @@
         },
         stops: [
           {
-            time: '07:30–10:00',
-            lat: 35.690166, lon: 139.779676, icon: '✈️', img: '',
+            time: '07:30–10:00', kind: 'transit',
+            lat: 35.690166, lon: 139.779676, icon: '✈️', img: 'images/apa_kodemmacho.jpg',
             tag: { th: 'ถึงสนามบิน & โรงแรม', en: 'Arrival & Bag Drop', cls: '' },
             title: { th: 'ลงเครื่อง NRT T1 → ฝากกระเป๋า APA Kodemmacho', en: 'Arrive NRT T1 → APA Hotel Kodemmacho-Ekimae' },
             shortTransit: { th: 'Keisei Access Express ตรง → Higashi-Nihombashi (~70 น., ¥1,276) เดิน 7 น.', en: 'Keisei Access Express Direct to Higashi-Nihombashi (~70m, ¥1,276) + 7m walk' },
@@ -1811,7 +1949,7 @@
             guide: { th: 'เลนส์ <code>24–35mm</code> · เดินอ้อมมาฝั่งตะวันตก (Sanno Inari Shrine) ช่วง ~11:00 คนน้อยกว่าบ่ายและแสงลอดต้นไม้สวยมาก ถ่ายเสยหลบตึกสมัยใหม่ด้านหลัง', en: 'Historic Shinto shrine featuring hillside vermilion torii gates on the western Inari-sando approach.' }
           },
           {
-            time: '11:45–12:35',
+            time: '11:45–12:35', kind: 'food',
             lat: 35.670330, lon: 139.768860, icon: '🍣', img: 'images/nakamata_kaisendon.jpg',
             tag: { th: '🍣 มื้อเที่ยงทูน่าสด', en: 'Lunch · Higashi-Ginza', cls: 'meal' },
             title: { th: 'Maguro & Sakana Kaisenmeshi Nakamata (海鮮めし なかまた)', en: 'Maguro & Sakana Kaisenmeshi Nakamata (Ginza Lunch)' },
@@ -1851,8 +1989,8 @@
             guide: { th: 'เลนส์ <code>24–70mm f/2.8</code>, ISO 1600–3200 · ฝากกระเป๋า/หมวกล็อกเกอร์ชั้น 46 (เหรียญ ¥100 ได้คืน, <strong>กล้องต้องมีสายคล้อง</strong>) เก็บบันไดเลื่อน Sky Gate & มุม Sky Edge ยามค่ำ', en: '46F/Rooftop 360-degree observation deck overlooking Shibuya Crossing and Tokyo night skyline. Bags must be stored in 46F lockers.' }
           },
           {
-            time: '19:15–20:15',
-            lat: 35.694649, lon: 139.700470, icon: '🥩', img: '',
+            time: '19:15–20:15', kind: 'food',
+            lat: 35.694649, lon: 139.700470, icon: '🥩', img: 'images/gyukatsu_motomura.jpg',
             tag: { th: '🥩 มื้อเย็นกิวคัตสึ', en: 'Dinner · Gyukatsu', cls: 'nonraw' },
             title: { th: 'Gyukatsu Motomura Shinjuku Honten (牛かつ もと村 · เตาหินร้อน)', en: 'Gyukatsu Motomura Shinjuku Main Branch (Dinner)' },
             shortTransit: { th: 'JR Yamanote: Shibuya → Shinjuku (7 น., ¥170 IC) เดิน 5 น. ถึง WaMall B2F', en: 'JR Yamanote: Shibuya → Shinjuku (7m, ¥170) + 5m walk to WaMall B2F' },
@@ -1899,8 +2037,8 @@
         },
         stops: [
           {
-            time: '07:30–08:25',
-            lat: 35.635263, lon: 139.885117, icon: '🚝', img: '',
+            time: '07:30–08:25', kind: 'transit',
+            lat: 35.635263, lon: 139.885117, icon: '🚝', img: 'images/disney_monorail.jpg',
             tag: { th: '⚡ ทางลัด Hatchobori', en: 'Morning Transit', cls: '' },
             title: { th: 'Hatchobori → Maihama → Disney Resort Line Monorail', en: 'Kodemmacho → Maihama → Disney Resort Line' },
             shortTransit: { th: 'Hibiya (4 น.)→Hatchobori→JR Keiyo (12 น., ~¥390) + Monorail (¥300)', en: 'Hibiya to Hatchobori → JR Keiyo to Maihama (~¥390) + Monorail (¥300)' },
@@ -1957,8 +2095,8 @@
         },
         stops: [
           {
-            time: '06:20–07:00',
-            lat: 35.681955, lon: 139.765798, icon: '⏰', img: '',
+            time: '06:20–07:00', kind: 'transit',
+            lat: 35.681955, lon: 139.765798, icon: '⏰', img: 'images/tokyo_station.jpg',
             tag: { th: '⏰ ห้ามสาย (รอ 5 น.!)', en: '07:00 Meetup', cls: 'lock' },
             title: { th: 'จุดนัดทัวร์ฟูจิ: Tokyo Sta. Marunouchi North Exit', en: 'Mt. Fuji Tour Meetup: Tokyo Sta. Marunouchi North Exit' },
             shortTransit: { th: 'JR Sobu Rapid: Shin-Nihombashi → Tokyo Sta. (2 น., ¥157 IC)', en: 'JR Sobu Rapid: Shin-Nihombashi → Tokyo Sta. (1 stop, 2m, ¥157)' },
@@ -1997,8 +2135,8 @@
             guide: { th: 'เลนส์ <code>50–85mm</code> (ทิศ 93.8°) · ยืนกลางสะพานลอยบีบระยะให้ต้นไม้ไฟ Snow & Blue สองฝั่งพุ่งตรงสู่ Tokyo Tower สีส้มแดงตรงกลาง!', en: 'Iconic winter illumination street framing illuminated Tokyo Tower through white-and-blue LED trees.' }
           },
           {
-            time: '20:40–21:15',
-            lat: 35.661423, lon: 139.729691, icon: '🍜', img: '',
+            time: '20:40–21:15', kind: 'food',
+            lat: 35.661423, lon: 139.729691, icon: '🍜', img: 'images/afuri_ramen.jpg',
             tag: { th: '🍜 มื้อเย็นราเมงยูสุ', en: 'Dinner · Yuzu Ramen', cls: 'nonraw' },
             title: { th: 'AFURI Roppongi Hills (ราเมงซุปยูสุชิโอะ · ชั้น B2F)', en: 'AFURI Roppongi Hills (Yuzu Shio Ramen Dinner)' },
             shortTransit: { th: 'เดิน 3 นาทีขึ้นไปโซน Metro Hat / Hollywood Plaza ชั้น B2F (อยู่ในตึก Roppongi Hills เลย!)', en: '3 min walk to Roppongi Hills Metro Hat / Hollywood Plaza B2F' },
@@ -2065,8 +2203,8 @@
             guide: { th: 'เลนส์ <code>16–24mm / 0.5x</code> · ก้มต่ำช้อนให้กำแพงบันไดตีกรอบตัว V พุ่งสู่หอคอยสีส้ม *(โปรดงดส่งเสียงดังและไม่ขวางทางคนเดิน)*', en: 'Architectural staircase framing Tokyo Tower against the morning sky near Shiba Park.' }
           },
           {
-            time: '08:45–09:15',
-            lat: 35.711351, lon: 139.798328, icon: '🧳', img: '',
+            time: '08:45–09:15', kind: 'transit',
+            lat: 35.711351, lon: 139.798328, icon: '🧳', img: 'images/keisei_ueno.jpg',
             tag: { th: 'เช็กเอาท์ & ฝากกระเป๋า Ueno', en: 'Check-out & Storage', cls: '' },
             title: { th: 'เช็กเอาท์ → ฝากกระเป๋าที่ Keisei Ueno → ไป Asakusa', en: 'Hotel Check-out → Keisei Ueno Bag Drop → Asakusa' },
             shortTransit: { th: 'Hibiya: Kodemmacho→Ueno (3 น., ¥178) ฝากกระเป๋า · Ginza→Asakusa (5 น., ¥178)', en: 'Hibiya Line to Ueno (3m, ¥178) bag drop → Ginza Line to Asakusa (5m, ¥178)' },
@@ -2105,7 +2243,7 @@
             guide: { th: 'เลนส์ <code>70–135mm</code> (ทิศ 104.0°) · ช่วง 11:15–11:50 แดดทิศใต้สาดข้างหอคอย Skytree เห็นโครงเหล็กชัด ไม่ย้อนแสง!', en: 'Famous Tokyo kitchenware street directly aligned toward Tokyo Skytree to the east.' }
           },
           {
-            time: '12:00–13:05',
+            time: '12:00–13:05', kind: 'food',
             lat: 35.711739, lon: 139.774490, icon: '🍣', img: 'images/sushi_ninomiya.jpg',
             tag: { th: '🍣 มื้อส่งท้าย Ueno', en: 'Farewell Lunch · Ueno', cls: 'meal' },
             title: { th: 'Sushi Ninomiya Tokyo Ueno (すし処 二ノ宮 · ตึก UENO3153)', en: 'Sushi Ninomiya Tokyo Ueno (Farewell Sushi Lunch)' },
@@ -2115,8 +2253,8 @@
             guide: { th: 'นั่งกินซูชิเอโดะมาเอะปั้นสดแบบสบายๆ ~60 นาที ไม่ต้องรีบทำเวลาบุฟเฟต์ พออิ่มปุ๊บเดินลงบันไดเลื่อนเข้าสถานี Keisei Ueno ชั้นล่างได้ภายใน 1 นาที!', en: 'Relaxed 60-minute Edomae sushi lunch right above the airport train terminal before heading to Narita.' }
           },
           {
-            time: '13:10–14:25',
-            lat: 35.765300, lon: 140.385600, icon: '🛫', img: '',
+            time: '13:10–14:25', kind: 'transit',
+            lat: 35.765300, lon: 140.385600, icon: '🛫', img: 'images/keisei_skyliner.jpg',
             tag: { th: '✈️ บินกลับ NRT 17:00', en: 'Airport Transfer (ZG051)', cls: 'lock' },
             title: { th: 'รับกระเป๋า Keisei Ueno → รถไฟตรงสู่ Narita Airport T1', en: 'Retrieve Luggage at Keisei Ueno → Train to Narita T1' },
             shortTransit: { th: 'แนะนำ Skyliner รอบ 13:17 / 13:40 วิ่งตรง 43 น. (¥1,267 IC + ตั๋วด่วน ¥1,300)', en: 'Keisei Skyliner 13:17 or 13:40 nonstop 43m (¥1,267 IC + ¥1,300 ticket)' },
@@ -2212,12 +2350,21 @@
       const feed = document.getElementById('schedule-feed');
       modalFlatList = [];
 
-      feed.innerHTML = DAYS.map(d => {
+      const legendHtml = `
+        <div class="category-legend" aria-label="${currentLang === 'th' ? 'คำอธิบายสีการ์ด' : 'Card Color Key'}">
+          <span class="legend-pill spot"><span class="legend-dot" aria-hidden="true"></span>${s.kindLabels.spot}</span>
+          <span class="legend-pill transit"><span class="legend-dot" aria-hidden="true"></span>${s.kindLabels.transit}</span>
+          <span class="legend-pill food"><span class="legend-dot" aria-hidden="true"></span>${s.kindLabels.food}</span>
+        </div>
+      `;
+
+      feed.innerHTML = legendHtml + DAYS.map(d => {
         const show = currentDay === 'all' || String(d.day) === currentDay;
         const cardsHtml = d.stops.map((st, idx) => {
           const flatIndex = modalFlatList.length;
           modalFlatList.push({ dayObj: d, stop: st, stepNum: idx + 1 });
 
+          const kind = st.kind || 'spot';
           const thumbHtml = st.img
             ? `<div class="spot-thumb"><img src="${st.img}" alt="${st.title[currentLang]}" width="72" height="72" loading="lazy"></div>`
             : `<div class="spot-thumb icon-thumb" aria-hidden="true">${st.icon}</div>`;
@@ -2226,13 +2373,16 @@
           const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lon}`;
 
           return `
-            <article class="spot-card">
+            <article class="spot-card" data-kind="${kind}">
               <div class="spot-card-top">
                 <span class="time-pill">
                   <span class="step-num" style="background:${d.color}">${idx + 1}</span>
                   ${st.time}
                 </span>
-                <span class="status-chip${tagCls}">${st.tag[currentLang]}</span>
+                <div style="display:flex;align-items:center;gap:0.3rem;flex-wrap:wrap;">
+                  <span class="kind-badge">${s.kindLabels[kind]}</span>
+                  <span class="status-chip${tagCls}">${st.tag[currentLang]}</span>
+                </div>
               </div>
               <button type="button" class="spot-main" data-open-idx="${flatIndex}" aria-label="${st.title[currentLang]}">
                 ${thumbHtml}
@@ -2286,6 +2436,7 @@
         const warnHtml = f.warn[currentLang] ? `<span class="food-warn">${f.warn[currentLang]}</span>` : '';
         return `
           <article class="food-card${cardCls}">
+            <img class="food-hero-img" src="${f.img}" alt="${f.name[currentLang]}" width="480" height="300" loading="lazy">
             <header>
               <div class="food-badges">
                 <span class="${badgeCls}">${f.badge[currentLang]}</span>
@@ -2302,6 +2453,7 @@
             <footer>
               <a class="btn-pin" target="_blank" rel="noopener" href="${gmapUrl}">${s.btnMap}</a>
               <button type="button" class="btn-ghost" data-focus-food="${origIdx}">${s.btnShowPin}</button>
+              <button type="button" class="btn-ghost" data-open-food="${origIdx}">${s.btnFoodZoom}</button>
             </footer>
           </article>
         `;
@@ -2328,6 +2480,10 @@
 
       document.querySelectorAll('[data-focus-food]').forEach(btn => {
         btn.addEventListener('click', () => focusFoodOnMap(Number(btn.dataset.focusFood)));
+      });
+
+      document.querySelectorAll('[data-open-food]').forEach(btn => {
+        btn.addEventListener('click', () => openFoodModal(Number(btn.dataset.openFood)));
       });
     }
 
@@ -2457,9 +2613,11 @@
 
     // === 2. POP-UP DETAILS MODAL ===
     const modal = document.getElementById('spot-modal');
+    let currentModalType = 'spot';
 
     function openSpotModal(idx) {
       if (idx < 0 || idx >= modalFlatList.length) return;
+      currentModalType = 'spot';
       currentModalIdx = idx;
       const { dayObj, stop, stepNum } = modalFlatList[idx];
       const s = UI[currentLang];
@@ -2502,8 +2660,55 @@
       modal.querySelector('.modal-scroll').scrollTop = 0;
     }
 
-    document.getElementById('modal-prev-btn').addEventListener('click', () => openSpotModal(currentModalIdx - 1));
-    document.getElementById('modal-next-btn').addEventListener('click', () => openSpotModal(currentModalIdx + 1));
+    function openFoodModal(idx) {
+      if (idx < 0 || idx >= SAVED_FOODS.length) return;
+      currentModalType = 'food';
+      currentModalIdx = idx;
+      const f = SAVED_FOODS[idx];
+      const s = UI[currentLang];
+
+      document.getElementById('modal-day-time').textContent = `${f.pinEmoji} #${idx + 1}/18 · ${f.badge[currentLang]}`;
+      document.getElementById('modal-close-btn').textContent = s.btnClose;
+      document.getElementById('modal-heading').textContent = f.name[currentLang];
+
+      const imgEl = document.getElementById('modal-img');
+      imgEl.src = f.img;
+      imgEl.alt = f.name[currentLang];
+      imgEl.hidden = false;
+
+      document.getElementById('lbl-booking').textContent = s.lblBooking;
+      const warnLine = f.warn[currentLang] ? `<div style="margin-top:4px;font-weight:700;color:var(--amber);">${f.warn[currentLang]}</div>` : '';
+      document.getElementById('modal-booking-text').innerHTML = `🕒 ${f.hours[currentLang]}<br>💴 ${f.price[currentLang]}${warnLine}`;
+      document.getElementById('lbl-transit').textContent = s.lblTransit;
+      document.getElementById('modal-transit-text').innerHTML = `📍 ${f.area[currentLang]}`;
+      document.getElementById('lbl-guide').textContent = s.lblGuide;
+      document.getElementById('modal-guide-text').innerHTML = f.note[currentLang];
+
+      document.getElementById('modal-coords').textContent = `GPS: ${f.lat}, ${f.lon}`;
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lon}`;
+      const mapBtn = document.getElementById('modal-map-link');
+      mapBtn.href = mapUrl;
+      mapBtn.textContent = s.openGmaps;
+
+      const prevBtn = document.getElementById('modal-prev-btn');
+      const nextBtn = document.getElementById('modal-next-btn');
+      prevBtn.textContent = s.btnPrev;
+      nextBtn.textContent = s.btnNext;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === SAVED_FOODS.length - 1;
+
+      if (!modal.open) modal.showModal();
+      modal.querySelector('.modal-scroll').scrollTop = 0;
+    }
+
+    document.getElementById('modal-prev-btn').addEventListener('click', () => {
+      if (currentModalType === 'food') openFoodModal(currentModalIdx - 1);
+      else openSpotModal(currentModalIdx - 1);
+    });
+    document.getElementById('modal-next-btn').addEventListener('click', () => {
+      if (currentModalType === 'food') openFoodModal(currentModalIdx + 1);
+      else openSpotModal(currentModalIdx + 1);
+    });
     modal.addEventListener('close', () => { modal.returnValue = ''; });
 
     if (!('closedBy' in HTMLDialogElement.prototype)) {
